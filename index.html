@@ -1174,8 +1174,9 @@ main{padding:18px max(16px,3vw) 60px}
 .hbasd{display:flex;flex-wrap:wrap;gap:8px}
 .hbasd .chip{background:#fff;border:1.5px solid #c9d3ef;color:var(--blue);font-weight:600;min-height:40px;border-radius:20px;padding:6px 14px;cursor:pointer}
 .hbasd .hbasx{border-style:dashed;color:#454d5e}
+.btn.hbasb{width:100%;justify-content:center;min-height:48px;border-style:dashed;background:#fff}
 </style>
-<script>window.SURUM='v22';</script>
+<script>window.SURUM='v23';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -2252,8 +2253,7 @@ function evHtml(){
  const W=S.ar.works.filter(w=>pfOk(wPer(w))&&(w.tarih||TODAY)===TODAY&&isDolu(w)&&!w.kart);
  const liste=[...dk].map(([d,v])=>{const ne=v.filter(([,b])=>bekler(b)).length;return `<div class="hdh"><b>${esc(d||'Derssiz')}</b><span>${v.length} kart${ne?` · ${ne}’inin türü eksik`:''}</span></div>${v.map(([e,b,bi])=>kart2(e,b,bi)).join('')}`}).join('')
   +(W.length?`<div class="hdh"><b>Çalışmaların</b><span>${W.length}</span></div>${W.map(w=>`<button class="hcal" data-woopen="${w.id}"><span>${esc(arAd(w))}: ${esc(w.ad||'Adsız')}</span><b>Aç ›</b></button>`).join('')}`:'');
- const yazD=new Set(bE.flatMap(e=>e.bilgiler.map(b=>b.ders))),kalD=prog.filter(x=>!yazD.has(x));
- const baska=`<div class="hbas"><p><b>Başka bir dersi de yazmak ister misin?</b>${kalD.length?' Bugün programında olup henüz yazmadıkların:':''}</p><div class="hbasd">${kalD.map(x=>`<button class="chip" data-yenders="${esc(x)}">+ ${esc(x)}</button>`).join('')}<button class="chip hbasx" data-yenders="">${kalD.length?'Başka bir ders seç ›':'+ Ders seç ve yaz'}</button></div></div>`;
+ const baska=`<div class="hbas"><button class="btn ghost hbasb" data-yenders="">+ Başka bir dersi de yaz</button></div>`;
  const bos=`<div class="hbos">Bugün henüz kart yazmadın. Yazdığın her satır burada bir kart olarak görünür.</div>`;
  const pzt=addDays(TODAY,-((new Date(TODAY+'T12:00').getDay()+6)%7)),GA7=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'];
  const gd=t=>{const E=S.entries.filter(e=>e.tarih===t&&pfOk(ePer(e)));return !E.length?'':E.some(e=>e.bilgiler.some(bekler))?'y':'v'};
