@@ -83,6 +83,14 @@ body:has(.pkwrap) #ustik{display:none}
 .gktur::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tc);flex:none}
 .gkt{gap:2px}
 .gvbirak2{margin:14px 2px 4px;color:var(--mute);font-size:14.5px;line-height:1.5}.gvbirak2 .btn.link{font-weight:700;padding:0;margin-right:4px}
+
+/* Sürüm 2: 3. kademe, sayfa başlıkları */
+body:not(.t-bugun) #ustik{position:absolute;top:14px}
+body:not(.t-bugun) .ustb{min-width:0;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}
+body:not(.t-bugun) .ustb small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body:not(.t-bugun) .page-h{padding-right:64px}
+body:not(.t-bugun):has(#ustik .ustb+.ustb) .page-h{padding-right:116px}
+body.t-kilavuz #ustik{display:none}body.t-kilavuz .page-h{padding-right:0}
 </style>
 <style>
 :root{color-scheme:light;
@@ -966,7 +974,7 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .yukband{margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--blue);border-radius:16px;background:#eef2ff}.yukust{display:flex;gap:12px;align-items:flex-start}.yukic{font-size:28px;line-height:1}.yukust b{display:block;font-size:17px}.yukust span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .yukol{margin:12px 0 0;padding-left:22px}.yukol li{margin:6px 0;line-height:1.5}
 </style>
-<script>window.SURUM='v9';</script>
+<script>window.SURUM='v10';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
