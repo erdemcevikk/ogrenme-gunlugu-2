@@ -1201,8 +1201,9 @@ main{padding:18px max(16px,3vw) 60px}
 .dkcal.calv2 details.derin{border:1.5px dashed var(--line);border-radius:14px;padding:10px 12px;background:transparent}
 .dkcal.calv2 details.derin>summary::before{content:'İsteğe bağlı';display:inline-block;font-size:.7rem;font-weight:700;background:#eceff4;border-radius:8px;padding:1px 7px;margin-right:6px;color:var(--muted)}
 .btn.calbit.dim{background:#c9cfdb;border-color:#c9cfdb}.btn.calbit.okb{background:var(--ok);border-color:var(--ok)}
+.ymore{display:block;margin:4px 2px 0;font-size:.92rem}.ydh{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:.92rem;color:var(--muted);margin:14px 2px 8px}.ydh .btn.link{font-size:.84rem;padding:0;min-height:0}
 </style>
-<script>window.SURUM='v27';</script>
+<script>window.SURUM='v28';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1815,6 +1816,7 @@ const turIk=id=>`<span class="dkik" style="--tc:${id==='?'?'#9aa3b5':TURRENK[id]
 let dkT=null,swX=null,swEat=false;
 function dkList(){const ses=new Set(S.tses||[]);return S.entries.filter(e=>!e.ornek&&(!S.tgun||e.id===S.tgun)).flatMap(e=>e.bilgiler.map((b,bi)=>[e,b,bi]).filter(([e2,b,bi])=>bekler(b)||ses.has(e2.id+'|'+bi))).sort((x,y)=>x[0].tarih.localeCompare(y[0].tarih))}
 function yontemFor(tur){const L=TEK.filter(t=>tur==='sozel'?!t.tur:t.tur===tur);return [...L.filter(t=>t.all),...L.filter(t=>!t.all&&!t.last&&t.id!=='yineleme')].slice(0,3)}
+function yontemDiger(tur){const Y=yontemFor(tur),L=TEK.filter(t=>(tur==='sozel'?!t.tur:t.tur===tur)&&!Y.includes(t));return [...L.filter(t=>!t.last),...L.filter(t=>t.last)]}
 function dkAday(L){const P={kavram:0,kural:1,sozel:9};return L.filter(([,b])=>b.tur&&yontemFor(b.tur).length).sort((x,y)=>(P[x[1].tur]??5)-(P[y[1].tur]??5))}
 function urunDolu(u){return Object.values(u||{}).some(v=>typeof v==='string'?v.replace(/^Neden\s*$/,'').trim().length>0:v&&typeof v==='object'?JSON.stringify(v).replace(/"[a-z0-9]+":/gi,'').replace(/[^\p{L}]/gu,'').length>0:false)}
 const YZSOR={
@@ -1877,15 +1879,16 @@ function p2(){
    geri:i===0?`<button class="btn ghost" data-tab="bugun">Sonra yaparım</button>`:`<button class="btn ghost" data-dk="-1">‹ Önceki</button>`,ana:`<button class="btn ${i===n-1?'':'ghost'}" data-dk="1">${i===n-1?'Devam ›':'Sonraki ›'}</button>`});
  }
  if(faz==='yontem'){
-  const A=dkAday(L),[e,b,bi]=A[(S.ykart||0)%A.length],Y=yontemFor(b.tur),m=S.ydk=Math.min(Math.max(0,S.ydk||0),Y.length-1),t=Y[m];
+  const A=dkAday(L),[e,b,bi]=A[(S.ykart||0)%A.length],Y0=yontemFor(b.tur),YD=yontemDiger(b.tur),Y=[...Y0,...YD],m=S.ydk=Math.min(Math.max(0,S.ydk||0),Y.length-1),t=Y[m],acik=S.ymore||m>=Y0.length;
   const SQ=YZSOR[b.tur],zr=S.yzor,ne=x=>YNE[x.id]||['','',''];
   const sira=Y.map((x,j)=>j).sort((x,y)=>(y===zr)-(x===zr));
-  const lab=j=>SQ&&SQ[1][j]?[SQ[1][j],Y[j].k]:[Y[j].k,ne(Y[j])[0]];
+  const lab=j=>j<Y0.length&&SQ&&SQ[1][j]?[SQ[1][j],Y[j].k]:[Y[j].k,ne(Y[j])[0]||(j<Y0.length?'':Y[j].d)];
   const govde=`${kartKutu(b)}
   ${A.length>1?`<p class="dkk"><button class="btn link" data-ykart>Başka bir kartla çalış ›</button></p>`:''}
   <p class="dkq2">${SQ?SQ[0]:'Hangi teknikle çalışacaksın?'}</p>
-  <div class="ylist ylist2" role="radiogroup" aria-label="Teknikler">${Y.map((x,j)=>{const [z,u,d]=ne(x),[l1,l2]=lab(j);return `<div class="yit ${j===m?'on':''}"><button class="ysel" data-ysec="${j}" role="radio" aria-checked="${j===m}"><span class="yrad" aria-hidden="true"></span><span class="ymb"><b>${l1}${j===0?' <span class="ytag">Önerilen</span>':''}</b>${l2?`<span class="ysub">${l2}</span>`:''}</span></button>
+  <div class="ylist ylist2" role="radiogroup" aria-label="Teknikler">${Y.map((x,j)=>{if(j>=Y0.length&&!acik)return '';const [z,u,d]=ne(x),[l1,l2]=lab(j);return `${j===Y0.length?`<p class="ydh">Diğer teknikler <button class="btn link" data-ymore="0">Gizle</button></p>`:''}<div class="yit ${j===m?'on':''}"><button class="ysel" data-ysec="${j}" role="radio" aria-checked="${j===m}"><span class="yrad" aria-hidden="true"></span><span class="ymb"><b>${l1}${j===0?' <span class="ytag">Önerilen</span>':''}</b>${l2?`<span class="ysub">${l2}</span>`:''}</span></button>
    ${j===m&&(z||u||x.a)?`<details class="yad"><summary>Ayrıntı</summary>${z?`<p><i>Ne zaman seç?</i> ${z}</p>`:''}${u?`<p><i>Sonunda elinde:</i> ${u}</p>`:''}${x.a?`<ol>${x.a.slice(0,4).map(a=>`<li>${a}</li>`).join('')}</ol>`:''}<p class="ykit">${d?`Yaklaşık ${d} dakika · `:''}Kitaptaki adı: ${x.ad}</p></details>`:''}</div>`}).join('')}</div>
+  ${YD.length?(acik?'':`<button class="btn link ymore" data-ymore aria-expanded="false">Başka bir teknik seç (${YD.length} teknik daha) ›</button>`):''}
   <p class="ynot">Önerilen, kartının türüne göre seçildi. İstersen başkasını seç.</p>`;
   return gorev({bar,baslik:'Nasıl çalışacaksın?',alt:'İsteğe bağlı, 3–5 dakika.',yp:'yontem',govde,
    geri:'<button class="btn ghost" data-tfaz="bitti">Şimdi değil</button>',ana:`<button class="btn" data-ycal="${e.id}|${bi}|${t.id}">Bununla çalış ›</button>`});
@@ -3680,8 +3683,9 @@ document.addEventListener('click',e=>{
  else if('ykart' in ds){S.ykart=(S.ykart||0)+1;S.ydk=0;S.yzor=null}
  else if(ds.yzor!=null){S.yzor=+ds.yzor;S.ydk=Math.max(0,+ds.yzor)}
  else if(ds.ysec!=null){S.ydk=+ds.ysec}
+ else if('ymore' in ds){S.ymore=ds.ymore!=='0';if(!S.ymore&&S.ydk>=3)S.ydk=0}
  else if(ds.tfaz){if(S.tfaz==='calis'){const k=dkcCard();if(k&&!k.bitti){if(urunDolu(k.urun)){S.dkyarim=T(k.tek)?.k||''}else{k.tek='';k.urun={};S.dkyarim=''}}}if(ds.tfaz==='yontem'&&S.tfaz==='kart'){S.ydk=0;S.yzor=null;S.ykart=0}S.tfaz=ds.tfaz;S.tanim='in-r';if(ds.tfaz==='kart')S.tdk=Math.max(0,dkList().findIndex(([,b])=>bekler(b)))}
- else if(ds.ycal){const [eid,bi,tid]=ds.ycal.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi],t=T(tid);if(b&&t){const ayni=b.tek===tid&&b.urun&&Object.keys(b.urun).length;b.tek=tid;if(!ayni){b.urun={};if(tid==='acimlayici')b.urun.soru='Neden '}if(t.g&&!b.gorev)b.gorev=t.g[0];b.bitti=false;b.yrd='';S.tfaz='calis';S.dkc={eid,bi:+bi};S.dkyap='';S.dkyarim='';S.tanim='in-r';top()}}
+ else if(ds.ycal){S.ymore=0;const [eid,bi,tid]=ds.ycal.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi],t=T(tid);if(b&&t){const ayni=b.tek===tid&&b.urun&&Object.keys(b.urun).length;b.tek=tid;if(!ayni){b.urun={};if(tid==='acimlayici')b.urun.soru='Neden '}if(t.g&&!b.gorev)b.gorev=t.g[0];b.bitti=false;b.yrd='';S.tfaz='calis';S.dkc={eid,bi:+bi};S.dkyap='';S.dkyarim='';S.tanim='in-r';top()}}
  else if(ds.tsec){const [eid,bi,t]=ds.tsec.split('|'),e=S.entries.find(z=>z.id===eid),b=e&&e.bilgiler[+bi];if(b){if(t==='?'){Object.assign(b,{tur:'',emin:1,tek:'',gorev:'',urun:{}})}else{if(b.tur!==t)Object.assign(b,{tek:'',gorev:'',urun:{}});b.tur=t;b.emin=0}S.tses=[...new Set([...(S.tses||[]),eid+'|'+bi])];S.kayitok=null;if(S.tab==='yeni'&&S.part===2&&(S.tfaz||'kart')==='kart'){clearTimeout(dkT);const at=S.tdk;dkT=setTimeout(()=>{if(S.tab!=='yeni'||S.part!==2||(S.tfaz||'kart')!=='kart'||S.tdk!==at)return;const c=document.querySelector('.dkcard');if(c)c.classList.add('out-l');setTimeout(()=>{if(S.tdk!==at)return;dkGit(1);render()},260)},1400)}}}
  else if(ds.tdiger){S.tdiger=S.tdiger||{};S.tdiger[ds.tdiger]=!S.tdiger[ds.tdiger]}
  else if(ds.detay!=null){S.detay=ds.detay||null;if(ds.detay)S.cur=ds.detay;top()}
