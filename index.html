@@ -41,6 +41,19 @@
 .yukol2 li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
 .yki{flex:none;width:44px;height:44px;border-radius:12px;background:#eef2ff;color:var(--blue);display:grid;place-items:center;font-size:24px;font-weight:700}
 .ykn{flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+
+/* Sürüm 2: Yaz */
+.yles .les{position:relative}.lesn{position:absolute;top:10px;right:12px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:700;font-size:13.5px;display:grid;place-items:center}
+.yek{margin-top:14px;display:flex;gap:8px}.yek input{flex:1}
+.ctxd{margin-top:16px}.ctxd summary{cursor:pointer;color:var(--blue);font-weight:600}.ctxd .ctxbar{margin-top:10px}
+.ychip{display:inline-block;margin:0 0 12px;padding:5px 14px;border-radius:999px;background:#e8eefc;color:var(--blue);font-weight:700;font-size:15px}
+.ytx{width:100%;min-height:170px;font-size:17px;line-height:1.6;border:2px solid var(--blue);border-radius:16px;padding:14px 16px}
+.ysay{margin:8px 0 0;color:var(--mute);font-size:14.5px}
+.yuyari{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff6e5;border:1px solid #f0c36d;font-size:15px}
+.ymik{display:flex;gap:10px;align-items:center;margin:14px 0 0;padding:10px 14px;border-radius:14px;background:var(--bg);color:var(--mute);font-size:14.5px}
+.ydet{margin-top:12px}.ydet>summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:15px}
+body.t-yeni #ustik{display:none}
+.yalt{margin-top:18px;text-align:center}.ylink{font-size:15.5px}
 </style>
 <style>
 :root{color-scheme:light;
@@ -924,7 +937,7 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .yukband{margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--blue);border-radius:16px;background:#eef2ff}.yukust{display:flex;gap:12px;align-items:flex-start}.yukic{font-size:28px;line-height:1}.yukust b{display:block;font-size:17px}.yukust span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .yukol{margin:12px 0 0;padding-left:22px}.yukol li{margin:6px 0;line-height:1.5}
 </style>
-<script>window.SURUM='v5';</script>
+<script>window.SURUM='v6';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1363,7 +1376,7 @@ const dkCalis=()=>(S.tab==='yeni'&&S.part===2&&S.tfaz==='calis'),dkcCard=()=>{co
 const K=()=>(dkCalis()&&dkcCard())||(S.tab==='gunluk'&&S.edit&&editCard())||deste().find(k=>k.id===S.cur)||deste().find(k=>!k.bitti)||deste()[0];
 const asama=k=>k.bitti?3:!k.tur?0:!k.tek?1:2;
 const durum=k=>['Türü belirlenecek','Yöntem seçilecek','Uygulanacak','Hazır ✓'][asama(k)];
-const YAZAD=['Dersler','Yaz','Türünü seç','Kartla çalış','Bitti'],yazAd=()=>S.basit?['Dersler','Yaz','Türünü seç','Bitti']:YAZAD;
+const YAZAD=['Dersler','Yaz','Türünü seç','Kartla çalış','Bitti'],YAZB=['Dersler','Yaz','Türünü seç','Bitti'],yazAd=()=>S.basit?YAZB:YAZAD;
 const PARTS=[['Dersler','Bugün hangi dersler?'],['Yaz ve kaydet','3–5 dakika'],['Türünü seç','İstersen sonra']];
 const bekler=b=>!b.tur&&!b.emin,bekleyen=()=>S.entries.filter(e=>!e.ornek).flatMap(e=>e.bilgiler.map((b,bi)=>[e,b,bi]).filter(([,b])=>bekler(b)));
 function partDone(i){const d=D();return i===0?d.dersler.length>0:i===1?deste().length>0:!bekleyen().length&&S.entries.some(e=>!e.ornek)}
@@ -1456,21 +1469,16 @@ function kalanHtml(baslik){const {prog,yaz,kalan}=dersDurum();
   <p style="margin:10px 0 0"><button class="btn ghost sm" data-yenders="">+ Programda olmayan bir ders</button></p></div>`}
 function p0(orn=''){
  const d=D(),sec=d.dersler.map(x=>x.ders),p=S.program[d.gun]||[],m=new Map();p.forEach(x=>m.set(x,(m.get(x)||0)+1));
- const hepsi=m.size>0&&[...m.keys()].every(x=>sec.includes(x));
  if(!d.tarih)d.tarih=TODAY;if(!d.perEl)d.per=d.tarih===TODAY?aktif():perOf(d.tarih);
  const hs=[0,6].includes(parse(d.tarih).getDay()),ac=S.ctxAc||hs;
- const govde=`  <div class="ctxline"><span><b>${trDate(d.tarih)}</b> · ${d.per.sinif}. sınıf ${d.per.donem}. dönem · ${esc(d.per.yil)}</span>${hs?'':`<button class="btn link" data-ctxac aria-expanded="${ac}">${ac?'Kapat':'Değiştir'}</button>`}</div>
-  ${ac?`<div class="ctxpanel"><div class="ctxbar"><label>Tarih<input type="date" data-dtar value="${d.tarih}" max="${TODAY}"></label><label>Sınıf<select data-dper="sinif">${SINIFLAR.map(n=>`<option value="${n}" ${+d.per.sinif===n?'selected':''}>${n}. sınıf</option>`).join('')}</select></label><label>Dönem<select data-dper="donem">${[1,2].map(n=>`<option value="${n}" ${+d.per.donem===n?'selected':''}>${n}. dönem</option>`).join('')}</select></label><label>Eğitim yılı<select data-dper="yil">${yilL(d.per.yil).map(y=>`<option ${d.per.yil===y?'selected':''}>${y}</option>`).join('')}</select></label></div>
-  <p class="note" style="margin:-6px 0 12px">Geçmiş bir günü ya da dönemi yazacaksan tarihi değiştir; sınıf ve dönem kendiliğinden ayarlanır, istersen düzeltebilirsin.</p>
-  <label for="gun" style="margin-top:0">${hs?'Hafta sonu: hangi günün derslerini yazacaksın?':'Programdaki gün'}</label><select id="gun" data-gun style="max-width:240px">${GUNLER.map((g,i)=>`<option value="${i}" ${i===d.gun?'selected':''}>${g}</option>`).join('')}</select></div>`:''}
-  <div class="row" style="margin-top:12px"><button class="btn ghost sm" data-hepsi ${m.size&&!hepsi?'':'disabled'}>${hepsi?'Bugünün bütün dersleri seçili':'Bugünün bütün derslerini seç'}</button></div>
-  <div class="lessons" style="margin-top:12px">${[...m].map(([x,n])=>`<button class="les ${sec.includes(x)?'on':''}" data-ders="${esc(x)}" aria-pressed="${sec.includes(x)}"><b>${esc(x)}</b><span>${n} ders saati${sec.includes(x)?' · seçildi':''}</span></button>`).join('')}</div>
-  ${d.dersler.map((x,i)=>`<div class="dblock"><h3>${esc(x.ders)}</h3>
-   <div class="two-col"><div><label for="konu${i}">Konu</label><input type="text" id="konu${i}" data-df="${i}:konu" value="${esc(x.konu)}" placeholder="Bugün işlenen konu"></div><div><label for="uni${i}">Ünite no <span class="note">(isteğe bağlı)</span></label><input type="number" min="1" max="20" id="uni${i}" data-df="${i}:unite" value="${esc(x.unite||'')}" placeholder="ör. 3" style="max-width:140px"></div></div>
-   ${S.basit?'':hedefHtml(x,i)}</div>`).join('')}
-`;
- return gorev({ust:orn,bar:gvBar(yazAd(),0,d.dersler.length?100:20)+ynav(null,d.dersler.length?['Yaz','data-part="1"']:dkList().length?['Türünü seç','data-part="2"']:null),baslik:'Hangi derslerden yazacaksın?',alt:'Dersler programından geldi. <b>Birden fazla ders seçebilirsin</b>; her biri için ayrı yazma alanı açılır.',yp:'gun',govde,
-  ana:`<button class="btn" data-part="1" ${d.dersler.length?'':'disabled'}>Devam: yaz${d.dersler.length?` (${d.dersler.length} ders)`:''} ›</button>`});
+ const ekstra=sec.filter(x=>!m.has(x));
+ const govde=`<div class="lessons yles">${[...m.keys(),...ekstra].map(x=>{const on=sec.includes(x),n=sec.indexOf(x);return `<button class="les ${on?'on':''}" data-ders="${esc(x)}" aria-pressed="${on}"><b>${esc(x)}</b><span>${on?`${n+1}. sırada yazacaksın`:'Dokun, seç'}</span>${on?`<i class="lesn">${n+1}</i>`:''}</button>`}).join('')}</div>
+  <div class="add yek"><input type="text" id="yders" placeholder="Programda olmayan bir ders" aria-label="Programda olmayan bir dersin adı" maxlength="40"><button class="btn ghost sm" data-dersekle>+ Ekle</button></div>
+  <details class="ctxd" ${ac?'open':''}><summary>${hs?'Hafta sonu: hangi günü yazacaksın?':'Başka bir günü mü yazacaksın?'} <span class="note">${trDate(d.tarih)}</span></summary>
+   <div class="ctxbar"><label>Tarih<input type="date" data-dtar value="${d.tarih}" max="${TODAY}"></label><label>Programdaki gün<select data-gun>${GUNLER.map((g,i)=>`<option value="${i}" ${i===d.gun?'selected':''}>${g}</option>`).join('')}</select></label><label>Sınıf<select data-dper="sinif">${SINIFLAR.map(n=>`<option value="${n}" ${+d.per.sinif===n?'selected':''}>${n}. sınıf</option>`).join('')}</select></label><label>Dönem<select data-dper="donem">${[1,2].map(n=>`<option value="${n}" ${+d.per.donem===n?'selected':''}>${n}. dönem</option>`).join('')}</select></label></div></details>`;
+ return gorev({ust:orn,bar:gvBar(yazAd(),0,sec.length?60:15),baslik:'Hangi dersleri yazacaksın?',alt:'1–2 ders yeter. Her ders için ayrı bir ekran açılır.',yp:'gun',govde,
+  geri:'<button class="btn ghost" data-tab="bugun">‹ Bugün</button>',
+  ana:`<button class="btn" data-part="1" data-yi="0" ${sec.length?'':'disabled'}>${sec.length?`Yazmaya başla: ${esc(sec[0])} ›`:'Önce bir ders seç'}</button>`});
 }
 function setupHtml(){const P=S.profil;return `<div class="setup"><h2>Önce kendini tanıt</h2><p class="lead">Kayıtların hangi sınıfa ve döneme ait olduğunu bilmek için. Bu bilgileri sonra <b>Ayarlar</b> bölümünden değiştirebilirsin. Adın ve okulun yalnızca bu cihazda kalır, raporlarının başında görünür.</p>${profilForm()}<div class="row"><button class="btn" data-pfsave>Kaydet ve devam et</button></div></div><p class="note">Bu bilgiler her kayda eklenir; böylece istatistiklerin, öz değerlendirmelerin ve raporların sınıf ve döneme göre ayrılır.</p>`}
 function profilForm(){const P=S.profil;return `<div class="pgrid"><div><label for="pf-ad">Adım soyadım <span class="note">(isteğe bağlı)</span></label><input type="text" id="pf-ad" data-pf="ad" value="${esc(P.ad)}" maxlength="60"></div><div><label for="pf-okul">Okulum <span class="note">(isteğe bağlı)</span></label><input type="text" id="pf-okul" data-pf="okul" value="${esc(P.okul)}" maxlength="80"></div>
@@ -1485,19 +1493,21 @@ function akisHtml(x,i){const A=akisOf(x);return `<p class="note" style="margin:8
      <div class="row" style="margin-top:6px">${a.yok?'':`<button class="btn sm" data-secal="${i}:${j}">Seçtiğimi karta dönüştür</button>`}<button class="btn link" data-akyok="${i}:${j}">${a.yok?'Geri al: bu bölümde bir şey öğrendim':'Bu bölümde yeni bir şey öğrenmedim'}</button></div></div>`).join('')}`:'<p class="note">Önce A’da dersin bölümlerini seç; her bölüm için burada bir yazma alanı açılır.</p>'}</div>
    `}
 function p1(orn=''){
- const d=D();d.dersler.forEach(x=>x.kartlar.forEach(k=>k.sec=true));
- const govde=`  ${d.dersler.map((x,i)=>{const L=x.kartlar,[mi,mm]=(S.secmsg||'').split(/:(.*)/s),msg=+mi===i&&mm?(mm==='ok'?'<p class="okmsg" style="margin:6px 0 0">✓ Eklendi. İstersen bir bilgi daha yaz.</p>':`<p class="badmsg" style="margin:6px 0 0">${esc(mm)}</p>`):'',q=S.secq&&S.secq.i===i,ak=akisOf(x).length>0;
-   return `<div class="dblock" ${i===0?'style="border-top:0;margin-top:0"':''}><h3>${esc(x.ders)}${x.konu?` · ${esc(x.konu)}`:''}</h3>
-   ${L.length?`<ol class="satir">${L.map((k,j)=>`<li><textarea data-kt="${i}:${j}" rows="2" aria-label="${esc(x.ders)}: ${j+1}. bilgi">${esc(k.text)}</textarea><button class="x" data-ksil="${i}:${j}" aria-label="${j+1}. bilgiyi sil" title="Sil">×</button></li>`).join('')}</ol>`:''}
-   ${q?`<div class="okbanner warn" style="margin:8px 0">“${esc(S.secq.v.slice(0,90))}${S.secq.v.length>90?'…':''}” Bu, <b>derste yaptığınız bir şey</b> mi, yoksa <b>öğrendiğin bir bilgi</b> mi? <div class="row" style="margin-top:6px"><button class="btn sm" data-secq="1">Öğrendiğim bir bilgi, ekle</button><button class="btn ghost sm" data-secq="0">Yaptığımız bir şey, vazgeç</button></div></div>`:''}
-   <div class="add satirekle"><span class="sn">${L.length+1}</span><input type="text" id="yeni${i}" data-yenienter="${i}" placeholder="${L.length?'Bir bilgi daha (isteğe bağlı)':'ör. Devre elemanları: pil, ampul, anahtar ve kablo'}" aria-label="${esc(x.ders)} için yeni bilgi"><button class="btn sm" data-ekle="${i}">+ Ekle</button></div>${msg}
-   ${L.length>5?'<p class="badmsg">Bu derste 5’ten fazla bilgi var. Aynı konudaki bilgileri tek satırda birleştirmeyi dene.</p>':''}
-   <details class="nasil akdet" data-akd="${i}" ${(S.akac||{})[i]?'open':''}><summary>Hatırlamakta zorlanıyorsan: ders nasıl geçti? <span class="note">(isteğe bağlı)</span></summary>${akisHtml(x,i)}</details></div>`}).join('')}
-  ${(()=>{const sec=d.dersler.map(x=>x.ders),P=[...new Set(S.program[d.gun]||[])].filter(x=>!sec.includes(x));return `<div class="baskad"><b>Başka bir ders de yazacak mısın?</b><span>Yazdıkların kaybolmaz. Dersi ekle, aşağıda onun için de bir yazma alanı açılır. Hepsini tek seferde kaydedersin.</span>
-   ${P.length?`<div class="kalch">${P.map(x=>`<button class="chip sm kalb" data-ders="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>`:''}<p style="margin:8px 0 0"><button class="btn link" data-part="0">Ders listesini aç ›</button></p></div>`})()}
-`;
- return gorev({ust:orn,bar:gvBar(yazAd(),1,deste().length?100:20)+ynav(['Dersler','data-part="0"'],deste().length?['Türünü seç','data-save']:['Türünü seç','data-part="2"']),baslik:'Bugün neler öğrendin?',alt:'Her satıra öğrendiğin <b>tek bir bilgiyi</b> yaz. Her satır bir kart olur.',yp:'yaz',govde,
-  geri:'<button class="btn ghost" data-part="0">‹ Geri</button>',ana:`<button class="btn" data-save ${deste().length?'':'disabled'}>Kaydet${deste().length?` (${deste().length} kart)`:''}</button>`});
+ const d=D(),N=d.dersler.length;let i=Math.min(Math.max(S.yi||0,0),N-1);S.yi=i;const x=d.dersler[i];
+ x.kartlar.forEach(k=>k.sec=true);
+ const metin=x.kartlar.map(k=>k.text).join('\n'),son=i===N-1,sonraki=son?null:d.dersler[i+1].ders;
+ const yapS=x.kartlar.filter(k=>YAPILDI.test(k.text));
+ const govde=`<p class="ychip">${esc(x.ders)} · ders ${i+1} / ${N}</p>
+  <textarea class="ytx" data-ktop="${i}" rows="6" placeholder="Her satıra bir bilgi yaz. Örnek:&#10;Elektrik akımı, devreden geçen elektrik yüküdür." aria-label="${esc(x.ders)}: bugün öğrendiklerin">${esc(metin)}</textarea>
+  <p class="ysay" id="ysay">${x.kartlar.length?`${x.kartlar.length} satır = ${x.kartlar.length} bilgi kartı`:'Her satır bir bilgi kartı olur.'} ${ypLink('yaz','Örnek gör')}</p>
+  ${yapS.length?`<p class="yuyari" id="yuyari">“${esc(kisa(yapS[0].text))}” derste <b>yaptığınız</b> bir şey gibi. Bundan ne <b>öğrendin</b>?</p>`:'<p class="yuyari" id="yuyari" hidden></p>'}
+  <div class="ymik"><span aria-hidden="true">🎤</span><span>Yazmak zor geliyorsa klavyedeki mikrofona dokunup <b>konuşarak</b> yazabilirsin.</span></div>
+  <details class="ydet"><summary>Konu ve hedef <span class="note">(isteğe bağlı)</span></summary><label for="konu${i}">Konu</label><input type="text" id="konu${i}" data-df="${i}:konu" value="${esc(x.konu)}" placeholder="Bugün işlenen konu">${S.basit?'':hedefHtml(x,i)}</details>
+  <details class="ydet" data-akd="${i}" ${(S.akac||{})[i]?'open':''}><summary>Hatırlamakta zorlanıyor musun? Dersi adım adım düşün</summary>${akisHtml(x,i)}</details>`;
+ const ana=son?`<button class="btn" data-save id="ysave" ${deste().length?'':'disabled'}>Kaydet, türünü seç ›</button>`:`<button class="btn" data-yi="${i+1}">Sonraki ders: ${esc(sonraki)} ›</button>`;
+ const alt2=son?`<button class="btn link ylink" data-part="0">+ Başka bir ders ekle</button>`:`<button class="btn link ylink" data-save ${deste().length?'':'disabled'}>Bugünlük bu kadar, kaydet ve türünü seç</button>`;
+ return gorev({ust:orn,bar:gvBar(yazAd(),0,Math.round(30+60*(i+1)/N)),baslik:'Bugün bu derste ne öğrendin?',yp:'yaz',govde:govde+`<div class="yalt">${alt2}</div>`,
+  geri:i>0?`<button class="btn ghost" data-yi="${i-1}">‹ ${esc(d.dersler[i-1].ders)}</button>`:'<button class="btn ghost" data-part="0">‹ Dersler</button>',ana});
 }
 function candHtml(x,i,k,n,tot){const j=x.kartlar.indexOf(k),h=ipucu(k.text);
  return `<div class="cand ${k.sec?'on':''}">${n>=0?`<div class="sira"><b>${n+1}</b><button class="x" data-up="${i}:${j}" ${n===0?'disabled':''} aria-label="Yukarı taşı">↑</button><button class="x" data-dn="${i}:${j}" ${n===tot-1?'disabled':''} aria-label="Aşağı taşı">↓</button></div>`:'<div class="sira"></div>'}<div class="bk"><label class="mini" for="ka${i}-${j}">Kartın adı</label><input type="text" id="ka${i}-${j}" data-ka="${i}:${j}" value="${esc(k.ad)}"><label class="mini" for="kt${i}-${j}">Bilgi</label><textarea id="kt${i}-${j}" data-kt="${i}:${j}" rows="3">${esc(k.text)}</textarea>${h?`<div class="hint">${h}</div>`:''}</div><button class="btn ${k.sec?'ghost':''} sm take" data-sec="${i}:${j}">${k.sec?'Desteden çıkar':'Desteme al'}</button></div>`}
@@ -3044,7 +3054,7 @@ function wizard(){const n=WIZ.length+2,i=Math.max(0,Math.min(n-1,S.wiz||0));
   <div class="wznav"><button class="btn ghost" data-wizgit="${i-1}" ${i===0?'disabled':''}>‹ Geri</button><div class="wzdots" role="tablist">${Array.from({length:n},(_,k)=>`<button class="${k===i?'on':''}" data-wizgit="${k}" aria-label="${k+1}. sayfa" aria-current="${k===i}"></button>`).join('')}</div>${i<n-1?`<button class="btn" data-wizgit="${i+1}">${i===0?'Başla':'İleri'} ›</button>`:'<button class="btn" data-wizend="yeni">Bitir</button>'}</div></div></div>`}
 const wzEl=document.createElement('div');document.body.appendChild(wzEl);
 const YPX={};
-function gvBar(L,ak,oran){return `<ol class="gvbar" aria-label="Adımlar">${L.map((a,i)=>`<li class="${i<ak?'ok':i===ak?'on':''}" ${i===ak?'aria-current="step"':''}><i><b style="width:${i<ak?100:i===ak?(oran==null?50:oran):0}%"></b></i><span>${i<ak?'✓ ':''}${a}</span></li>`).join('')}</ol>`}
+function gvBar(L,ak,oran){if(L===YAZAD||L===YAZB){const M=L===YAZAD?[0,0,1,1,2]:[0,0,1,2];if(L[ak]==='Yaz')oran=oran;else if(L[ak]==='Dersler')oran=Math.min(oran??20,30);ak=M[ak];L=['Yaz','Türünü seç','Bitti']}return `<ol class="gvbar" aria-label="Adımlar">${L.map((a,i)=>`<li class="${i<ak?'ok':i===ak?'on':''}" ${i===ak?'aria-current="step"':''}><i><b style="width:${i<ak?100:i===ak?(oran==null?50:oran):0}%"></b></i><span>${i<ak?'✓ ':''}${a}</span></li>`).join('')}</ol>`}
 function ynav(pv,nx){const b=(x,c)=>x?`<button class="ynv ${c}" ${x[1]}>${c==='pv'?'‹ ':''}<span>${c==='pv'?'Önceki':'Sonraki'}:</span> ${x[0]}${c==='nx'?' ›':''}</button>`:'<span></span>';return `<div class="ynavr" role="navigation" aria-label="Adımlar arasında geç">${b(pv,'pv')}${b(nx,'nx')}</div>`}
 function gorev({bar='',baslik='',alt='',yp='',govde='',geri='',ana='',ust=''}){return `${ust}<div class="gv">${bar}${baslik?`<header class="gvh"><div><h2>${baslik}</h2>${alt?`<p class="gvalt">${alt}</p>`:''}</div>${yp?`<button class="qbtn" data-yp="${yp}" aria-label="Yardım: ${String(baslik).replace(/<[^>]*>|"/g,'')}" title="Yardım">?</button>`:''}</header>`:''}<div class="gvb">${govde}</div>${geri||ana?`<div class="gvf"><div>${geri}</div><div>${ana}</div></div>`:''}</div>`}
 function tamamHtml(baslik,it,ek=''){return `<div class="gvtamam dkdone"><div class="dkbig" aria-hidden="true">✓</div><h2>${baslik}</h2><ul>${it.map((x,j)=>`<li style="animation-delay:${(.15+j*.2).toFixed(2)}s"><i class="${x[2]||''}" aria-hidden="true">${x[1]}</i>${x[0]}</li>`).join('')}</ul>${ek}</div>`}
@@ -3137,7 +3147,7 @@ document.addEventListener('click',e=>{
   else if(ds.edgit==='yon'){S.tfaz='yontem';S.yzor=null;const A=dkAday(L);S.ykart=Math.max(0,A.findIndex(([e2,,b2])=>e2.id===e.id&&b2===bi));S.ydk=0}
   else{k.bitti=false;S.tfaz='calis';S.dkc={eid:e.id,bi};S.dkyap='';S.dkyarim=''}
   top()}}
- else if(ds.yenders!=null){S.draft={gun:gunIdx(),dersler:ds.yenders?[{ders:ds.yenders,konu:'',kazanim:'',metin:'',kartlar:[]}]:[]};S.part=0;S.cur=null;S.tfaz='kart';S.tses=[];S.tgun=null;S.dkdon=0;S.dkc=null;S.kayitok=null;S.dkyap='';S.dkyarim='';S.edit=null;S.rev=null;S.tab='yeni';top()}
+ else if(ds.yenders!=null){S.draft={gun:gunIdx(),dersler:ds.yenders?[{ders:ds.yenders,konu:'',kazanim:'',metin:'',kartlar:[]}]:[]};S.part=ds.yenders?1:0;S.yi=0;S.cur=null;S.tfaz='kart';S.tses=[];S.tgun=null;S.dkdon=0;S.dkc=null;S.kayitok=null;S.dkyap='';S.dkyarim='';S.edit=null;S.rev=null;S.tab='yeni';top()}
  else if('yukle' in ds){if(YUKP){const e=YUKP;e.prompt();e.userChoice.then(c=>{if(c.outcome==='accepted'){YUKP=null;S.yukgiz=1;S.yukac=0}render()}).catch(()=>{})}else S.yukac=1}
  else if('yukac' in ds){if(YUKP&&!S.yukac&&S.tab!=='bugun'){S.tab='bugun';S.yukgiz=0;top()}else{S.yukac=S.tab==='bugun'?(S.yukac?0:1):1;S.yukgiz=0;if(S.tab!=='bugun'){S.tab='bugun';top()}}}
  else if('yukgiz' in ds){S.yukgiz=1;S.yukac=0}
@@ -3226,7 +3236,9 @@ document.addEventListener('click',e=>{
  else if(ds.trk){const k=konular(S.trv).find(z=>z.konu===ds.trk);if(k)S.rev={ders:S.trv,konu:k.konu,list:k.list,i:0,show:false,zor:{}};top()}
  else if('rvback' in ds){S.rev=null}
  else if(S.tab==='araclar'&&araClick(ds)){}
- else if(ds.part!=null){let n=+ds.part;if(n===1&&!d.dersler.length)n=0;if(n===2&&S.part!==2){S.tses=[];S.tgun=null;S.tdk=0;S.tfaz='kart';S.dkdon=0}S.part=n;S.kayitok=null;top()}
+ else if(ds.yi!=null&&ds.part==null){S.yi=+ds.yi;top()}
+ else if('dersekle' in ds){const el=document.getElementById('yders'),v=(el?.value||'').trim();if(v&&!d.dersler.some(z=>z.ders===v))d.dersler.push({ders:v,konu:'',kazanim:'',metin:'',kartlar:[]})}
+ else if(ds.part!=null){if(ds.yi!=null)S.yi=+ds.yi;let n=+ds.part;if(n===1&&!d.dersler.length)n=0;if(n===2&&S.part!==2){S.tses=[];S.tgun=null;S.tdk=0;S.tfaz='kart';S.dkdon=0}S.part=n;S.kayitok=null;top()}
  else if(ds.tgit!=null){S.dkdon=0;S.tab='yeni';S.part=2;S.tgun=ds.tgit||null;S.tses=[];S.tdk=0;S.tfaz='kart';S.kayitok=null;S.edit=null;S.rev=null;top()}
  else if(ds.ders){const i=d.dersler.findIndex(z=>z.ders===ds.ders);if(i>=0)d.dersler.splice(i,1);else d.dersler.push({ders:ds.ders,konu:'',kazanim:'',metin:'',kartlar:[]})}
  else if(ds.secal!=null){const [i,j]=ds.secal.split(':').map(Number),t=$(`#m${i}-${j}`),z=d.dersler[i];if(!t)return;akisOf(z)[j].ogr=t.value;z.metin=akisMetin(z);const v=t.value.slice(t.selectionStart,t.selectionEnd).trim().replace(/\s+/g,' ');S.secq=null;if(!v){S.secmsg=i+':Önce yazdığın metinden kart yapmak istediğin bölümü seç: fareyle sürükle ya da parmağınla basılı tut.';render();return}kartYap(i,v)}
@@ -3339,6 +3351,7 @@ document.addEventListener('input',e=>{
  if(S.tab==='araclar'&&araInput(x))return;
  if(S.msg&&(ds.u||ds.hb||ds.ad||ds.sy)){S.msg='';document.querySelector('.stage .badmsg')?.remove()}
  if(ds.dh){const [i,f]=ds.dh.split(':'),xx=d.dersler[+i];(xx.hedef=xx.hedef||{})[f]=x.value;save();const P=x.closest('.hedef');if(P){const h=xx.hedef,cm=hCumle(h),pv=P.querySelector('.hprev');if(pv)pv.innerHTML=cm?`<span>Hedefim:</span> <b>${esc(cm)}</b>`:'<span>Üç kutuyu doldurunca hedef cümlen burada oluşur.</span>';const ul=P.querySelector('.hkont');if(ul)ul.innerHTML=hKontrol(h).map(([ok,a,b])=>`<li class="${ok?'ok':''}">${ok?'✓ '+a:'• '+b}</li>`).join('')}return}
+ if(ds.ktop!=null){const z=d.dersler[+ds.ktop],eski=z.kartlar,L=x.value.split('\n').map(t=>t.trim()).filter(Boolean);z.kartlar=L.map(t=>eski.find(k=>k.text===t)||kart(adOner(t),t,1));z.kartlar.forEach(k=>k.sec=true);const n=z.kartlar.length,sy=document.getElementById('ysay');if(sy&&sy.firstChild)sy.firstChild.textContent=(n?`${n} satır = ${n} bilgi kartı`:'Her satır bir bilgi kartı olur.')+' ';const dn=deste().length;document.querySelectorAll('[data-save]').forEach(b=>b.disabled=!dn);const yu=document.getElementById('yuyari'),ys=z.kartlar.find(k=>YAPILDI.test(k.text));if(yu){yu.hidden=!ys;if(ys)yu.innerHTML=`“${esc(kisa(ys.text))}” derste <b>yaptığınız</b> bir şey gibi. Bundan ne <b>öğrendin</b>?`}save();return}
  if(ds.df){const [i,f]=ds.df.split(':');d.dersler[+i][f]=x.value}
  else if(ds.ako){const [i,j]=ds.ako.split(':').map(Number),z=d.dersler[i];akisOf(z)[j].ogr=x.value;z.metin=akisMetin(z)}
  else if(ds.akn){const [i,j]=ds.akn.split(':').map(Number);akisOf(d.dersler[i])[j].not=x.value}
