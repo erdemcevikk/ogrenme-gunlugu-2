@@ -1203,7 +1203,7 @@ main{padding:18px max(16px,3vw) 60px}
 .btn.calbit.dim{background:#c9cfdb;border-color:#c9cfdb}.btn.calbit.okb{background:var(--ok);border-color:var(--ok)}
 .ymore{display:block;margin:4px 2px 0;font-size:.92rem}.ydh{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:.92rem;color:var(--muted);margin:14px 2px 8px}.ydh .btn.link{font-size:.84rem;padding:0;min-height:0}
 </style>
-<script>window.SURUM='v28';</script>
+<script>window.SURUM='v29';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1507,7 +1507,7 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.entries)S={tab:'bugun',part:0,cur:null,draft:{gun:gunIdx(),dersler:[]},entries:[],ar:{cur:null,works:[]},v6:1,v8:1,v9:1,v10:1,v11:1,v12:1,v13:1,ornYok:1,program:ORNEK_PROGRAM.map(d=>[...d]),quiz:{i:0,ans:null,score:0},rev:null,msg:'',cal:null,calSel:null,busy:''};
 S.busy='';
-if(!S.kq)S.kq={s:0,i:0,ans:null,score:0};
+if(!S.kq)S.kq={s:0,i:0,ans:null,score:0};S.gyeni='';S.gok='';S.gokGor=0;
 if(!S.kr)S.kr={i:0,ans:null,sec:'',neden:'',score:0};
 if(!S.v6){S.v6=1;
  if(!S.entries.some(e=>e.id==='s4'))S.entries.unshift(seedEntries()[0]);
@@ -2301,7 +2301,7 @@ function evHtml(){
  const pzt=addDays(TODAY,-((new Date(TODAY+'T12:00').getDay()+6)%7)),GA7=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'];
  const gd=t=>{const E=S.entries.filter(e=>e.tarih===t&&pfOk(ePer(e)));return !E.length?'':E.some(e=>e.bilgiler.some(bekler))?'y':'v'};
  const hafta=`<section class="hp hpw" aria-label="Bu hafta"><div class="hdh hh"><b>Bu hafta</b><span>${+pzt.slice(8)}–${+addDays(pzt,6).slice(8)} ${AYLAR[+addDays(pzt,6).slice(5,7)-1]}</span></div><div class="hwk">${[0,1,2,3,4,5,6].map(i=>{const t=addDays(pzt,i),d=gd(t);return `<button class="${t===TODAY?'on':''}" data-gg="${t}" aria-label="${trDate(t)}${d==='v'?', tamamlandı':d==='y'?', yarım kaldı':''}"><small>${GA7[i]}</small><b>${+t.slice(8)}</b><i class="${d}"></i></button>`}).join('')}</div><div class="hwf"><p class="hlg"><i class="v"></i>tamamlandı <i class="y"></i>türü eksik</p><button class="btn link" data-gg="">Geçmiş günlerim ›</button></div></section>`;
- const ban=`${S.gok?`<div class="okbanner">${esc(S.gok)}</div>`:''}${S.gyeni?`<div class="okbanner">${esc(S.gyeni)}</div>`:''}`;
+ const ban=S.gok?`<div class="okbanner">${esc(S.gok)}</div>`:'';if(S.gok)S.gokGor=1;
  return `<div class="hm"><div class="hm-l">${yukBand()}${yedekHat()}${ban}<div class="hsel"><p class="hhi">Merhaba${ad?' '+ad:''}</p><p class="hdt">${trDate(TODAY,{weekday:'long',day:'numeric',month:'long'})}</p></div><section class="hp hpy" aria-label="Günün yolu"><div class="hdh hph"><b>Günün yolu</b><span>${st.filter(x=>x==='ok').length} / 3 adım</span></div>${yol}</section>${kutu}${mini}${hafta}</div>
  <div class="hm-r"><section class="hp hpk"><div class="hdh hb"><b>Bugün yazdıkların${nk?' · '+nk+' kart':''}</b></div>${liste||bos}${nk?baska:''}</section>${yedekUyari()}</div></div>`}
 function ustBar(){
@@ -3515,11 +3515,11 @@ document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest(
  if(k==='gorev'){const G=gBul(id);if(!G)return;const kl=(+G.sure||30)-gPlan(id),son=S.oturum.filter(o=>o.t===t).reduce((m,o)=>Math.max(m,o.dak+o.dk),okulGunu(t)?Math.max(dakOf(S.okulS.bit)+60,960):600);oEkle(id,t,h<0?Math.min(1320,Math.ceil(son/30)*30):h*60,Math.max(15,Math.min(60,kl>0?kl:30)))}else if(k==='oturum'){const o=oBul(id);if(!o)return;o.t=t;if(h>=0)o.dak=h*60;o.oto=0}else return;S.plmsg='';S.plsec='';save();render()});
 addEventListener('resize',()=>{if(S.tab==='strateji'&&(S.stab||'plan')==='plan'){clearTimeout(window.__rz);window.__rz=setTimeout(render,150)}});
 document.addEventListener('click',e=>{
- const x=e.target.closest('button');if(!x){if(S.more){S.more=0;renderTabs()}return}const ds=x.dataset,d=D();S.msg='';
+ const x=e.target.closest('button');if(!x){if(S.more){S.more=0;renderTabs()}return}const ds=x.dataset,d=D();S.msg='';if(S.gokGor){S.gok='';S.gokGor=0}
  if('yp' in ds){S.yp=ds.yp;render();return}if('ypk' in ds){S.yp=null;render();x.blur();return}if(S.yp&&(ds.tab||'wiz' in ds))S.yp=null;
  if(S.kac&&!ds.kac&&!('kdel' in ds)&&!('kacx' in ds)){S.kac=null;S.kacSil=null}
  if('more' in ds){S.more=!S.more;renderTabs();return}if(S.more){S.more=0;renderTabs()}
- if(ds.tab){if(ds.tab!=='gunluk'||S.tab!=='gunluk')S.gg=0;else if(!('ygit' in ds))S.gg=0;if(ds.tab==='gunluk'&&S.tab==='yeni'&&S.part===2&&S.tfaz==='bitti'){const nk=S.entries.filter(e=>e.tarih===TODAY).reduce((t,e)=>t+e.bilgiler.length,0);S.gday=TODAY;S.gdue=0;S.gyeni=nk?'✓ Bugün '+nk+' kart günlüğünde. Bir karta dokununca ayrıntısı açılır.':''}else if(ds.tab!=='gunluk'||S.tab!=='gunluk')S.gyeni='';if(ds.tab==='strateji')S.stab='ana';if(ds.tab==='turler')S.tsec=null;if(ds.tab==='yeni'&&S.tab!=='yeni'&&S.part===2&&S.tfaz==='bitti'&&!S.dkdon&&!(S.draft&&S.draft.dersler.length)){S.part=0;S.tfaz='kart';S.tses=[];S.tgun=null}if(S.dkdon&&ds.tab!=='yeni'){S.dkdon=0;S.part=0;S.tfaz='kart';S.tgun=null;S.tses=[];S.dkc=null}if('ypart' in ds&&S.part===2)S.part=deste().length?1:0;if('basitgit' in ds)S.atab='gorunum';S.ymsg='';if(ds.tab==='ayarlar')S.atab='ygit' in ds?'yedek':'basitgit' in ds?'gorunum':'ana';if('ygit' in ds)setTimeout(()=>$('#yedek')?.scrollIntoView({block:'start'}),0);if('rozet' in ds){S.rp.gor='ayrinti';S.rp.ara='hafta'}S.tab=ds.tab;if(ds.tab!=='gunluk'){S.edit=null;S.gok=''}S.pfok=0;S.rmsg='';if(ds.tab==='araclar')S.ar.cur=null;if(ds.stab2)S.stab=ds.stab2;S.kaydedildi=null;S.dok=null;top()}
+ if(ds.tab){if(ds.tab!=='gunluk'||S.tab!=='gunluk')S.gg=0;else if(!('ygit' in ds))S.gg=0;if(ds.tab==='gunluk'&&S.tab==='yeni'&&S.part===2&&S.tfaz==='bitti'){const nk=S.entries.filter(e=>e.tarih===TODAY).reduce((t,e)=>t+e.bilgiler.length,0);S.gday=TODAY;S.gdue=0;S.gyeni=''}else if(ds.tab!=='gunluk'||S.tab!=='gunluk')S.gyeni='';if(ds.tab==='strateji')S.stab='ana';if(ds.tab==='turler')S.tsec=null;if(ds.tab==='yeni'&&S.tab!=='yeni'&&S.part===2&&S.tfaz==='bitti'&&!S.dkdon&&!(S.draft&&S.draft.dersler.length)){S.part=0;S.tfaz='kart';S.tses=[];S.tgun=null}if(S.dkdon&&ds.tab!=='yeni'){S.dkdon=0;S.part=0;S.tfaz='kart';S.tgun=null;S.tses=[];S.dkc=null}if('ypart' in ds&&S.part===2)S.part=deste().length?1:0;if('basitgit' in ds)S.atab='gorunum';S.ymsg='';if(ds.tab==='ayarlar')S.atab='ygit' in ds?'yedek':'basitgit' in ds?'gorunum':'ana';if('ygit' in ds)setTimeout(()=>$('#yedek')?.scrollIntoView({block:'start'}),0);if('rozet' in ds){S.rp.gor='ayrinti';S.rp.ara='hafta'}S.tab=ds.tab;if(ds.tab!=='gunluk'){S.edit=null;S.gok=''}S.pfok=0;S.rmsg='';if(ds.tab==='araclar')S.ar.cur=null;if(ds.stab2)S.stab=ds.stab2;S.kaydedildi=null;S.dok=null;top()}
  else if(ds.kopya){kopyaAc(ds.kopya);return}
  else if('yhat' in ds){S.yhat=TODAY}
  else if('yedek' in ds){(async()=>{try{await DL.save({filename:`ogrenme-gunlugu-yedek-${TODAY}.json`,data:yedekJson()});S.sonYedek=TODAY;S.ymsg='✓ Yedek indirildi. Dosyayı güvenli bir yere kaydet.'}catch(e){S.ymsg=e?.code==='declined'?'İndirme iptal edildi.':'Yedek şu an indirilemedi.'}render()})();return}
