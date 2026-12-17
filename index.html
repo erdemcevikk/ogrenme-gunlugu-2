@@ -33,6 +33,14 @@
 .bmer{margin:0 0 4px}.bslo{font-size:18px;margin:0 0 20px;line-height:1.4}
 .page-h,.bgun .btar{padding-right:140px}
 @media (max-width:640px){.side{padding:0!important;gap:0!important;height:0!important;min-height:0!important;overflow:visible;background:none!important;border:0!important}}
+
+.yukov{position:fixed;inset:0;z-index:60;background:rgba(20,25,40,.45);display:grid;place-items:center;padding:16px}
+.yukpan{position:relative;background:var(--sf);border-radius:20px;padding:22px 20px 16px;max-width:420px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.yukpan h2{font-size:20px;margin:0 30px 14px 0}.yukx{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:var(--bg);font-size:22px;cursor:pointer;color:var(--ink)}
+.yukol2{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-direction:column;gap:10px}
+.yukol2 li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
+.yki{flex:none;width:44px;height:44px;border-radius:12px;background:#eef2ff;color:var(--blue);display:grid;place-items:center;font-size:24px;font-weight:700}
+.ykn{flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
 </style>
 <style>
 :root{color-scheme:light;
@@ -916,7 +924,7 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .yukband{margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--blue);border-radius:16px;background:#eef2ff}.yukust{display:flex;gap:12px;align-items:flex-start}.yukic{font-size:28px;line-height:1}.yukust b{display:block;font-size:17px}.yukust span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .yukol{margin:12px 0 0;padding-left:22px}.yukol li{margin:6px 0;line-height:1.5}
 </style>
-<script>window.SURUM='v3';</script>
+<script>window.SURUM='v4';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1374,18 +1382,16 @@ function yukOrtam(){const u=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(u)|
  if(ios)return /CriOS|FxiOS|EdgiOS|OPiOS/i.test(u)?'iosdiger':'ios';
  if(/android/i.test(u))return 'android';return 'masa'}
 function yukAdim(){const o=yukOrtam(),A={
- uygulamaici:['Bu bağlantı bir uygulamanın (ör. WhatsApp) içinde açıldı. Buradan yüklenemez.','Sağ üstteki <b>⋮</b> ya da <b>…</b> menüsünden <b>“Tarayıcıda aç”</b> ı seç.','Açılan tarayıcıda bu sayfadaki <b>Yükle</b> düğmesine dokun.'],
- ios:['Alttaki <b>Paylaş</b> düğmesine dokun (yukarı ok çıkan kare).','Listeyi kaydırıp <b>“Ana Ekrana Ekle”</b>yi seç.','Sağ üstteki <b>“Ekle”</b>ye dokun. Simge ana ekranına gelir.'],
- iosdiger:['iPhone ve iPad’de uygulama yalnızca <b>Safari</b> ile yüklenebilir.','Bu adresi kopyala ve <b>Safari</b>’de aç.','Safari’de <b>Paylaş › Ana Ekrana Ekle › Ekle</b>.'],
- android:['Sağ üstteki <b>⋮</b> (üç nokta) menüsüne dokun.','<b>“Uygulamayı yükle”</b> ya da <b>“Ana ekrana ekle”</b>yi seç.','<b>“Yükle”</b>ye dokun. Simge ana ekranına ve uygulama listene gelir.'],
- masa:['<b>Chrome</b> ya da <b>Edge</b> kullan.','Adres çubuğunun sağındaki <b>yükle simgesine</b> (ekran ve aşağı ok) tıkla. Görmüyorsan sağ üstteki <b>⋮</b> menüsünden <b>“Yükle: Öğrenme günlüğüm”</b> ü seç.','<b>“Yükle”</b>ye tıkla. Uygulama masaüstünde ve başlat menüsünde kendi simgesiyle açılır.']}[o];
- return `<ol class="yukol">${A.map(x=>`<li>${x}</li>`).join('')}</ol>`}
+ uygulamaici:[['⋮','Sağ üstteki <b>⋮</b> menüsüne dokun.'],['🌐','<b>“Tarayıcıda aç”</b>ı seç.'],['📲','Açılan sayfada <b>Yükle</b> simgesine dokun.']],
+ ios:[['⇧','Alttaki <b>Paylaş</b> düğmesine dokun.'],['⊞','<b>“Ana Ekrana Ekle”</b>yi seç.'],['✓','<b>“Ekle”</b>ye dokun.']],
+ iosdiger:[['🧭','Bu adresi <b>Safari</b>’de aç.'],['⇧','<b>Paylaş</b> düğmesine dokun.'],['⊞','<b>“Ana Ekrana Ekle”</b> › <b>Ekle</b>.']],
+ android:[['⋮','Sağ üstteki <b>⋮</b> menüsüne dokun.'],['📲','<b>“Uygulamayı yükle”</b>yi seç.'],['✓','<b>“Yükle”</b>ye dokun.']],
+ masa:[['⤓','Adres çubuğundaki <b>yükle simgesine</b> tıkla (ya da <b>⋮</b> › Yükle).'],['✓','<b>“Yükle”</b>ye tıkla.'],['🖥','Uygulama masaüstünde kendi simgesiyle açılır.']]}[o];
+ return `<ol class="yukol2">${A.map(([i,t],k)=>`<li><span class="yki" aria-hidden="true">${i}</span><span class="ykn">${k+1}</span><span>${t}</span></li>`).join('')}</ol>`}
 function yukBand(){if(!yukVar()||!S.yukac)return '';
- const tek=false;
- return `<div class="yukband"><div class="yukust"><span class="yukic" aria-hidden="true">📲</span><div><b>Uygulamayı ${/android|ios/.test(yukOrtam())?'telefonuna':'cihazına'} yükle</b><span>Ana ekrandan tek dokunuşla ve internetsiz açılır. Kayıtların yine yalnızca bu cihazda kalır.</span></div></div>
-  <div class="row" style="margin-top:10px">${tek?'<button class="btn" data-yukle>Yükle</button>':`<button class="btn ${S.yukac?'ghost':''}" data-yukac>${S.yukac?'Adımları gizle':'Nasıl yüklenir?'}</button>`}</div>
-  ${S.yukac&&!tek?yukAdim():''}
-  <p class="note" style="margin:8px 0 0">Yükledikten sonra uygulamayı hep ana ekrandaki simgeden aç.</p></div>`}
+ return `<div class="yukov"><div class="yukpan" role="dialog" aria-label="Uygulamayı yükle" data-yukpan><button class="yukx" data-yukac aria-label="Kapat">×</button>
+  <h2>Uygulamayı ${/android|ios/.test(yukOrtam())?'telefonuna':'cihazına'} yükle</h2>${yukAdim()}
+  <p class="note">Sonra uygulamayı hep ana ekrandaki simgeden aç. Kayıtların bu cihazda kalır.</p></div></div>`}
 function bugun(){
  if(!S.profil.ok)return `<h2 class="page-h">Hoş geldin</h2>`+yukBand()+setupHtml();
  const P=S.profil,gi=gunIdx(),hs=haftaBasi(TODAY),tt=tatilMi(TODAY),prog=tt?[]:[...new Set(S.program[gi]||[])];
@@ -3058,7 +3064,7 @@ function ypLink(id,b){return `<button class="btn link yq" data-yp="${id}"><span 
 function ypHtml(){if(!S.yp)return '';const f=YP[S.yp]||(()=>YPX[S.yp]);const r=f&&f();if(!r)return '';
  return `<div class="ypw" data-ypbg><div class="yp" role="dialog" aria-modal="true" aria-labelledby="yph"><header><h3 id="yph">${r[0]}</h3><button class="btn ghost sm" data-ypk aria-label="Yardımı kapat">Kapat</button></header>${r[1]}</div></div>`}
 const ypEl=document.createElement('div');document.body.appendChild(ypEl);
-ypEl.addEventListener('click',e=>{if(e.target.matches('[data-ypbg]')){S.yp=null;render()}});
+ypEl.addEventListener('click',e=>{if(e.target.matches('[data-ypbg]')){S.yp=null;render()}if(e.target.matches('.yukov')){S.yukac=0;render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.yp){S.yp=null;render()}});
 
 function render(){
