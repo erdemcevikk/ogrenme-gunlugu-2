@@ -70,6 +70,13 @@ body.t-yeni #ustik{display:none}
 .dkdg2{display:block;margin:12px auto 0;font-size:15.5px}
 .dkop .dkok{background:var(--tc)!important;color:#fff!important;border:0!important;box-shadow:none!important;width:26px!important;height:26px!important}
 body.t-yeni .dkban{display:none}
+
+/* Sürüm 2: Pekiştir */
+body:has(.pkwrap) #ustik{display:none}
+.pkust{display:flex;justify-content:space-between;margin:6px 0 4px;font-size:14.5px}.pkust b{color:var(--blue)}.pkust span{color:var(--mute)}
+.pkcv2{margin:10px 0 0;color:var(--mute);font-size:15px}.pkcv2 i{color:var(--ink)}
+.pkkart{margin-top:14px}
+.pkneden{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:var(--bg);color:var(--mute);font-size:14.5px;line-height:1.5}.pkneden b{color:var(--ink)}
 </style>
 <style>
 :root{color-scheme:light;
@@ -953,7 +960,7 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .yukband{margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--blue);border-radius:16px;background:#eef2ff}.yukust{display:flex;gap:12px;align-items:flex-start}.yukic{font-size:28px;line-height:1}.yukust b{display:block;font-size:17px}.yukust span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .yukol{margin:12px 0 0;padding-left:22px}.yukol li{margin:6px 0;line-height:1.5}
 </style>
-<script>window.SURUM='v7';</script>
+<script>window.SURUM='v8';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1954,7 +1961,7 @@ function gTakvim(){
 function gunluk(){
  if(S.edit&&editCard())return editView();
  S.edit=null;
- if(S.rev&&S.rev.list)return `<h2 class="page-h">Pekiştir</h2>`+tekrar();
+ if(S.rev&&S.rev.list)return `<div class="pkwrap">${tekrar()}</div>`;
  return gListe()}
 const isDue=e=>e.bilgiler.some(b=>cardDue(e,b));
 function gVeri(gunsuz){const dr=S.cders||'',g=gunsuz?'':(S.gday||'');
@@ -2184,18 +2191,19 @@ function pkOzet(a,y){const o=[];const p=(l,v)=>{if(String(v??'').trim())o.push([
  return o}
 function pkSoru(b){const ad=b.ad||adOner(b.text),q=/[“”"]/.test(ad)?esc(ad):`“${esc(ad)}”`;
  return ({sozel:`${q} hakkında ne hatırlıyorsun?`,kavram:`${q} nedir? Kendi cümlenle söyle ve yeni bir örnek ver.`,kural:`${q}: Kural neydi? Bir şey değişirse ne olur, neden?`,sorun:`${q}: Benzer bir soruyla karşılaşsan ilk adımın ne olurdu?`,tutum:`${q}: Bu konuda bu hafta ne yaptın?`,devinsel:`${q}: Hareketin adımlarını sırayla söyleyebilir misin? Nerede zorlanıyorsun?`,strateji:`${q}: Bu çalışma yolunu bu hafta kullandın mı? İşe yaradı mı?`,elestirel:`${q}: İddia neydi? Ona inanmak için hangi kanıtı isterdin?`})[b.tur]||`${q} hakkında ne hatırlıyorsun?`}
-function pkNok(r){return `<div class="pknok" aria-label="Kart ${Math.min(r.i+1,r.list.length)} / ${r.list.length}">${r.list.map((_,j)=>`<i class="${j<r.i||r.bitti?'ok':j===r.i?'on':''}"></i>`).join('')}</div>`}
+function pkNok(r){const k=r.list.length-r.i;return `<div class="pknok" aria-hidden="true">${r.list.map((_,j)=>`<i class="${j<r.i||r.bitti?'ok':j===r.i?'on':''}"></i>`).join('')}</div>${r.bitti?'':`<div class="pkust"><b>Kart ${r.i+1} / ${r.list.length}</b><span>yaklaşık ${k*2} dakika kaldı</span></div>`}`}
 function tekrar(){
  const r=S.rev;
  if(r.bitti){const oz=r.ozet||[],say=k=>oz.filter(z=>z[1]===k).length;
   return gorev({bar:pkNok(r),govde:tamamHtml('Pekiştirme bitti',[[`${oz.length} kartı pekiştirdin.`,'✓',''],...(say('iyi')?[[`${say('iyi')} kartı hatırladın; daha geç gelecekler.`,'✓','']]:[]),...(say('biraz')+say('zor')?[[`${say('biraz')+say('zor')} kart yakında yeniden gelecek.`,'…','wait']]:[])])+`<div class="pksum">${oz.map(([ad,rr,nx,lv])=>`<div><b>${esc(ad)}</b><span>${PKR[rr]}</span>${pkBar({lvl:lv})}<span class="note">sonraki: ${trDate(nx,{day:'numeric',month:'long'})}</span></div>`).join('')}</div>`,ana:'<button class="btn" data-rvback>Günlüğe dön</button>'})}
  const [eid,bix]=r.list[r.i],e=S.entries.find(z=>z.id===eid),b=e.bilgiler[bix],t=T(b.tek),p=PK(e,b);
  if(r.adim==null){r.adim=0;r.bak={};r.y={}}
- const meta=`${trDate(e.tarih,{day:'numeric',month:'long'})} · ${esc(b.ders)}${b.tur?` · <b style="color:${TURRENK[b.tur]}">${TURAD[b.tur]}</b>`:''}`;
- let govde='',geri='',ana='',baslik='',alt=`Kart ${r.i+1} / ${r.list.length}`;
+ const gf=Math.round((parse(TODAY)-parse(e.tarih))/864e5),once=gf<=0?'bugün':gf===1?'dün':gf+' gün önce';
+ const meta=`${once} · ${esc(b.ders)}`;
+ let govde='',geri='',ana='',baslik='',alt='';
  if(r.adim===0){baslik='Hatırlamaya çalış';
   govde=`${b.tur?'':`<div class="okbanner warn" style="margin:0 0 14px"><b>Önce bu kartın türünü bul.</b> Kaydederken bulamamıştın.<div class="tchips" style="margin-top:8px">${Object.keys(TURAD).map(id=>`<button class="tchip" data-pktur="${id}" style="--tc:${TURRENK[id]}"><b>${TURAD[id]}</b><span>${TURTAKMA[id]}</span></button>`).join('')}</div></div>`}
-  <div class="pkq"><div class="dkmeta">${meta}</div><p class="pkqt">${pkSoru(b)}</p></div>
+  <div class="pkq"><div class="dkmeta">Soru · ${meta}</div><p class="pkqt">${pkSoru(b)}</p></div>
   <p class="pkyon">Kartına bakmadan cevabını <b>aklından söyle</b> ya da aşağıya yaz. Sonra “Cevabı göster”e bas.</p>
   <textarea class="pkyaz" data-py="hat" rows="3" placeholder="İstersen buraya yaz (isteğe bağlı)" aria-label="Cevabım">${esc(r.y.hat||'')}</textarea>`;
   geri='<button class="btn ghost" data-rvback>‹ Günlüğe dön</button>';ana='<button class="btn" data-padim="1">Cevabı göster ›</button>'}
@@ -2203,12 +2211,13 @@ function tekrar(){
   const O=bakSec(b).filter(([k])=>k!=='bilgi'),ss=['iyi','biraz','zor'].map(k=>[k,pkSonra(p,k)]);
   const hx=(e.dersler||[]).find(z=>z.ders===b.ders)?.hedef,hc=hTam(hx)?hCumle(hx):'',HO={evet:'Ulaştım',yakin:'Yaklaştım',hayir:'Henüz değil'};
   if(!r.akt)r.akt=pkAkt(b);
-  govde=`<div class="dkbilgi"><div class="dkmeta">Senin kartın · ${meta}</div><p class="dktx">${esc(b.text)}</p>${t?`<p class="dktek">Tekniğin: <b>${esc(t.k)}</b></p>`:''}</div>
-  ${(r.y.hat||'').trim()?`<div class="pkcev"><span>Senin cevabın</span><p>${esc(r.y.hat)}</p></div>`:''}
+  govde=`<div class="pkq"><div class="dkmeta">Soru · ${meta}</div><p class="pkqt">${pkSoru(b)}</p>${(r.y.hat||'').trim()?`<p class="pkcv2">Senin cevabın: <i>“${esc(r.y.hat.trim())}”</i></p>`:'<p class="pkcv2">Cevabını aklından söyledin.</p>'}</div>
+  <div class="dkbilgi pkkart" style="--tc:${b.tur?TURRENK[b.tur]:'#c3cadb'}"><div class="dkmeta">Senin kartın${b.tur?` · <b style="color:${TURRENK[b.tur]}">${TURTAKMA[b.tur]}</b>`:''}</div><p class="dktx">${esc(b.text)}</p>${t?`<p class="dktek">Tekniğin: <b>${esc(t.k)}</b></p>`:''}</div>
+  <p class="pkkb">Ne kadar hatırladın?</p>
+  <div class="pkkar">${ss.map(([k,s2])=>`<button class="pkk ${k}" data-pk="${k}"><b>${PKR[k]}</b><span>${k==='zor'||s2.g<=1?'yarın':`${s2.g} gün sonra`}</span></button>`).join('')}</div>
+  <p class="pkneden"><b>Neden?</b> Bir bilgiyi unutmaya başladığın anda hatırlamaya çalışmak onu daha kalıcı yapar. İyi bildiğin kartlar daha seyrek gelir.</p>
   ${O.length?`<details class="pkcal"><summary>O gün kartla yaptığın çalışma</summary>${O.map(([k,l,h])=>`<div class="pkbak"><h3>${esc(l)}</h3>${h}</div>`).join('')}</details>`:''}
   ${hc?`<details class="pkcal"><summary>Bu dersteki hedefin</summary><p><b>${esc(hc)}</b></p><div class="chips">${Object.entries(HO).map(([k,l])=>`<button class="chip ${r.y.hol===k?'on':''}" data-phol="${k}" aria-pressed="${r.y.hol===k}">${l}</button>`).join('')}</div></details>`:''}
-  <p class="pkkb">Ne kadar hatırladın?</p>
-  <div class="pkkar">${ss.map(([k,s2])=>`<button class="pkk ${k}" data-pk="${k}"><b>${PKR[k]}</b><span>${k==='zor'?'Yarın yeniden gelsin':k==='biraz'?`${s2.g} gün sonra gelsin`:`${s2.g} gün sonra gelsin`}</span></button>`).join('')}</div>
   <details class="pkcal"><summary>Bir alıştırma daha yap <span class="note">(isteğe bağlı)</span></summary>${pkAktView(b)}</details>`;
   geri='<button class="btn ghost" data-padim="0">‹ Soruya dön</button>'}
  return gorev({bar:pkNok(r),baslik,alt,yp:'pek',govde,geri,ana});
