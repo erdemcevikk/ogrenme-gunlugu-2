@@ -1035,8 +1035,21 @@ main{padding:18px max(16px,3vw) 60px}
 .klp{max-width:620px;margin:0 auto;position:static}
 .klmakp{max-width:760px}
 .klson{text-align:center;margin:18px 0 0}
+
+/* kaydırma ipuçları */
+.dkpw{position:relative}
+.dkpw.peek{padding-right:14px}.dkpw.peekl{padding-left:10px}
+.dkpw.peek::after,.dkpw.peekl::before{content:"";position:absolute;top:22px;bottom:22px;width:11px;background:var(--sf);border:1.5px solid var(--line);opacity:.85}
+.dkpw.peek::after{right:0;border-left:0;border-radius:0 14px 14px 0}
+.dkpw.peekl::before{left:0;border-right:0;border-radius:14px 0 0 14px}
+.dknok{margin:0 0 10px}.dknok i{height:5px}
+.swh{display:none;margin:2px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.swh span{display:inline-block;background:#eef1fc;color:var(--blue);border-radius:12px;padding:2px 9px;font-weight:600;margin-right:4px}
+@media (hover:none) and (pointer:coarse){.swh{display:block}}
+.pkwrap .swh{margin:6px 0 4px}
+.pkq.in-l{animation:dkinl .4s cubic-bezier(.2,.8,.2,1) both}
 </style>
-<script>window.SURUM='v16';</script>
+<script>window.SURUM='v17';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1673,14 +1686,16 @@ function p2(){
   const fb=b.tur?TFB[b.tur]:b.emin?'Sorun değil. İlk pekiştirmede yeniden soracağız.':'';
   const ban=ko&&i===0?`<p class="dkkay">✓ ${ko.n} kart günlüğüne kaydedildi. Şimdi türlerini seç.</p>`:'';
   const govde=`${ban}
-  <div class="dkswipe" data-swipe="kart"><div class="dkcard dkflat ${anim}" style="--tc:${b.tur?TURRENK[b.tur]:'#c3cadb'}">
+  ${n>1?`<div class="pknok dknok" aria-hidden="true">${L.map(([,bb],j)=>`<i class="${j===i?'on':!bekler(bb)?'ok':''}"></i>`).join('')}</div>`:''}
+  <div class="dkpw ${i<n-1?'peek':''} ${i>0?'peekl':''}"><div class="dkswipe" data-swipe="kart"><div class="dkcard dkflat ${anim}" style="--tc:${b.tur?TURRENK[b.tur]:'#c3cadb'}">
    <div class="dkbilgi"><div class="dkmeta">Senin yazdığın bilgi · ${trDate(e.tarih,{day:'numeric',month:'long'})} · ${esc(b.ders)}</div>
    <p class="dktx">${esc(b.text)}</p></div>
+   ${n>1?'<p class="swh"><span>‹ kaydır ›</span> ya da alttaki düğmeler</p>':''}
    <div class="dkq3"><h2>Bu bilgi hangisine benziyor?</h2><button class="qbtn" data-yp="tur" aria-label="Yardım: türler" title="Yardım">?</button></div>
    <div class="dkops">${['kavram','sozel','kural'].map(ch).join('')}<button class="dkop em ${b.emin&&!b.tur?'on':''}" data-tsec="${key}|?" aria-pressed="${!!(b.emin&&!b.tur)}">${turIk('?')}<span class="dkot"><b>Emin değilim</b><span>Sorun değil; ilk pekiştirmede yeniden düşünürsün. Öğretmenine de sorabilirsin.</span></span></button></div>
    ${S.basit&&!TDIGER.includes(b.tur)?'':`<button class="btn link dkdg2" data-tdiger="${key}" aria-expanded="${!!ac}">${ac?'Diğer türleri gizle':`Başka bir tür (${TDIGER.length} tür daha) ›`}</button>`}
    ${ac?`<div class="dkops">${TDIGER.map(ch).join('')}</div>`:''}
-   ${fb?`<p class="dkfb">${fb}</p>`:''}</div></div>`;
+   ${fb?`<p class="dkfb">${fb}</p>`:''}</div></div></div>`;
   return gorev({bar:gvBar(yazAd(),ak,Math.max(6,Math.round(sec/n*100))).replace('<span>Türünü seç</span>',`<span>Türünü seç ${i+1}/${n}</span>`),govde,
    geri:i===0?`<button class="btn ghost" data-tab="bugun">Sonra yaparım</button>`:`<button class="btn ghost" data-dk="-1">‹ Önceki</button>`,ana:`<button class="btn ${i===n-1?'':'ghost'}" data-dk="1">${i===n-1?'Devam ›':'Sonraki ›'}</button>`});
  }
@@ -2276,7 +2291,8 @@ function pkOzet(a,y){const o=[];const p=(l,v)=>{if(String(v??'').trim())o.push([
  return o}
 function pkSoru(b){const ad=b.ad||adOner(b.text),q=/[“”"]/.test(ad)?esc(ad):`“${esc(ad)}”`;
  return ({sozel:`${q} hakkında ne hatırlıyorsun?`,kavram:`${q} nedir? Kendi cümlenle söyle ve yeni bir örnek ver.`,kural:`${q}: Kural neydi? Bir şey değişirse ne olur, neden?`,sorun:`${q}: Benzer bir soruyla karşılaşsan ilk adımın ne olurdu?`,tutum:`${q}: Bu konuda bu hafta ne yaptın?`,devinsel:`${q}: Hareketin adımlarını sırayla söyleyebilir misin? Nerede zorlanıyorsun?`,strateji:`${q}: Bu çalışma yolunu bu hafta kullandın mı? İşe yaradı mı?`,elestirel:`${q}: İddia neydi? Ona inanmak için hangi kanıtı isterdin?`})[b.tur]||`${q} hakkında ne hatırlıyorsun?`}
-function pkNok(r){const k=r.list.length-r.i;return `<div class="pknok" aria-hidden="true">${r.list.map((_,j)=>`<i class="${j<r.i||r.bitti?'ok':j===r.i?'on':''}"></i>`).join('')}</div>${r.bitti?'':`<div class="pkust"><b>Kart ${r.i+1} / ${r.list.length}</b><span>yaklaşık ${k*2} dakika kaldı</span></div>`}`}
+function pkNok(r){const dn=r.dn||{},k=r.list.filter((_,j)=>!dn[j]).length;return `<div class="pknok" aria-hidden="true">${r.list.map((_,j)=>`<i class="${j===r.i&&!r.bitti?'on':dn[j]||r.bitti?'ok':''}"></i>`).join('')}</div>${r.bitti?'':`<div class="pkust"><b>Kart ${r.i+1} / ${r.list.length}</b><span>yaklaşık ${Math.max(1,k)*2} dakika kaldı</span></div>`}`}
+function pkGit(d){const r=S.rev;if(!r||!r.list||r.bitti)return false;const j=r.i+d;if(j<0||j>=r.list.length)return false;r.i=j;r.adim=0;r.bak={};r.y={};r.akt=null;r.anim=d>0?'in-r':'in-l';return true}
 function tekrar(){
  const r=S.rev;
  if(r.bitti){const oz=r.ozet||[],say=k=>oz.filter(z=>z[1]===k).length;
@@ -2284,14 +2300,16 @@ function tekrar(){
  const [eid,bix]=r.list[r.i],e=S.entries.find(z=>z.id===eid),b=e.bilgiler[bix],t=T(b.tek),p=PK(e,b);
  if(r.adim==null){r.adim=0;r.bak={};r.y={}}
  const gf=Math.round((parse(TODAY)-parse(e.tarih))/864e5),once=gf<=0?'bugün':gf===1?'dün':gf+' gün önce';
- const meta=`${once} · ${esc(b.ders)}`;
+ const meta=`${once} · ${esc(b.ders)}`,an=r.anim||'';r.anim='';
  let govde='',geri='',ana='',baslik='',alt='';
  if(r.adim===0){baslik='Hatırlamaya çalış';
   govde=`${b.tur?'':`<div class="okbanner warn" style="margin:0 0 14px"><b>Önce bu kartın türünü bul.</b> Kaydederken bulamamıştın.<div class="tchips" style="margin-top:8px">${Object.keys(TURAD).map(id=>`<button class="tchip" data-pktur="${id}" style="--tc:${TURRENK[id]}"><b>${TURAD[id]}</b><span>${TURTAKMA[id]}</span></button>`).join('')}</div></div>`}
-  <div class="pkq"><div class="dkmeta">Soru · ${meta}</div><p class="pkqt">${pkSoru(b)}</p></div>
+  ${(r.dn||{})[r.i]?`<p class="okmsg" style="margin:0 0 10px">✓ Bu kartı pekiştirdin: ${PKR[r.dn[r.i]]}.</p>`:''}
+  <div class="dkpw ${r.i<r.list.length-1?'peek':''} ${r.i>0?'peekl':''}"><div class="dkswipe" data-swipe="pk"><div class="pkq ${an}"><div class="dkmeta">Soru · ${meta}</div><p class="pkqt">${pkSoru(b)}</p></div></div></div>
+  ${r.list.length>1?'<p class="swh"><span>‹ kaydır ›</span> önceki / sonraki kart</p>':''}
   <p class="pkyon">Kartına bakmadan cevabını <b>aklından söyle</b> ya da aşağıya yaz. Sonra “Cevabı göster”e bas.</p>
   <textarea class="pkyaz" data-py="hat" rows="3" placeholder="İstersen buraya yaz (isteğe bağlı)" aria-label="Cevabım">${esc(r.y.hat||'')}</textarea>`;
-  geri='<button class="btn ghost" data-rvback>‹ Günlüğe dön</button>';ana='<button class="btn" data-padim="1">Cevabı göster ›</button>'}
+  geri=r.i>0?'<button class="btn ghost" data-pkgit="-1">‹ Önceki</button>':'<button class="btn ghost" data-rvback>‹ Günlüğe dön</button>';ana=(r.dn||{})[r.i]?`<button class="btn" data-pkgit="1">${r.i<r.list.length-1?'Sonraki kart ›':'Bitir ›'}</button>`:'<button class="btn" data-padim="1">Cevabı göster ›</button>'}
  else{baslik='Kendi kartınla karşılaştır';
   const O=bakSec(b).filter(([k])=>k!=='bilgi'),ss=['iyi','biraz','zor'].map(k=>[k,pkSonra(p,k)]);
   const hx=(e.dersler||[]).find(z=>z.ders===b.ders)?.hedef,hc=hTam(hx)?hCumle(hx):'',HO={evet:'Ulaştım',yakin:'Yaklaştım',hayir:'Henüz değil'};
@@ -3448,7 +3466,8 @@ document.addEventListener('click',e=>{
    if(a.k==='kuraltam'&&(y.yeni||'').trim()&&!String(bb.urun.yeni||'').trim())bb.urun.yeni=y.yeni.trim();
    if(derinEksik(bb).length&&p.lvl>4)p.lvl=4}
   (r.ozet=r.ozet||[]).push([bb.ad||adOner(bb.text),ds.pk,p.next,p.lvl]);
-  if(r.i<r.list.length-1){r.i++;r.adim=0;r.bak={};r.y={};r.akt=null}else r.bitti=true;top()}
+  (r.dn=r.dn||{})[r.i]=ds.pk;{const n=r.list.length,nx=[...Array(n).keys()].map(k=>(r.i+1+k)%n).find(k=>!r.dn[k]);if(nx==null)r.bitti=true;else{r.i=nx;r.adim=0;r.bak={};r.y={};r.akt=null;r.anim='in-r'}}top()}
+ else if(ds.pkgit!=null){if(!pkGit(+ds.pkgit)&&+ds.pkgit>0){const r=S.rev,n=r.list.length,nx=[...Array(n).keys()].find(k=>!(r.dn||{})[k]);if(nx==null)r.bitti=true;else{r.i=nx;r.adim=0;r.bak={};r.y={};r.akt=null}}top()}
  else if(ds.tqa){const [id,i]=ds.tqa.split(':'),st=S.tq[id];st.ans=+i;if(+i===TQ[id][st.i%TQ[id].length].a)st.score++}
  else if(ds.tqn){const st=S.tq[ds.tqn];st.i++;st.ans=null}
  else if(ds.qa){S.quiz.ans=ds.qa;if(ds.qa===QUIZ[S.quiz.i%QUIZ.length].a)S.quiz.score++}
@@ -3479,9 +3498,9 @@ document.addEventListener('click',e=>{
  render();
 });
 document.addEventListener('pointerdown',e=>{const w=e.target.closest('.dkswipe');swX=w?[e.clientX,e.clientY,w.dataset.swipe]:null});
-document.addEventListener('pointerup',e=>{if(!swX)return;const [x0,y0,w]=swX;swX=null;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;const d=dx<0?1:-1;swEat=true;setTimeout(()=>swEat=false,60);clearTimeout(dkT);if(w==='kart')dkGit(d);else return;render()});
+document.addEventListener('pointerup',e=>{if(!swX)return;const [x0,y0,w]=swX;swX=null;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;const d=dx<0?1:-1;swEat=true;setTimeout(()=>swEat=false,60);clearTimeout(dkT);if(w==='kart')dkGit(d);else if(w==='pk'){if(!pkGit(d))return}else return;render()});
 document.addEventListener('click',e=>{if(swEat){swEat=false;e.stopPropagation();e.preventDefault()}},true);
-document.addEventListener('keydown',e=>{if(S.tab!=='yeni'||S.part!==2||!/^Arrow(Left|Right)$/.test(e.key)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const d=e.key==='ArrowRight'?1:-1,f=S.tfaz||'kart';if(f==='kart'){clearTimeout(dkT);dkGit(d)}else return;e.preventDefault();render()});
+document.addEventListener('keydown',e=>{if(S.tab==='gunluk'&&S.rev&&S.rev.list&&!S.rev.bitti&&!S.rev.adim&&/^Arrow(Left|Right)$/.test(e.key)&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(pkGit(e.key==='ArrowRight'?1:-1)){e.preventDefault();render()}return}if(S.tab!=='yeni'||S.part!==2||!/^Arrow(Left|Right)$/.test(e.key)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const d=e.key==='ArrowRight'?1:-1,f=S.tfaz||'kart';if(f==='kart'){clearTimeout(dkT);dkGit(d)}else return;e.preventDefault();render()});
 document.addEventListener('input',e=>{
  if(e.target.dataset&&e.target.dataset.hgf&&S.gform){S.gform[e.target.dataset.hgf]=e.target.value;save();return}
  if(e.target.dataset&&e.target.dataset.tat&&e.target.type==='text'){const [id,f]=e.target.dataset.tat.split(':'),T=S.tatil.find(x=>x.id===id);if(T){T[f]=e.target.value;save()}return}
