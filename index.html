@@ -23,6 +23,16 @@
 .bana-w{margin-top:auto;padding-top:28px;text-align:center}
 .bana{width:100%;min-height:54px;font-size:17px;border-radius:16px}
 .bbitti{font-weight:600;margin:0 0 10px}.bhaf{margin-top:10px}
+
+/* Sürüm 2: üst simgeler, başlık şeridi yok */
+.side>h1,.side>.date,#kim,.side>.help,#yukside{display:none!important}
+#ustik{position:fixed;top:10px;right:14px;z-index:40;display:flex;gap:8px}
+.ustb{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:58px;padding:6px 8px;border:1px solid var(--line);border-radius:14px;background:var(--sf);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(20,30,60,.08)}
+.ustb .ni{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ustb small{font-size:12px;font-weight:600;color:var(--mute)}
+.ustb[aria-current]{border-color:var(--blue);color:var(--blue)}.ustb[aria-current] small{color:var(--blue)}
+.bmer{margin:0 0 4px}.bslo{font-size:18px;margin:0 0 20px;line-height:1.4}
+.page-h,.bgun .btar{padding-right:140px}
+@media (max-width:640px){.side{padding:0!important;gap:0!important;height:0!important;min-height:0!important;overflow:visible;background:none!important;border:0!important}}
 </style>
 <style>
 :root{color-scheme:light;
@@ -906,7 +916,7 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .yukband{margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--blue);border-radius:16px;background:#eef2ff}.yukust{display:flex;gap:12px;align-items:flex-start}.yukic{font-size:28px;line-height:1}.yukust b{display:block;font-size:17px}.yukust span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .yukol{margin:12px 0 0;padding-left:22px}.yukol li{margin:6px 0;line-height:1.5}
 </style>
-<script>window.SURUM='v2';</script>
+<script>window.SURUM='v3';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -922,7 +932,7 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
   <div id="kim"></div>
   <button class="btn link help" data-wiz>Kullanım kılavuzu</button>
   <div id="yukside"></div>
-  <nav id="tabs" aria-label="Bölümler"></nav><div id="more"></div>
+  <nav id="tabs" aria-label="Bölümler"></nav><div id="more"></div><div id="ustik"></div>
   <div id="pomoMini"></div>
  </div>
  <main><div class="in" id="view"></div></main>
@@ -1322,7 +1332,7 @@ const KRY=[['artar','Artar'],['azalir','Azalır'],['degismez','Değişmez']];
 const TABS=[['bugun','Bugün','Bugün'],['yeni','Bugün ne öğrendim?','Yaz',2],['gunluk','Öğrenme günlüğüm','Günlüğüm'],['strateji','Araçlarım','Araçlar',1],['turler','Türleri öğren','Türler',1],['rapor','Raporlarım','Rapor',1],['ayarlar','Ayarlar','Ayarlar',1]];
 const tabOn=id=>S.tab===id||(id==='strateji'&&S.tab==='araclar')||(id==='bugun'&&S.tab==='yeni');
 const due=()=>S.entries.flatMap(e=>e.bilgiler.filter(b=>cardDue(e,b)));
-const ICP={kilavuz:'<circle class="f" cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.4-3.4z"/>',bugun:'<path d="M3 10.5 12 3l9 7.5"/><path class="f" d="M5 9.5V21h5v-6h4v6h5V9.5"/>',yeni:'<path class="f" d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',tur:'<path class="f" d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',gunluk:'<path class="f" d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',strateji:'<rect class="f" x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5.5C9 4.7 9.7 4 10.5 4h3c.8 0 1.5.7 1.5 1.5V8M3 13h18"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',turler:'<circle class="f" cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>',rapor:'<path class="f" d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',ayarlar:'<circle class="f" cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'};
+const ICP={yukle:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/>',yardim:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/>',kilavuz:'<circle class="f" cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.4-3.4z"/>',bugun:'<path d="M3 10.5 12 3l9 7.5"/><path class="f" d="M5 9.5V21h5v-6h4v6h5V9.5"/>',yeni:'<path class="f" d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',tur:'<path class="f" d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',gunluk:'<path class="f" d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',strateji:'<rect class="f" x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5.5C9 4.7 9.7 4 10.5 4h3c.8 0 1.5.7 1.5 1.5V8M3 13h18"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',turler:'<circle class="f" cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>',rapor:'<path class="f" d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',ayarlar:'<circle class="f" cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'};
 const ico=id=>ICP[id]?`<svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICP[id]}</svg>`:'';
 function renderTabs(){
  const n=due().length;
@@ -1370,10 +1380,10 @@ function yukAdim(){const o=yukOrtam(),A={
  android:['Sağ üstteki <b>⋮</b> (üç nokta) menüsüne dokun.','<b>“Uygulamayı yükle”</b> ya da <b>“Ana ekrana ekle”</b>yi seç.','<b>“Yükle”</b>ye dokun. Simge ana ekranına ve uygulama listene gelir.'],
  masa:['<b>Chrome</b> ya da <b>Edge</b> kullan.','Adres çubuğunun sağındaki <b>yükle simgesine</b> (ekran ve aşağı ok) tıkla. Görmüyorsan sağ üstteki <b>⋮</b> menüsünden <b>“Yükle: Öğrenme günlüğüm”</b> ü seç.','<b>“Yükle”</b>ye tıkla. Uygulama masaüstünde ve başlat menüsünde kendi simgesiyle açılır.']}[o];
  return `<ol class="yukol">${A.map(x=>`<li>${x}</li>`).join('')}</ol>`}
-function yukBand(){if(!yukVar()||(S.yukgiz&&!S.yukac))return '';
- const tek=YUKP&&yukOrtam()!=='uygulamaici';
+function yukBand(){if(!yukVar()||!S.yukac)return '';
+ const tek=false;
  return `<div class="yukband"><div class="yukust"><span class="yukic" aria-hidden="true">📲</span><div><b>Uygulamayı ${/android|ios/.test(yukOrtam())?'telefonuna':'cihazına'} yükle</b><span>Ana ekrandan tek dokunuşla ve internetsiz açılır. Kayıtların yine yalnızca bu cihazda kalır.</span></div></div>
-  <div class="row" style="margin-top:10px">${tek?'<button class="btn" data-yukle>Yükle</button>':`<button class="btn ${S.yukac?'ghost':''}" data-yukac>${S.yukac?'Adımları gizle':'Nasıl yüklenir?'}</button>`}<button class="btn link" data-yukgiz>Şimdi değil</button></div>
+  <div class="row" style="margin-top:10px">${tek?'<button class="btn" data-yukle>Yükle</button>':`<button class="btn ${S.yukac?'ghost':''}" data-yukac>${S.yukac?'Adımları gizle':'Nasıl yüklenir?'}</button>`}</div>
   ${S.yukac&&!tek?yukAdim():''}
   <p class="note" style="margin:8px 0 0">Yükledikten sonra uygulamayı hep ana ekrandaki simgeden aç.</p></div>`}
 function bugun(){
@@ -1394,10 +1404,10 @@ function bugun(){
  const sira=I.findIndex(x=>!x.ok),kalan=I.filter(x=>!x.ok).length,ad=P.ad?esc(P.ad.trim().split(/\s+/)[0]):'';
  const kart=(x,i)=>`<button class="bis ${x.ok?'ok':i===sira?'on':'sonra'}" ${x.at} ${i===sira?'aria-current="step"':''}><span class="bisi" style="--ic:${x.renk}" aria-hidden="true">${x.ok?'✓':x.ico}</span><span class="bist"><b>${i+1}. ${x.bas}</b><small>${x.ok?x.okalt:x.alt}</small></span></button>`;
  const kalDers=yazOk?prog.filter(x=>!yaz.has(x)):[];
- const ana=sira<0?`<p class="bbitti">Bugünlük işlerin bitti.</p><button class="btn ghost bana" data-tab="yeni">Bir ders daha yaz</button>`
+ const ana=sira<0?`<button class="btn ghost bana" data-tab="yeni">Bir ders daha yaz</button>`
   :`<button class="btn bana" ${I[sira].at}>${I[sira].dug}</button>`;
  return yukBand()+yedekHat()+`<div class="bgun"><p class="btar">${trDate(TODAY,{weekday:'long',day:'numeric',month:'long'})}</p>
- <h2 class="bmer">Merhaba${ad?' '+ad:''},<br>${kalan?`bugün ${kalan} işin var.`:'bugünlük bu kadar.'}</h2>
+ <h2 class="bmer">Merhaba${ad?' '+ad:''},</h2><p class="bslo">${kalan?'Bugün öğrendiklerini yaz, sonra pekiştir.':'Bugünlük işlerin bitti. Yarın görüşürüz.'}</p>
  <div class="bisler">${I.map(kart).join('')}</div>
  ${kalDers.length?`<p class="note bkal">Başka bir ders de yazabilirsin: ${kalDers.map(x=>`<button class="chip sm kalb" data-yenders="${esc(x)}">+ ${esc(x)}</button>`).join(' ')}</p>`:''}
  <div class="bana-w">${ana}<p class="note bhaf">Bu hafta ${hG} gün yazdın.</p></div></div>${yedekUyari()}`}
@@ -3055,7 +3065,7 @@ function render(){
  gorUygula();document.body.className=document.body.className.replace(/\bt-\S+/g,'').trim()+' t-'+S.tab;renderTabs();
  if(S.basit&&['strateji','araclar','rapor'].includes(S.tab))S.tab='bugun';
  $('#view').innerHTML=({bugun,yeni,gunluk,strateji,araclar,turler,rapor,ayarlar,kilavuz}[S.tab]||bugun)();
- $('#kim').innerHTML=kimHtml();{const y=$('#yukside');if(y)y.innerHTML=yukVar()?'<button class="btn link help" data-yukac>📲 Uygulamayı yükle</button>':''}
+ $('#kim').innerHTML=kimHtml();{const u=$('#ustik');if(u)u.innerHTML=`${yukVar()?`<button class="ustb" ${YUKP&&yukOrtam()!=='uygulamaici'?'data-yukle':'data-yukac'} aria-label="Uygulamayı yükle"><span aria-hidden="true">${ico('yukle')}</span><small>Yükle</small></button>`:''}<button class="ustb" data-wiz aria-label="Kullanım kılavuzu" ${S.tab==='kilavuz'?'aria-current="page"':''}><span aria-hidden="true">${ico('yardim')}</span><small>Kılavuz</small></button>`}{const y=$('#yukside');if(y)y.innerHTML=yukVar()?'<button class="btn link help" data-yukac>📲 Uygulamayı yükle</button>':''}
  $('#pomoMini').innerHTML=pomoMini();
  wzEl.innerHTML=S.wiz!=null?wizard():'';
  ypEl.innerHTML=ypHtml();if(S.yp)setTimeout(()=>ypEl.querySelector('[data-ypk]')?.focus(),0);
