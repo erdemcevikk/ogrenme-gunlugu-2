@@ -1048,8 +1048,39 @@ main{padding:18px max(16px,3vw) 60px}
 @media (hover:none) and (pointer:coarse){.swh{display:block}}
 .pkwrap .swh{margin:6px 0 4px}
 .pkq.in-l{animation:dkinl .4s cubic-bezier(.2,.8,.2,1) both}
+
+.kar{max-width:520px;margin:8px auto 24px;display:flex;flex-direction:column;gap:12px}
+.kar h1{font-size:28px;line-height:1.2;margin:4px 0 0;color:var(--ink)}
+.karust{margin:0;font-size:14px;font-weight:600;color:#5b6475}
+.karl{margin:0;font-size:17px;color:var(--ink)}
+.karnok{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
+.karnok i{width:8px;height:8px;border-radius:50%;background:#cfd5df}
+.karnok i.on{width:24px;border-radius:5px;background:var(--ink)}
+.karnok i.ok{background:#8a94a6}
+.karad{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:22px;position:relative}
+.karad li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative}
+.karad li+li::before{content:'';position:absolute;left:36px;top:-21px;height:20px;border-left:2px dashed #b8c0cc}
+.karad b{display:block;font-size:18px;margin-bottom:2px}
+.karad span{font-size:15.5px;line-height:1.45;color:var(--ink)}
+.kai{flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.kai svg,.kaibig svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ka-y .kai{background:#e6efff;color:#1f5fd1}.ka-t .kai{background:#fff1e0;color:#a35200}.ka-p .kai{background:#e3f5ec;color:#16774a}
+.kaibig{width:64px;height:64px;border-radius:18px;background:#e6efff;color:#1f5fd1;display:grid;place-items:center;align-self:center}
+.kaibig svg{width:34px;height:34px}
+.kar:has(.kaibig) h1,.kar:has(.kaibig)>.karl{text-align:center}
+.btn.karbtn{width:100%;min-height:52px;font-size:18px;justify-content:center}
+.karnot{margin:0;font-size:14px;color:#4a5263;text-align:center}
+.karlb{display:block;margin:8px 0 0;font-weight:600;font-size:16px}
+.kar input[type=text]{width:100%;font-size:17px;padding:12px 14px}
+.karsin{display:flex;flex-wrap:wrap;gap:10px}
+.ksn{min-width:56px;min-height:52px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:#fff;font:inherit;font-size:18px;font-weight:600;color:var(--ink);cursor:pointer}
+.ksn.on{border-color:#1f5fd1;background:#e6efff;color:#123e8c}
+.karders .ksn{font-size:16px}
+.karbil{background:#f4f6f9;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5}
+.karalt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.karalt .karbtn{width:auto;flex:1;max-width:260px}
 </style>
-<script>window.SURUM='v17';</script>
+<script>window.SURUM='v18';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1513,7 +1544,7 @@ function yukBand(){if(!yukVar()||!S.yukac)return '';
   <h2>Uygulamayı ${/android|ios/.test(yukOrtam())?'telefonuna':'cihazına'} yükle</h2>${yukAdim()}
   <p class="note">Sonra uygulamayı hep ana ekrandaki simgeden aç. Kayıtların bu cihazda kalır.</p></div></div>`}
 function bugun(){
- if(!S.profil.ok)return `<h2 class="page-h">Hoş geldin</h2>`+yukBand()+setupHtml();
+ if(!S.profil.ok)return karsilama();
  const P=S.profil,gi=gunIdx(),hs=haftaBasi(TODAY),tt=tatilMi(TODAY),prog=tt?[]:[...new Set(S.program[gi]||[])];
  const yaz=new Set(S.entries.filter(e=>e.tarih===TODAY).flatMap(e=>e.bilgiler.map(b=>b.ders)));
  const L=deste(),tas=!ornekTaslak()&&(L.length||(D().dersler||[]).some(z=>(z.metin||'').trim()));
@@ -1587,6 +1618,30 @@ function p0(orn=''){
   geri:'<button class="btn ghost" data-tab="gunluk">‹ Günlüğüm</button>',
   ana:`<button class="btn" data-part="1" data-yi="0" ${sec.length?'':'disabled'}>${sec.length?`Yazmaya başla: ${esc(sec[0])} ›`:'Önce bir ders seç'}</button>`});
 }
+function karsilama(){
+ const k=+S.kar||0,P=S.profil,nok=`<div class="karnok">${[0,1,2].map(i=>`<i class="${i===k?'on':i<k?'ok':''}"></i>`).join('')}</div>`;
+ const PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+ const TAG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>';
+ const PEK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>';
+ if(k===0)return `<div class="kar">${nok}<p class="karust">Öğrenme günlüğüm</p><h1>Okulda öğrendiklerin kalıcı olsun</h1><p class="karl">Her gün 10 dakika, üç adım:</p>
+ <ol class="karad">
+ <li class="ka-y"><span class="kai">${PEN}</span><div><b>1. Yaz</b><span>Okulda öğrendiklerini kendi cümlelerinle yaz. Her satır bir kart olur.</span></div></li>
+ <li class="ka-t"><span class="kai">${TAG}</span><div><b>2. Türünü seç</b><span>Bu bir kavram mı, kural mı, akılda tutulacak bir bilgi mi?</span></div></li>
+ <li class="ka-p"><span class="kai">${PEK}</span><div><b>3. Pekiştir</b><span>Zamanı gelince kartına bakmadan hatırlamaya çalış.</span></div></li></ol>
+ <button class="btn karbtn" data-kar="1">Başlayalım ›</button><p class="karnot">Puan yok, sınav yok. Kayıtların yalnızca bu cihazda.</p>${yukBand()}</div>`;
+ if(k===1){const sn=+P.sinif||7,ana=[5,6,7,8],hep=S.karhep||!ana.includes(sn);
+ return `<div class="kar">${nok}<h1>Seni tanıyalım</h1><p class="karl">İki soru, sonra başlıyoruz.</p>
+ <label class="karlb" for="kar-ad">Adın <span class="note">(isteğe bağlı)</span></label><input type="text" id="kar-ad" data-pf="ad" value="${esc(P.ad)}" maxlength="60" placeholder="Örneğin Elif">
+ <p class="karlb">Kaçıncı sınıftasın?</p><div class="karsin">${(hep?SINIFLAR:ana).map(n=>`<button class="ksn${n===sn?' on':''}" data-kars="${n}" aria-pressed="${n===sn}">${n}</button>`).join('')}</div>
+ ${hep?'':'<button class="btn link" data-karhep>Başka bir sınıf ›</button>'}
+ <div class="karbil">Dönem ve eğitim yılı tarihten bulundu: <b>${P.donem}. dönem · ${esc(P.yil)}</b>. Okulunu, şubeni ve ders programını sonra <b>Ayarlar</b>'da ekleyebilirsin.</div>
+ <div class="karalt"><button class="btn link" data-kar="0">‹ Geri</button><button class="btn karbtn" data-kar="2">Devam ›</button></div></div>`}
+ const gi=gunIdx(),prog=tatilMi(TODAY)?[]:[...new Set(S.program[gi]||[])],sec=prog.includes(S.karders)?S.karders:prog[0]||'';
+ const ad=(P.ad||'').trim().split(/\s+/)[0];
+ return `<div class="kar">${nok}<span class="kaibig">${PEN}</span><h1>Hazırsın${ad?', '+esc(ad):''}!</h1><p class="karl">İlk işin: bugün işlediğin bir dersi seç ve öğrendiğin bir şeyi yaz.</p>
+ ${prog.length?`<div class="karsin karders">${prog.map(d=>`<button class="ksn${d===sec?' on':''}" data-karders="${esc(d)}" aria-pressed="${d===sec}">${esc(d)}</button>`).join('')}</div><p class="karnot">Bu dersler örnek bir programdan geliyor. Kendi programını sonra Ayarlar'da değiştirirsin.</p>`:'<p class="karnot">Bugün programında ders yok; yazarken dersi kendin seçersin.</p>'}
+ <button class="btn karbtn" data-karbit="1">${sec?esc(sec)+' dersini yaz ›':'Yazmaya başla ›'}</button>
+ <div class="karalt"><button class="btn link" data-kar="1">‹ Geri</button><button class="btn link" data-karbit="0">Önce uygulamayı gezeyim</button></div></div>`}
 function setupHtml(){const P=S.profil;return `<div class="setup"><h2>Önce kendini tanıt</h2><p class="lead">Kayıtların hangi sınıfa ve döneme ait olduğunu bilmek için. Bu bilgileri sonra <b>Ayarlar</b> bölümünden değiştirebilirsin. Adın ve okulun yalnızca bu cihazda kalır, raporlarının başında görünür.</p>${profilForm()}<div class="row"><button class="btn" data-pfsave>Kaydet ve devam et</button></div></div><p class="note">Bu bilgiler her kayda eklenir; böylece istatistiklerin, öz değerlendirmelerin ve raporların sınıf ve döneme göre ayrılır.</p>`}
 function profilForm(){const P=S.profil;return `<div class="pgrid"><div><label for="pf-ad">Adım soyadım <span class="note">(isteğe bağlı)</span></label><input type="text" id="pf-ad" data-pf="ad" value="${esc(P.ad)}" maxlength="60"></div><div><label for="pf-okul">Okulum <span class="note">(isteğe bağlı)</span></label><input type="text" id="pf-okul" data-pf="okul" value="${esc(P.okul)}" maxlength="80"></div>
  <div><label for="pf-sinif">Sınıfım</label><select id="pf-sinif" data-pf="sinif">${SINIFLAR.map(n=>`<option value="${n}" ${+P.sinif===n?'selected':''}>${n}. sınıf</option>`).join('')}</select></div><div><label for="pf-sube">Şubem</label><input type="text" id="pf-sube" data-pf="sube" value="${esc(P.sube)}" maxlength="4" placeholder="ör. B"></div>
@@ -2055,7 +2110,7 @@ function ana(){
  const sol=bugunMu?bugun():ince;
  return `<div class="anaw ${bugunMu?'':'gecmis'}"><div class="ana-l">${sol}</div><div class="ana-r"><div class="ara"><h2>${S.gdue?'Pekiştirilecek kartlar':'Bu hafta'}</h2><span></span></div>${gunluk()}</div></div>`}
 function ustBar(){
- if(S.tab==='yeni'||(S.rev&&S.rev.list&&S.tab==='gunluk')||(S.edit&&S.tab==='gunluk'))return '';
+ if(!S.profil.ok||S.tab==='yeni'||(S.rev&&S.rev.list&&S.tab==='gunluk')||(S.edit&&S.tab==='gunluk'))return '';
  const ev=S.tab==='gunluk';
  return `<div class="ustbar">${ev?'<span class="ubt">Öğrenme günlüğüm</span>':'<button class="btn link ubg" data-tab="gunluk">‹ Öğrenme günlüğüm</button>'}<button class="canta" data-more aria-expanded="${!!S.more}">${CANTA}<span>Çantam</span></button></div>`}
 const CANTA='<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6V5a3 3 0 0 1 6 0v1"/><rect x="4.5" y="6" width="15" height="15" rx="4"/><path d="M8.5 13h7v4h-7z"/></svg>';
@@ -3304,6 +3359,12 @@ document.addEventListener('click',e=>{
   else if(ds.edgit==='yon'){S.tfaz='yontem';S.yzor=null;const A=dkAday(L);S.ykart=Math.max(0,A.findIndex(([e2,,b2])=>e2.id===e.id&&b2===bi));S.ydk=0}
   else{k.bitti=false;S.tfaz='calis';S.dkc={eid:e.id,bi};S.dkyap='';S.dkyarim=''}
   top()}}
+ else if(ds.kar!=null){S.kar=+ds.kar;top()}
+ else if(ds.kars){S.profil.sinif=+ds.kars}
+ else if('karhep' in ds){S.karhep=1}
+ else if(ds.karders!=null){S.karders=ds.karders}
+ else if(ds.karbit!=null){S.profil.ok=true;S.profil.donem=donemOf(TODAY);S.profil.yil=yilOf(TODAY);const gi=gunIdx(),prog=tatilMi(TODAY)?[]:[...new Set(S.program[gi]||[])],d=prog.includes(S.karders)?S.karders:prog[0]||'';S.kar=0;S.karhep=0;S.karders='';
+  if(ds.karbit==='1'){S.draft={gun:gi,dersler:d?[{ders:d,konu:'',kazanim:'',metin:'',kartlar:[]}]:[]};S.part=d?1:0;S.yi=0;S.cur=null;S.tfaz='kart';S.tses=[];S.tgun=null;S.dkdon=0;S.dkc=null;S.kayitok=null;S.dkyap='';S.dkyarim='';S.edit=null;S.rev=null;S.tab='yeni'}else{S.tab='gunluk'}top()}
  else if(ds.yenders!=null){S.draft={gun:gunIdx(),dersler:ds.yenders?[{ders:ds.yenders,konu:'',kazanim:'',metin:'',kartlar:[]}]:[]};S.part=ds.yenders?1:0;S.yi=0;S.cur=null;S.tfaz='kart';S.tses=[];S.tgun=null;S.dkdon=0;S.dkc=null;S.kayitok=null;S.dkyap='';S.dkyarim='';S.edit=null;S.rev=null;S.tab='yeni';top()}
  else if('yukle' in ds){if(YUKP){const e=YUKP;e.prompt();e.userChoice.then(c=>{if(c.outcome==='accepted'){YUKP=null;S.yukgiz=1;S.yukac=0}render()}).catch(()=>{})}else S.yukac=1}
  else if('yukac' in ds){if(YUKP&&!S.yukac&&S.tab!=='bugun'){S.tab='bugun';S.yukgiz=0;top()}else{S.yukac=S.tab==='bugun'?(S.yukac?0:1):1;S.yukgiz=0;if(S.tab!=='bugun'){S.tab='bugun';top()}}}
