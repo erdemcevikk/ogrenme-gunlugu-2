@@ -924,7 +924,7 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .yukband{margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--blue);border-radius:16px;background:#eef2ff}.yukust{display:flex;gap:12px;align-items:flex-start}.yukic{font-size:28px;line-height:1}.yukust b{display:block;font-size:17px}.yukust span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .yukol{margin:12px 0 0;padding-left:22px}.yukol li{margin:6px 0;line-height:1.5}
 </style>
-<script>window.SURUM='v4';</script>
+<script>window.SURUM='v5';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -3064,7 +3064,7 @@ function ypLink(id,b){return `<button class="btn link yq" data-yp="${id}"><span 
 function ypHtml(){if(!S.yp)return '';const f=YP[S.yp]||(()=>YPX[S.yp]);const r=f&&f();if(!r)return '';
  return `<div class="ypw" data-ypbg><div class="yp" role="dialog" aria-modal="true" aria-labelledby="yph"><header><h3 id="yph">${r[0]}</h3><button class="btn ghost sm" data-ypk aria-label="Yardımı kapat">Kapat</button></header>${r[1]}</div></div>`}
 const ypEl=document.createElement('div');document.body.appendChild(ypEl);
-ypEl.addEventListener('click',e=>{if(e.target.matches('[data-ypbg]')){S.yp=null;render()}if(e.target.matches('.yukov')){S.yukac=0;render()}});
+ypEl.addEventListener('click',e=>{if(e.target.matches('[data-ypbg]')){S.yp=null;render()}});document.addEventListener('click',e=>{if(e.target.matches('.yukov')){S.yukac=0;render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.yp){S.yp=null;render()}});
 
 function render(){
