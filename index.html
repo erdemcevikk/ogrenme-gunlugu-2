@@ -54,6 +54,22 @@
 .ydet{margin-top:12px}.ydet>summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:15px}
 body.t-yeni #ustik{display:none}
 .yalt{margin-top:18px;text-align:center}.ylink{font-size:15.5px}
+
+/* Sürüm 2: Türünü seç */
+.dkkay{margin:0 0 12px;color:var(--ok);font-weight:600;font-size:15px}
+.dkflat{border:0!important;box-shadow:none!important;padding:0!important;background:transparent!important}
+.dkq3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px}.dkq3 h2{font-size:20px;margin:0}
+.dkops{display:flex;flex-direction:column;gap:10px}
+.dkop{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--sf);font:inherit;color:inherit;cursor:pointer}
+.dkop:hover{border-color:var(--tc,#9aa3b5)}
+.dkop.on{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 9%,var(--sf));box-shadow:0 0 0 1.5px var(--tc) inset}
+.dkik{flex:none;width:48px;height:48px;border-radius:13px;background:var(--tc);display:grid;place-items:center}
+.dkik svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dkot{display:flex;flex-direction:column;gap:2px;min-width:0}.dkot b{font-size:17px}.dkot>span{color:var(--mute);font-size:14.5px;line-height:1.4}.dkot small{font-size:12.5px;color:var(--mute);font-weight:600;letter-spacing:.02em}
+.dkok{position:absolute;top:10px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--tc);color:#fff;font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center}
+.dkdg2{display:block;margin:12px auto 0;font-size:15.5px}
+.dkop .dkok{background:var(--tc)!important;color:#fff!important;border:0!important;box-shadow:none!important;width:26px!important;height:26px!important}
+body.t-yeni .dkban{display:none}
 </style>
 <style>
 :root{color-scheme:light;
@@ -937,7 +953,7 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .yukband{margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--blue);border-radius:16px;background:#eef2ff}.yukust{display:flex;gap:12px;align-items:flex-start}.yukic{font-size:28px;line-height:1}.yukust b{display:block;font-size:17px}.yukust span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .yukol{margin:12px 0 0;padding-left:22px}.yukol li{margin:6px 0;line-height:1.5}
 </style>
-<script>window.SURUM='v6';</script>
+<script>window.SURUM='v7';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1525,6 +1541,9 @@ function tKart(e,b,bi){const key=e.id+'|'+bi,ac=(S.tdiger||{})[key]||TDIGER.incl
   ${b.tur?`<div class="tkm">${b.tek&&T(b.tek)?`Yöntem: <b>${T(b.tek).k}</b> · `:''}<button class="btn link" data-edit="${key}">${b.tek?'Yöntemli çalışmanı aç':'İstersen bir yöntemle çalış'}</button></div>`:''}</li>`}
 const TORN={sozel:'ör. Türkiye’nin başkenti Ankara',kavram:'ör. Memeli nedir, hangileri memeli?',kural:'ör. “Eğer…, o zaman…”'};
 const TFB={sozel:'Başka örneği yok, aynen hatırlanır: sözel bilgi.',kavram:'Yeni örneklerini bulabiliyorsan kavramdır.',kural:'“Eğer…, o zaman…” diye söyleyebiliyorsan kuraldır.',sorun:'Çözüm yolunu kendin bulacaksan sorun çözmedir.',tutum:'Bir tercihini ya da davranışını anlatıyorsa tutumdur.',devinsel:'Elle, bedenle yapılan bir işse devinsel işlemdir.',bilissel:'Nasıl çalışacağını anlatıyorsa bilişsel stratejidir.',elestirel:'Bir iddiayı kanıtla tartıyorsan eleştirel düşünmedir.'};
+const TURTN={kavram:['Bir şeyin ne olduğunu, özelliklerini anlatır.','“Üçgen, üç kenarlı kapalı şekildir.”'],sozel:['Ad, tarih, yer gibi aynen hatırlanan bilgi.','“Türkiye’nin başkenti Ankara’dır.”'],kural:['“Eğer … ise …” diye söylenebilir.','“Isınan madde genleşir.”'],sorun:['Çözüm yolunu kendin bulursun.','“36 sandalyeyi eşit sıralara diz.”'],tutum:['Bir tercihin ya da davranışın.','“Sıramı beklerim.”'],devinsel:['Elle, bedenle yapılan bir iş.','“Turnike atışı yapmak.”'],bilissel:['Nasıl çalışacağını anlatır.','“Okumadan önce soru sorarım.”'],elestirel:['Bir iddiayı kanıtla tartarsın.','“Reklamdaki iddia doğru mu?”']};
+const TURIK={kavram:'<circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.5"/>',sozel:'<path d="M9 17h6M10 20h4"/><path d="M12 3.5a5.5 5.5 0 0 0-3.2 10c.6.5.9 1.1.9 1.8V15h4.6v.3c0-.7.3-1.3.9-1.8A5.5 5.5 0 0 0 12 3.5z"/>',kural:'<path d="M4 12h11M11 7.5l4.5 4.5-4.5 4.5M19.5 5v14"/>',sorun:'<path d="M9 4h3v3a2 2 0 1 0 0 0v0h3v3a2 2 0 1 1 0 4v3h-3a2 2 0 1 0-3 0H6v-3a2 2 0 1 1 0-4V7h3z"/>',tutum:'<path d="M12 19s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 7a3.8 3.8 0 0 1 7 2.5C19 14.6 12 19 12 19z"/>',devinsel:'<path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-.5a5.5 5.5 0 0 1-4.6-2.5L4 14.5a1.5 1.5 0 0 1 2.4-1.8L8 14.5"/>',bilissel:'<circle cx="12" cy="12" r="8"/><path d="M15 9l-2 4-4 2 2-4z"/>',elestirel:'<path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/>','?':'<path d="M9.5 9.2a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2 1-1.2 1.8v.6"/><circle cx="12" cy="17.2" r=".7" fill="currentColor"/>'};
+const turIk=id=>`<span class="dkik" style="--tc:${id==='?'?'#9aa3b5':TURRENK[id]}" aria-hidden="true"><svg viewBox="0 0 24 24">${TURIK[id]}</svg></span>`;
 let dkT=null,swX=null,swEat=false;
 function dkList(){const ses=new Set(S.tses||[]);return S.entries.filter(e=>!e.ornek&&(!S.tgun||e.id===S.tgun)).flatMap(e=>e.bilgiler.map((b,bi)=>[e,b,bi]).filter(([e2,b,bi])=>bekler(b)||ses.has(e2.id+'|'+bi))).sort((x,y)=>x[0].tarih.localeCompare(y[0].tarih))}
 function yontemFor(tur){const L=TEK.filter(t=>tur==='sozel'?!t.tur:t.tur===tur);return [...L.filter(t=>t.all),...L.filter(t=>!t.all&&!t.last&&t.id!=='yineleme')].slice(0,3)}
@@ -1571,20 +1590,20 @@ function p2(){
  const ak=S.basit&&faz==='bitti'?3:{kart:2,yontem:3,calis:3,bitti:4}[faz],NV={kart:[D().dersler.length?['Yaz','data-part="1"']:['Dersler','data-part="0"'],S.basit||!dkAday(L).length?['Bitti','data-tfaz="bitti"']:['Kartla çalış','data-tfaz="yontem"']],yontem:[['Türünü seç','data-tfaz="kart"'],['Bitti','data-tfaz="bitti"']],calis:[['Tekniğini seç','data-tfaz="yontem"'],['Bitti','data-tfaz="bitti"']],bitti:[S.basit||!dkAday(L).length?['Türünü seç','data-tfaz="kart"']:['Kartla çalış','data-tfaz="yontem"'],null]}[faz],bar=gvBar(yazAd(),ak,faz==='kart'?Math.max(6,Math.round(sec/n*100)):faz==='yontem'?35:faz==='calis'?70:100)+ynav(...NV);
  if(faz==='kart'){
   const i=S.tdk=Math.min(Math.max(0,S.tdk||0),n-1),[e,b,bi]=L[i],key=e.id+'|'+bi,ac=(S.tdiger||{})[key]||TDIGER.includes(b.tur);
-  const ch=(id,alt)=>`<button class="dkch ${b.tur===id?'on':''}" data-tsec="${key}|${id}" aria-pressed="${b.tur===id}" style="--tc:${TURRENK[id]}"><b>${TURAD[id]}</b><span>${alt}</span></button>`;
+  const ch=(id)=>`<button class="dkop ${b.tur===id?'on':''}" data-tsec="${key}|${id}" aria-pressed="${b.tur===id}" style="--tc:${TURRENK[id]}">${turIk(id)}<span class="dkot"><b>${TURTAKMA[id]}</b><span>${TURTN[id][0]} Ör. ${TURTN[id][1]}</span><small>${TURAD[id]}</small></span>${b.tur===id?'<i class="dkok" aria-hidden="true">✓</i>':''}</button>`;
   const fb=b.tur?TFB[b.tur]:b.emin?'Sorun değil. İlk pekiştirmede yeniden soracağız.':'';
-  const ban=ko?`<div class="okbanner dkban"><span>✓ <b>${ko.n} kart günlüğüne kaydedildi.</b></span><button class="btn ghost sm" data-tab="bugun">Sonra yaparım</button></div>`:'';
-  const govde=`${ban}<div class="dkhead"><b>Kart ${i+1} / ${n}</b><span class="dkdots" aria-hidden="true">${L.map((z,j)=>`<i class="${j===i?'on':''} ${bekler(z[1])?'':'ok'}"></i>`).join('')}</span></div>
-  <div class="dkswipe" data-swipe="kart"><div class="dkcard ${anim}" style="--tc:${b.tur?TURRENK[b.tur]:'#c3cadb'}">
+  const ban=ko&&i===0?`<p class="dkkay">✓ ${ko.n} kart günlüğüne kaydedildi. Şimdi türlerini seç.</p>`:'';
+  const govde=`${ban}
+  <div class="dkswipe" data-swipe="kart"><div class="dkcard dkflat ${anim}" style="--tc:${b.tur?TURRENK[b.tur]:'#c3cadb'}">
    <div class="dkbilgi"><div class="dkmeta">Senin yazdığın bilgi · ${trDate(e.tarih,{day:'numeric',month:'long'})} · ${esc(b.ders)}</div>
    <p class="dktx">${esc(b.text)}</p></div>
-   <p class="dkq2">Bu bilgi hangi türden?</p>
-   <div class="dkchips">${TANA.map(id=>ch(id,`${TURTAKMA[id]} · ${TORN[id]}`)).join('')}<button class="dkch em ${b.emin&&!b.tur?'on':''}" data-tsec="${key}|?" aria-pressed="${!!(b.emin&&!b.tur)}"><b>Emin değilim</b><span>Sonra yeniden sorulur</span></button></div>
-   ${S.basit&&!TDIGER.includes(b.tur)?'':`<button class="dkch dkdg" data-tdiger="${key}" aria-expanded="${!!ac}"><b>${ac?'− Diğer türleri gizle':'+ Başka bir tür'}</b><span>${ac?'Yalnızca üç ana türü göster':'Sorun çözme, tutum, devinsel işlem, bilişsel strateji, eleştirel düşünme'}</span></button>`}
-   ${ac?`<div class="dkchips sm">${TDIGER.map(id=>ch(id,TURTAKMA[id])).join('')}</div>`:''}
+   <div class="dkq3"><h2>Bu bilgi hangisine benziyor?</h2><button class="qbtn" data-yp="tur" aria-label="Yardım: türler" title="Yardım">?</button></div>
+   <div class="dkops">${['kavram','sozel','kural'].map(ch).join('')}<button class="dkop em ${b.emin&&!b.tur?'on':''}" data-tsec="${key}|?" aria-pressed="${!!(b.emin&&!b.tur)}">${turIk('?')}<span class="dkot"><b>Emin değilim</b><span>Sorun değil; ilk pekiştirmede yeniden düşünürsün. Öğretmenine de sorabilirsin.</span></span></button></div>
+   ${S.basit&&!TDIGER.includes(b.tur)?'':`<button class="btn link dkdg2" data-tdiger="${key}" aria-expanded="${!!ac}">${ac?'Diğer türleri gizle':`Başka bir tür (${TDIGER.length} tür daha) ›`}</button>`}
+   ${ac?`<div class="dkops">${TDIGER.map(ch).join('')}</div>`:''}
    ${fb?`<p class="dkfb">${fb}</p>`:''}</div></div>`;
-  return gorev({bar,baslik:'Türünü seç',alt:'Sarı kutudaki bilgiyi oku, türüne dokun. Sıradaki kart kendiliğinden gelir.',yp:'tur',govde,
-   geri:`<button class="btn ghost" data-dk="-1" ${i===0?'disabled':''}>‹ Önceki</button>`,ana:`<button class="btn ${i===n-1?'':'ghost'}" data-dk="1">${i===n-1?'Devam ›':'Sonraki ›'}</button>`});
+  return gorev({bar:gvBar(yazAd(),ak,Math.max(6,Math.round(sec/n*100))).replace('<span>Türünü seç</span>',`<span>Türünü seç ${i+1}/${n}</span>`),govde,
+   geri:i===0?`<button class="btn ghost" data-tab="bugun">Sonra yaparım</button>`:`<button class="btn ghost" data-dk="-1">‹ Önceki</button>`,ana:`<button class="btn ${i===n-1?'':'ghost'}" data-dk="1">${i===n-1?'Devam ›':'Sonraki ›'}</button>`});
  }
  if(faz==='yontem'){
   const A=dkAday(L),[e,b,bi]=A[(S.ykart||0)%A.length],Y=yontemFor(b.tur),m=S.ydk=Math.min(Math.max(0,S.ydk||0),Y.length-1),t=Y[m];
