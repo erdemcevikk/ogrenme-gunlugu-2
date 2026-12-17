@@ -102,6 +102,8 @@ body.t-kilavuz #ustik{display:none}body.t-kilavuz .page-h{padding-right:0}
 .arakm{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.arakm b{font-size:17.5px}.arakm span{color:var(--mute);font-size:14.5px;line-height:1.4}.arakm small{font-size:13.5px;font-weight:700;color:var(--ok)}
 .arakc{font-size:26px;color:var(--mute)}
 .arust{margin:0 0 2px}.arust .btn.link{padding:4px 0;font-weight:700}
+
+.arakm small.uyar{color:#b4441c}
 </style>
 <style>
 :root{color-scheme:light;
@@ -985,7 +987,7 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .yukband{margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--blue);border-radius:16px;background:#eef2ff}.yukust{display:flex;gap:12px;align-items:flex-start}.yukic{font-size:28px;line-height:1}.yukust b{display:block;font-size:17px}.yukust span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .yukol{margin:12px 0 0;padding-left:22px}.yukol li{margin:6px 0;line-height:1.5}
 </style>
-<script>window.SURUM='v11';</script>
+<script>window.SURUM='v12';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1401,7 +1403,7 @@ const KRY=[['artar','Artar'],['azalir','Azalır'],['degismez','Değişmez']];
 const TABS=[['bugun','Bugün','Bugün'],['yeni','Bugün ne öğrendim?','Yaz',2],['gunluk','Öğrenme günlüğüm','Günlüğüm'],['strateji','Araçlarım','Araçlar',1],['turler','Türleri öğren','Türler',1],['rapor','Raporlarım','Rapor',1],['ayarlar','Ayarlar','Ayarlar',1]];
 const tabOn=id=>S.tab===id||(id==='strateji'&&S.tab==='araclar')||(id==='bugun'&&S.tab==='yeni');
 const due=()=>S.entries.flatMap(e=>e.bilgiler.filter(b=>cardDue(e,b)));
-const ICP={arplan:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/>',ararac:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 14v6M14 17h6"/>',arodak:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4M18.5 6l1.5-1.5"/>',ardeg:'<path d="M5 4.5h14v15H5z"/><path d="M8.5 9l1.5 1.5L13 7.5M8.5 15l1.5 1.5 3-3M15 9.5h1.5M15 15.5h1.5"/>',aristat:'<path d="M4 20h16M7 17v-5M12 17V7M17 17v-8"/>',yukle:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/>',yardim:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/>',kilavuz:'<circle class="f" cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.4-3.4z"/>',bugun:'<path d="M3 10.5 12 3l9 7.5"/><path class="f" d="M5 9.5V21h5v-6h4v6h5V9.5"/>',yeni:'<path class="f" d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',tur:'<path class="f" d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',gunluk:'<path class="f" d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',strateji:'<rect class="f" x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5.5C9 4.7 9.7 4 10.5 4h3c.8 0 1.5.7 1.5 1.5V8M3 13h18"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',turler:'<circle class="f" cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>',rapor:'<path class="f" d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',ayarlar:'<circle class="f" cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'};
+const ICP={aykisi:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"/>',aygor:'<path d="M4 19 9.5 5h1L16 19M6.2 14h7.6"/><path d="M17 19v-5.5M17 13.5a2.5 2.5 0 1 1 0 5"/>',ayyedek:'<path d="M12 4v10M8 10l4 4 4-4"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/>',arplan:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/>',ararac:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 14v6M14 17h6"/>',arodak:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4M18.5 6l1.5-1.5"/>',ardeg:'<path d="M5 4.5h14v15H5z"/><path d="M8.5 9l1.5 1.5L13 7.5M8.5 15l1.5 1.5 3-3M15 9.5h1.5M15 15.5h1.5"/>',aristat:'<path d="M4 20h16M7 17v-5M12 17V7M17 17v-8"/>',yukle:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/>',yardim:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/>',kilavuz:'<circle class="f" cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.4-3.4z"/>',bugun:'<path d="M3 10.5 12 3l9 7.5"/><path class="f" d="M5 9.5V21h5v-6h4v6h5V9.5"/>',yeni:'<path class="f" d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',tur:'<path class="f" d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',gunluk:'<path class="f" d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',strateji:'<rect class="f" x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5.5C9 4.7 9.7 4 10.5 4h3c.8 0 1.5.7 1.5 1.5V8M3 13h18"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',turler:'<circle class="f" cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>',rapor:'<path class="f" d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',ayarlar:'<circle class="f" cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'};
 const ico=id=>ICP[id]?`<svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICP[id]}</svg>`:'';
 function renderTabs(){
  const n=due().length;
@@ -2674,7 +2676,7 @@ function gorHtml(){const g=S.gor||{},sec=(k,L,d)=>`<div class="chips" role="grou
  <label>Satır aralığı</label>${sec('sat',GSAT,'normal')}
  <div class="gonizle"><b>Önizleme:</b> Seri bağlı devrede ampul sayısı artarsa ampuller daha sönük yanar.</div>
  <div class="row"><button class="btn ghost sm" data-gor="sifirla">Varsayılana dön</button></div></div>`}
-const ATAB=[['uyg','Uygulama ayarları','Uygulama'],['bilgi','Bilgilerim','Bilgilerim'],['hakkinda','Uygulama hakkında','Hakkında']],ATESKI={genel:'bilgi',gizlilik:'hakkinda'};
+const ATAB=[['uyg','Uygulama ayarları','Uygulama'],['bilgi','Bilgilerim','Bilgilerim'],['hakkinda','Uygulama hakkında','Hakkında']],ATESKI={genel:'bilgi',gizlilik:'hakkinda',uyg:'gorunum'};
 function gizlilik(){const nK=S.entries.reduce((a,e)=>a+(e.bilgiler||[]).length,0),bos=(S.profil.ad||S.profil.okul)?'':' · ad ve okul boş';
  const say=[['Öğrenci bilgilerin','sınıf, şube, dönem'+(S.profil.ad||S.profil.okul?', ad ve okul':'')+bos],['Haftalık ders programın',`${new Set(S.program.flat()).size} ders`],['Günlük kayıtların ve bilgi kartların',`${S.entries.length} kayıt · ${nK} kart`],['Öğrenme araçlarındaki çalışmaların',`${S.ar.works.length} çalışma`],['Pekiştirme sonuçların','her kartın içinde'],['Öz değerlendirmelerin',`${(S.degs||[]).length||0} değerlendirme`],['Haftalık planın ve görevlerin',`${S.gorev.length} görev`],['Görünüm ayarların','renk teması, yazı boyutu, yazı tipi, satır aralığı'+(S.basit?', basit mod':'')]];
  return `<div class="gz">
@@ -2699,16 +2701,21 @@ function gizlilik(){const nK=S.entries.reduce((a,e)=>a+(e.bilgiler||[]).length,0
 function basitHtml(){return `<div class="card" id="basit"><h2>Basit mod</h2><p class="lead" style="font-size:15px">Uygulamanın yalnızca asıl işini gösterir: <b>yaz</b>, <b>türünü seç</b> ve <b>pekiştir</b>. Günlük iş 5–10 dakikaya iner.</p>
  <p class="note">Basit modda gizlenir: haftalık plan, odak zamanlayıcısı, öğrenme araçları, raporlar, öz değerlendirme, bugünkü hedefim, kartla yöntemli çalışma ve sık kullanılmayan beş tür. Kayıtların silinmez; basit modu kapatınca hepsi yerinde.</p>
  <div class="row"><button class="btn ${S.basit?'ghost':''}" data-basit aria-pressed="${!!S.basit}">${S.basit?'Basit modu kapat':'Basit modu aç'}</button>${S.bmsg==='on'?'<span class="okmsg">✓ Basit mod açık</span>':S.bmsg==='off'?'<span class="okmsg">✓ Bütün bölümler açık</span>':''}</div></div>`}
-function ayarlar(){const P=S.profil,at=ATESKI[S.atab]||S.atab||'bilgi';
- const ust=`<h2 class="page-h">Ayarlar</h2><div class="stabs" role="tablist">${ATAB.map(([id,l,k])=>`<button role="tab" aria-selected="${at===id}" class="${at===id?'on':''}" data-atab="${id}"><span class="tlu">${l}</span><span class="tlk" aria-hidden="true">${k}</span></button>`).join('')}</div>`;
+const AYK=[['bilgi','Bilgilerim','Adın, sınıfın ve dönemin','aykisi'],['program','Ders programım','Haftalık dersler, okul saatleri, tatiller','arplan'],['gorunum','Görünüm','Yazı boyutu, renk, basit mod','aygor'],['yedek','Yedeğim','Kayıtlarını dosyaya kaydet ya da geri yükle','ayyedek'],['hakkinda','Uygulama hakkında','Verilerin nerede durur, nasıl çalışır','yardim']];
+function ayarlar(){const P=S.profil,at=ATESKI[S.atab]||S.atab||'ana';
+ if(at==='ana'){const nd=new Set(S.program.flat()).size,dur={bilgi:`${P.ad?esc(P.ad)+' · ':''}${P.sinif}. sınıf · ${P.donem}. dönem`,program:nd?`${nd} ders`:'Henüz ders yok',gorunum:S.basit?'Basit mod açık':'Basit mod kapalı',yedek:S.sonYedek?`Son yedek: ${trDate(S.sonYedek,{day:'numeric',month:'long'})}`:'Henüz yedek almadın',hakkinda:'Veriler yalnızca bu cihazda'};
+  return `<h2 class="page-h">Ayarlar</h2><p class="lead arana-l">Bütün ayarlar yalnızca bu cihazda geçerlidir.</p><div class="arana">${AYK.map(([id,l,d,ic])=>`<button class="arak" data-atab="${id}"><span class="araki">${ico(ic)}</span><span class="arakm"><b>${l}</b><span>${d}</span><small class="${id==='yedek'&&!S.sonYedek?'uyar':''}">${dur[id]}</small></span><span class="arakc" aria-hidden="true">›</span></button>`).join('')}</div>`}
+ const x=AYK.find(z=>z[0]===at)||AYK[0];
+ const ust=`<div class="arust"><button class="btn link" data-atab="ana">‹ Ayarlar</button></div><h2 class="page-h">${x[1]}</h2>`;
  if(at==='hakkinda')return ust+gizlilik();
- if(at==='uyg')return ust+`<p class="note" style="margin:0 0 18px">Uygulamanın görünümü ve kayıtlarının yedeği. Bu ayarlar yalnızca bu cihazda geçerlidir.</p><div class="aset">${basitHtml()}${gorHtml()}${yedekHtml()}</div>`;
- return ust+`<p class="note" style="margin:0 0 18px">Öğrenci bilgilerin ve haftalık ders programın. Hepsi yalnızca bu cihazda saklanır, hiçbir yere gönderilmez. <button class="btn link" data-atab="hakkinda">Uygulama hakkında</button></p>
- <div class="card"><h2>Öğrenci bilgilerim</h2>${profilForm()}
+ if(at==='gorunum')return ust+`<div class="aset">${basitHtml()}${gorHtml()}</div>`;
+ if(at==='yedek')return ust+`<div class="aset">${yedekHtml()}</div>`;
+ if(at==='program')return ust+`<div class="card">${programBody()}</div>${okulTatilKart()}`;
+ return ust+` <div class="card">${profilForm()}
   <p class="pfkay">✓ Yazdıkların ve seçtiklerin kendiliğinden kaydedilir.</p>
   <div class="pfon"><span class="note">Raporlarında böyle görünür:</span> <b>${esc(P.ad||'Adın')}</b> · ${esc(P.okul||'Okulun')} · ${P.sinif}. sınıf${P.sube?' / '+esc(P.sube)+' şubesi':''} · ${P.donem}. dönem · ${P.yil}</div>
   <p class="note" style="margin:10px 0 0">Ad ve okul isteğe bağlıdır; boş bırakırsan raporda görünmez. Sınıf, dönem ve eğitim yılı <b>şu anki dönemindir</b>; yeni kayıtlar bu döneme yazılır. Geçmiş bir dönemi yazmak için kayıt ekranında tarihi değiştirebilirsin.</p></div>
- <div class="card" style="margin-top:20px">${programBody()}</div>${okulTatilKart()}`}
+`}
 let YON=null;
 function tatilYeni(k){const y=+TODAY.slice(0,4),m=+TODAY.slice(5,7),ad={yaz:'Yaz tatili',yariyil:'Yarıyıl tatili',ara:'Ara tatil',diger:'Tatil'}[k]||'Tatil';let bas,bit;
  if(k==='yaz'){const yy=m>=9?y+1:y;bas=yy+'-06-26';bit=yy+'-09-07'}else if(k==='yariyil'){const yy=m>=2?y+1:y;bas=yy+'-01-19';bit=yy+'-01-30'}else if(k==='ara'){if(m<11){bas=y+'-11-09';bit=y+'-11-13'}else{bas=(y+1)+'-04-13';bit=(y+1)+'-04-17'}}else{bas=TODAY;bit=addDays(TODAY,6)}
@@ -2726,7 +2733,7 @@ function yedekOku(t){S.ymsg='';try{const o=JSON.parse(t),v=o&&(o.veri||o);if(!v|
   const nO=v.entries.filter(e=>e.ornek).length,kk=v.entries.reduce((a,e)=>a+(e.bilgiler||[]).length,0);YON={v,ozet:`${o.tarih?trDate(o.tarih,{day:'numeric',month:'long',year:'numeric'})+' tarihli yedek':'Yedek'}: ${v.entries.length} kayıt${nO?` (${nO} tanesi örnek)`:''}, ${kk} bilgi kartı`}}
  catch(e){YON=null;S.ymsg='Bu bir öğrenme günlüğü yedeği değil. Doğru dosyayı seçtiğinden emin ol.'}render()}
 function yedekHtml(){const nE=S.entries.filter(e=>!e.ornek).length,nO=S.entries.filter(e=>e.ornek).length+S.ar.works.filter(w=>w.ornek).length;
- return `<div class="card" id="yedek" style="margin-top:20px"><h2>Yedeğim</h2><p class="note" style="margin:0 0 10px">Kayıtların yalnızca bu tarayıcıda duruyor. Tarayıcı verisi silinirse ya da başka bir bilgisayara geçersen kaybolur. Haftada bir yedek indir; gerekince buradan geri yükle.</p>
+ return `<div class="card" id="yedek"><p class="note" style="margin:0 0 10px">Kayıtların yalnızca bu tarayıcıda duruyor. Tarayıcı verisi silinirse ya da başka bir bilgisayara geçersen kaybolur. Haftada bir yedek indir; gerekince buradan geri yükle.</p>
  <p style="margin:0 0 6px">${S.sonYedek?`Son yedeğin: <b>${trDate(S.sonYedek,{day:'numeric',month:'long',year:'numeric'})}</b>`:'<b>Henüz yedek almadın.</b>'}</p>
  <div class="row">${DL?'<button class="btn" data-yedek>Yedeğimi indir</button>':''}<label class="btn ghost" for="yfile">Yedek dosyası yükle</label><input type="file" id="yfile" accept=".json,application/json" class="sr"></div>
  ${DL?'':'<p class="note">Dosya indirme bu görünümde kullanılamıyor. Yedeği aşağıdan metin olarak kopyalayabilirsin.</p>'}
@@ -2788,7 +2795,7 @@ function klvBasla(){clearInterval(KLT);KLT=null;if(S.tab!=='kilavuz'||!$('#klimg
 
 const pgAc=()=>S.pgac!=null?S.pgac:Math.min(4,Math.max(0,(new Date(TODAY).getDay()+6)%7));
 function programBody(){
- return `<h2>Haftalık ders programım</h2><p class="note" style="margin:0 0 18px">Programını bir kez gir; listede olmayan bir dersi de adını yazarak ekleyebilirsin. Her gün o günün dersleri “Bugün ne öğrendim?” bölümünde hazır gelir. Aşağıdaki örnek bir programdır, kendi programına göre düzenle.</p>
+ return `<h3 style="margin-top:0">Haftalık dersler</h3><p class="note" style="margin:0 0 18px">Programını bir kez gir; listede olmayan bir dersi de adını yazarak ekleyebilirsin. Her gün o günün dersleri “Bugün ne öğrendim?” bölümünde hazır gelir. Aşağıdaki örnek bir programdır, kendi programına göre düzenle.</p>
  <datalist id="derslist">${dersListesi().map(x=>`<option value="${esc(x)}">`).join('')}</datalist><div class="week">${GUNLER.map((g,i)=>{const ac=!mob0()||pgAc()===i;return `<div class="day ${ac?'':'kapali'}"><h3><button class="pgh" data-pgac="${i}" aria-expanded="${ac}"><span>${g}</span><small>${(S.program[i]||[]).length} ders</small><span class="pgok" aria-hidden="true">${ac?'▴':'▾'}</span></button></h3>${(S.program[i]||[]).map((x,j)=>`<div class="hour"><span>${j+1}. ${esc(x)}</span><button data-sil="${i}:${j}" aria-label="${esc(x)} dersini sil">×</button></div>`).join('')}
   <div class="add"><input type="text" id="ek${i}" list="derslist" aria-label="${g} için ders adı" placeholder="Ders adı yaz ya da seç"><button class="btn sm" data-pek="${i}">Ekle</button></div></div>`}).join('')}</div>`;
 }
@@ -3167,7 +3174,7 @@ document.addEventListener('click',e=>{
  const x=e.target.closest('button');if(!x){if(S.more){S.more=0;renderTabs()}return}const ds=x.dataset,d=D();S.msg='';
  if('yp' in ds){S.yp=ds.yp;render();return}if('ypk' in ds){S.yp=null;render();x.blur();return}if(S.yp&&(ds.tab||'wiz' in ds))S.yp=null;
  if('more' in ds){S.more=!S.more;renderTabs();return}if(S.more){S.more=0;renderTabs()}
- if(ds.tab){if(ds.tab==='strateji')S.stab='ana';if(ds.tab==='yeni'&&S.tab!=='yeni'&&S.part===2&&S.tfaz==='bitti'&&!S.dkdon&&!(S.draft&&S.draft.dersler.length)){S.part=0;S.tfaz='kart';S.tses=[];S.tgun=null}if(S.dkdon&&ds.tab!=='yeni'){S.dkdon=0;S.part=0;S.tfaz='kart';S.tgun=null;S.tses=[];S.dkc=null}if('ypart' in ds&&S.part===2)S.part=deste().length?1:0;if('basitgit' in ds)S.atab='uyg';S.ymsg='';if(ds.tab==='ayarlar')S.atab='ygit' in ds||'basitgit' in ds?'uyg':'bilgi';if('ygit' in ds)setTimeout(()=>$('#yedek')?.scrollIntoView({block:'start'}),0);if('rozet' in ds){S.rp.gor='ayrinti';S.rp.ara='hafta'}S.tab=ds.tab;if(ds.tab!=='gunluk'){S.edit=null;S.gok=''}S.pfok=0;S.rmsg='';if(ds.tab==='araclar')S.ar.cur=null;if(ds.stab2)S.stab=ds.stab2;S.kaydedildi=null;S.dok=null;top()}
+ if(ds.tab){if(ds.tab==='strateji')S.stab='ana';if(ds.tab==='yeni'&&S.tab!=='yeni'&&S.part===2&&S.tfaz==='bitti'&&!S.dkdon&&!(S.draft&&S.draft.dersler.length)){S.part=0;S.tfaz='kart';S.tses=[];S.tgun=null}if(S.dkdon&&ds.tab!=='yeni'){S.dkdon=0;S.part=0;S.tfaz='kart';S.tgun=null;S.tses=[];S.dkc=null}if('ypart' in ds&&S.part===2)S.part=deste().length?1:0;if('basitgit' in ds)S.atab='gorunum';S.ymsg='';if(ds.tab==='ayarlar')S.atab='ygit' in ds?'yedek':'basitgit' in ds?'gorunum':'ana';if('ygit' in ds)setTimeout(()=>$('#yedek')?.scrollIntoView({block:'start'}),0);if('rozet' in ds){S.rp.gor='ayrinti';S.rp.ara='hafta'}S.tab=ds.tab;if(ds.tab!=='gunluk'){S.edit=null;S.gok=''}S.pfok=0;S.rmsg='';if(ds.tab==='araclar')S.ar.cur=null;if(ds.stab2)S.stab=ds.stab2;S.kaydedildi=null;S.dok=null;top()}
  else if(ds.kopya){kopyaAc(ds.kopya);return}
  else if('yhat' in ds){S.yhat=TODAY}
  else if('yedek' in ds){(async()=>{try{await DL.save({filename:`ogrenme-gunlugu-yedek-${TODAY}.json`,data:yedekJson()});S.sonYedek=TODAY;S.ymsg='✓ Yedek indirildi. Dosyayı güvenli bir yere kaydet.'}catch(e){S.ymsg=e?.code==='declined'?'İndirme iptal edildi.':'Yedek şu an indirilemedi.'}render()})();return}
@@ -3256,7 +3263,7 @@ document.addEventListener('click',e=>{
  else if(ds.dht){const [i,t]=ds.dht.split(':'),h=(d.dersler[+i].hedef=d.dersler[+i].hedef||{});h.tur=h.tur===t?'':t}
  else if(ds.dhs){const [i,n]=ds.dhs.split(':'),h=(d.dersler[+i].hedef=d.dersler[+i].hedef||{});h.sev=+n}
  else if(ds.phol){S.rev.y.hol=S.rev.y.hol===ds.phol?'':ds.phol}
- else if(ds.atab){S.atab=ds.atab;S.silq=0}
+ else if(ds.atab){S.atab=ds.atab;S.silq=0;top()}
  else if('hepsinisil' in ds){if(ds.hepsinisil==='evet'){try{localStorage.removeItem(KEY)}catch(e){}location.reload();return}S.silq=ds.hepsinisil==='hayir'?0:1}
  else if(ds.plw){S.plw=(S.plw||0)+(+ds.plw);S.plmsg='';S.plg=0}
  else if(ds.plr){S.plr.acik=ds.plr==='ac'?1:0;S.plmsg='';S.gform=null}
