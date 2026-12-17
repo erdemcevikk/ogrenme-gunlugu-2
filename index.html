@@ -77,6 +77,12 @@ body:has(.pkwrap) #ustik{display:none}
 .pkcv2{margin:10px 0 0;color:var(--mute);font-size:15px}.pkcv2 i{color:var(--ink)}
 .pkkart{margin-top:14px}
 .pkneden{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:var(--bg);color:var(--mute);font-size:14.5px;line-height:1.5}.pkneden b{color:var(--ink)}
+
+/* Sürüm 2: 2. kademe */
+.gktur{display:flex;align-items:center;gap:6px;color:var(--tc);font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.gktur::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tc);flex:none}
+.gkt{gap:2px}
+.gvbirak2{margin:14px 2px 4px;color:var(--mute);font-size:14.5px;line-height:1.5}.gvbirak2 .btn.link{font-weight:700;padding:0;margin-right:4px}
 </style>
 <style>
 :root{color-scheme:light;
@@ -960,7 +966,7 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .yukband{margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--blue);border-radius:16px;background:#eef2ff}.yukust{display:flex;gap:12px;align-items:flex-start}.yukic{font-size:28px;line-height:1}.yukust b{display:block;font-size:17px}.yukust span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .yukol{margin:12px 0 0;padding-left:22px}.yukol li{margin:6px 0;line-height:1.5}
 </style>
-<script>window.SURUM='v8';</script>
+<script>window.SURUM='v9';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1594,7 +1600,8 @@ function p2(){
  if(faz==='yontem'&&!dkAday(L).length)faz=S.tfaz='bitti';
  if(faz==='calis'&&!(dkcCard()&&dkcCard().tek&&!dkcCard().bitti))faz=S.tfaz='bitti';
  if(S.basit&&(faz==='yontem'||faz==='calis'))faz=S.tfaz='bitti';
- const ak=S.basit&&faz==='bitti'?3:{kart:2,yontem:3,calis:3,bitti:4}[faz],NV={kart:[D().dersler.length?['Yaz','data-part="1"']:['Dersler','data-part="0"'],S.basit||!dkAday(L).length?['Bitti','data-tfaz="bitti"']:['Kartla çalış','data-tfaz="yontem"']],yontem:[['Türünü seç','data-tfaz="kart"'],['Bitti','data-tfaz="bitti"']],calis:[['Tekniğini seç','data-tfaz="yontem"'],['Bitti','data-tfaz="bitti"']],bitti:[S.basit||!dkAday(L).length?['Türünü seç','data-tfaz="kart"']:['Kartla çalış','data-tfaz="yontem"'],null]}[faz],bar=gvBar(yazAd(),ak,faz==='kart'?Math.max(6,Math.round(sec/n*100)):faz==='yontem'?35:faz==='calis'?70:100)+ynav(...NV);
+ const ak=S.basit&&faz==='bitti'?3:{kart:2,yontem:3,calis:3,bitti:4}[faz],NV={kart:[D().dersler.length?['Yaz','data-part="1"']:['Dersler','data-part="0"'],S.basit||!dkAday(L).length?['Bitti','data-tfaz="bitti"']:['Kartla çalış','data-tfaz="yontem"']],yontem:[['Türünü seç','data-tfaz="kart"'],['Bitti','data-tfaz="bitti"']],calis:[['Tekniğini seç','data-tfaz="yontem"'],['Bitti','data-tfaz="bitti"']],bitti:[S.basit||!dkAday(L).length?['Türünü seç','data-tfaz="kart"']:['Kartla çalış','data-tfaz="yontem"'],null]}[faz],bar0=gvBar(yazAd(),ak,faz==='kart'?Math.max(6,Math.round(sec/n*100)):faz==='yontem'?35:faz==='calis'?70:100);
+ const bar=(faz==='yontem'||faz==='calis')?bar0.replace('<span>Türünü seç</span>','<span>Kartla çalış</span>'):bar0;
  if(faz==='kart'){
   const i=S.tdk=Math.min(Math.max(0,S.tdk||0),n-1),[e,b,bi]=L[i],key=e.id+'|'+bi,ac=(S.tdiger||{})[key]||TDIGER.includes(b.tur);
   const ch=(id)=>`<button class="dkop ${b.tur===id?'on':''}" data-tsec="${key}|${id}" aria-pressed="${b.tur===id}" style="--tc:${TURRENK[id]}">${turIk(id)}<span class="dkot"><b>${TURTAKMA[id]}</b><span>${TURTN[id][0]} Ör. ${TURTN[id][1]}</span><small>${TURAD[id]}</small></span>${b.tur===id?'<i class="dkok" aria-hidden="true">✓</i>':''}</button>`;
@@ -1616,22 +1623,22 @@ function p2(){
   const A=dkAday(L),[e,b,bi]=A[(S.ykart||0)%A.length],Y=yontemFor(b.tur),m=S.ydk=Math.min(Math.max(0,S.ydk||0),Y.length-1),t=Y[m];
   const SQ=YZSOR[b.tur],zr=S.yzor,ne=x=>YNE[x.id]||['','',''];
   const sira=Y.map((x,j)=>j).sort((x,y)=>(y===zr)-(x===zr));
-  const govde=`<div class="dkbilgi" style="--tc:${TURRENK[b.tur]}"><div class="dkmeta">Senin yazdığın bilgi · ${trDate(e.tarih,{day:'numeric',month:'long'})} · ${esc(b.ders)} · <b style="color:${TURRENK[b.tur]}">${TURAD[b.tur]}</b></div><p class="dktx">${esc(b.text)}</p></div>
+  const govde=`${kartKutu(b)}
   ${A.length>1?`<p class="dkk"><button class="btn link" data-ykart>Başka bir kartla çalış ›</button></p>`:''}
   ${SQ?`<p class="dkq2"><span class="ynum">1</span>${SQ[0]}</p>
   <div class="yzor">${SQ[1].slice(0,Y.length).map((o,j)=>`<button class="yzb ${zr===j?'on':''}" data-yzor="${j}" aria-pressed="${zr===j}">${o}</button>`).join('')}<button class="yzb em ${zr===-1?'on':''}" data-yzor="-1" aria-pressed="${zr===-1}">Bilmiyorum, önerileni seç</button></div>`:''}
   <p class="dkq2"><span class="ynum">${SQ?2:1}</span>${zr!=null&&zr>=0?'Senin yoluna uygun teknik önde. Birini seç':'Tekniğini seç'}</p>
   <div class="ylist" role="radiogroup" aria-label="Teknikler">${sira.map(j=>{const x=Y[j];const [z,u,d]=ne(x);return `<div class="yit ${j===m?'on':''}"><button class="ysel" data-ysec="${j}" role="radio" aria-checked="${j===m}"><span class="yrad" aria-hidden="true"></span><span class="ymb"><b>${x.k}</b>${j===0?'<span class="ytag">Önerilen</span>':''}${zr===j?'<span class="ytag uy">Senin yoluna uygun</span>':''}
-   ${z?`<span class="ymr"><i>Ne zaman seç?</i> ${z}</span><span class="ymr"><i>Sonunda elinde:</i> ${u}</span>`:''}<small>${d?`Yaklaşık ${d} dakika · `:''}Kitaptaki adı: ${x.ad}</small></span></button>
-   ${x.a?`<details class="yad"><summary>Adımları gör</summary><ol>${x.a.slice(0,4).map(a=>`<li>${a}</li>`).join('')}</ol></details>`:''}</div>`}).join('')}</div>`;
+   ${z?`<span class="ymr"><i>Ne zaman seç?</i> ${z}</span>`:''}${j===m?`${u?`<span class="ymr"><i>Sonunda elinde:</i> ${u}</span>`:''}<small>${d?`Yaklaşık ${d} dakika · `:''}Kitaptaki adı: ${x.ad}</small>`:''}</span></button>
+   ${x.a&&j===m?`<details class="yad"><summary>Adımları gör</summary><ol>${x.a.slice(0,4).map(a=>`<li>${a}</li>`).join('')}</ol></details>`:''}</div>`}).join('')}</div>`;
   return gorev({bar,baslik:'İstersen bir kartla çalış',alt:'İsteğe bağlı, 3–5 dakika. Bu bilgiyi nasıl öğreneceğini seç; ona uygun teknik öne çıkar.',yp:'yontem',govde,
    geri:'<button class="btn ghost" data-tfaz="bitti">Şimdi değil</button>',ana:`<button class="btn" data-ycal="${e.id}|${bi}|${t.id}">Seçtiğimle çalış ›</button>`});
  }
  if(faz==='calis'){const k=dkcCard();
   const ke=S.entries.find(z=>z.bilgiler.includes(k));
-  const govde=`<div class="dkbilgi"><div class="dkmeta">Senin yazdığın bilgi${ke?` · ${trDate(ke.tarih,{day:'numeric',month:'long'})}`:''} · ${esc(k.ders||'')} · <b style="color:${TURRENK[k.tur]}">${TURAD[k.tur]}</b></div><p class="dktx">${esc(k.text)}</p><p class="dktek">Tekniğin: <b>${esc(T(k.tek)?.k||'')}</b></p></div>
+  const govde=`${kartKutu(k,`<p class="dktek">Tekniğin: <b>${esc(T(k.tek)?.k||'')}</b></p>`)}
   <div class="dkcard dkcal ${anim}" style="--tc:var(--ok)">${asamaView(k)}</div>
-  <div class="gvbirak"><button class="btn birak" data-tfaz="bitti">Şimdilik bırak, sonra devam ederim</button><span>Yazdıkların kaybolmaz. Öğrenme günlüğünde bu kartın <b>Aç</b> düğmesine basıp kaldığın yerden devam edersin.</span></div>`;
+  <p class="gvbirak2"><button class="btn link" data-tfaz="bitti">Şimdilik bırak</button> Yazdıkların kaybolmaz; günlükte kartı açıp kaldığın yerden devam edersin.</p>`;
   return gorev({bar,baslik:'Şimdi çalış',alt:'Alanları kendi cümlelerinle doldur.',yp:'calis',govde,
    geri:'<button class="btn ghost" data-geri="1">‹ Başka yöntem</button>',ana:'<button class="btn" data-bitir>Kartı tamamla</button>'});
  }
@@ -1988,7 +1995,7 @@ function gListe(){
  const kutu=(baslik,ic)=>`<section class="gbox"><h4 class="gbh">${baslik}</h4>${ic}</section>`;
  const gun=t=>{const o=gunMap.get(t)||{E:[],W:[]},kutular=[];const dk=new Map();
   o.E.forEach(e=>e.dersler.forEach(x=>{if(dr&&x.ders!==dr)return;const L=e.bilgiler.map((b,bi)=>[b,bi]).filter(([b])=>b.ders===x.ders&&(!S.gdue||cardDue(e,b)));if(!L.length)return;const k=x.ders,v=dk.get(k)||{x,rows:[]};L.forEach(([b,bi])=>v.rows.push(gKart(e,b,bi,durum)));dk.set(k,v)}));
-  o.W.forEach(w=>{const k=w.ders||'',v=dk.get(k)||{x:{ders:k},rows:[]};v.rows.push(`<div class="gw2"><span class="tpill" style="--tc:#4a5568">${arAd(w)}</span><b>${esc(w.ad||'Adsız')}</b><button class="gst ac" data-woopen="${w.id}">Aç ›</button></div>`);dk.set(k,v)});
+  o.W.forEach(w=>{const k=w.ders||'',v=dk.get(k)||{x:{ders:k},rows:[]};v.rows.push(`<div class="gw2"><span class="gkt"><small class="gktur" style="--tc:#4a5568">${arAd(w)}</small><b>${esc(w.ad||'Adsız')}</b></span><button class="gst ac" data-woopen="${w.id}">Aç ›</button></div>`);dk.set(k,v)});
   for(const [k,v] of dk)kutular.push(kutu(k?`${esc(k)}${v.x.konu?` <span>· ${esc(v.x.konu)}</span>`:''}`:'Derse bağlı olmayan çalışmalar',v.rows.join('')));
   return `${S.gdue?`<h3 class="day-h">${trDate(t,{day:'numeric',month:'long',weekday:'long'})}</h3>`:''}${kutular.join('')||`<div class="empty">${trDate(t,{day:'numeric',month:'long',weekday:'long'})} için ${dr?esc(dr)+' dersinde ':''}kayıt yok.${t===TODAY?' <button class="btn link" data-tab="yeni">Bugün öğrendiklerini yaz</button>':''}</div>`}`};
  return `<h2 class="page-h">Öğrenme günlüğüm</h2>
@@ -2001,7 +2008,7 @@ function gListe(){
  <details class="gfiltre"><summary>Filtrele</summary><div class="gfil2"><label>Dönem<select data-gsel="per">${perListe().map(p=>{const k=perKey(p),v=k===pAk?'aktif':k;return `<option value="${v}" ${pCur===v||(pCur==='aktif'&&k===pAk)?'selected':''}>${p.sinif}. sınıf · ${p.donem}. dönem${p.yil!==S.profil.yil?' ('+p.yil+')':''}${k===pAk?' · şimdiki':''}</option>`}).join('')}<option value="hepsi" ${pCur==='hepsi'?'selected':''}>Bütün dönemler</option></select></label>
   <label>Tarihe git<input type="date" data-gtarih value="${S.gday}"></label></div></details>`}
 function gKart(e,b,bi,durum){const rv=b.rv||[],t=T(b.tek),kn=(e.dersler.find(z=>z.ders===b.ders)||{}).konu||'Konusuz',dueB=isDue(e);
- return `<details class="kk gk g2"><summary><span class="tpill" style="--tc:${bekler(b)?'#b83c0f':TURRENK[b.tur]||'#4a5568'}"${bekler(b)?'':turTip(b.tur)}>${bekler(b)?'Türü bekliyor':TURAD[b.tur]||'Tür yok'}</span><b class="gkb">${esc(b.ad||adOner(b.text))}</b>${durum?durum(e,b,bi):''}<span class="gchev" aria-hidden="true">›</span></summary>
+ return `<details class="kk gk g2"><summary><span class="gkt"><small class="gktur" style="--tc:${bekler(b)?'#b83c0f':TURRENK[b.tur]||'#4a5568'}"${bekler(b)?'':turTip(b.tur)}>${bekler(b)?'Türü bekliyor':TURTAKMA[b.tur]||'Tür yok'}</small><b class="gkb">${esc(b.ad||adOner(b.text))}</b></span>${durum?durum(e,b,bi):''}<span class="gchev" aria-hidden="true">›</span></summary>
  <div class="tx">${esc(b.text)}</div>
  <dl class="kd"><dt>Yöntem</dt><dd>${esc(t?.k||'—')}${famChip(b.tek)}${b.gorev&&GA(b.gorev)?` <span class="note">(${esc(GA(b.gorev))})</span>`:''}</dd><dt>Cevapların</dt><dd>${urunDetay(b)}</dd><dt>Pekiştirme</dt><dd>${pkDurum(e,b)}<div style="margin-top:6px">${pkLog(e,b)}</div></dd></dl>
  <div class="row" style="margin-top:8px">${bekler(b)?`<button class="btn sm" data-tgit="${e.id}">Türünü seç</button>`:''}<button class="btn ${bekler(b)?'ghost ':''}sm" data-edit="${e.id}|${bi}">Düzenle</button><button class="btn ghost sm" data-trone="${e.id}|${bi}">Bu kartı pekiştir</button><button class="btn ghost sm" data-trgo="${esc(b.ders)}|${esc(kn)}">Bu konuyu pekiştir</button></div>${kartAraclar(e,b,bi)}</details>`}
@@ -3085,6 +3092,7 @@ const YPX={};
 function gvBar(L,ak,oran){if(L===YAZAD||L===YAZB){const M=L===YAZAD?[0,0,1,1,2]:[0,0,1,2];if(L[ak]==='Yaz')oran=oran;else if(L[ak]==='Dersler')oran=Math.min(oran??20,30);ak=M[ak];L=['Yaz','Türünü seç','Bitti']}return `<ol class="gvbar" aria-label="Adımlar">${L.map((a,i)=>`<li class="${i<ak?'ok':i===ak?'on':''}" ${i===ak?'aria-current="step"':''}><i><b style="width:${i<ak?100:i===ak?(oran==null?50:oran):0}%"></b></i><span>${i<ak?'✓ ':''}${a}</span></li>`).join('')}</ol>`}
 function ynav(pv,nx){const b=(x,c)=>x?`<button class="ynv ${c}" ${x[1]}>${c==='pv'?'‹ ':''}<span>${c==='pv'?'Önceki':'Sonraki'}:</span> ${x[0]}${c==='nx'?' ›':''}</button>`:'<span></span>';return `<div class="ynavr" role="navigation" aria-label="Adımlar arasında geç">${b(pv,'pv')}${b(nx,'nx')}</div>`}
 function gorev({bar='',baslik='',alt='',yp='',govde='',geri='',ana='',ust=''}){return `${ust}<div class="gv">${bar}${baslik?`<header class="gvh"><div><h2>${baslik}</h2>${alt?`<p class="gvalt">${alt}</p>`:''}</div>${yp?`<button class="qbtn" data-yp="${yp}" aria-label="Yardım: ${String(baslik).replace(/<[^>]*>|"/g,'')}" title="Yardım">?</button>`:''}</header>`:''}<div class="gvb">${govde}</div>${geri||ana?`<div class="gvf"><div>${geri}</div><div>${ana}</div></div>`:''}</div>`}
+function kartKutu(b,ek=''){const c=b.tur?TURRENK[b.tur]:'#c3cadb';return `<div class="dkbilgi pkkart" style="--tc:${c}"><div class="dkmeta">Senin kartın${b.tur?` · <b style="color:${c}">${TURTAKMA[b.tur]}</b>`:''}${b.ders?` · ${esc(b.ders)}`:''}</div><p class="dktx">${esc(b.text)}</p>${ek}</div>`}
 function tamamHtml(baslik,it,ek=''){return `<div class="gvtamam dkdone"><div class="dkbig" aria-hidden="true">✓</div><h2>${baslik}</h2><ul>${it.map((x,j)=>`<li style="animation-delay:${(.15+j*.2).toFixed(2)}s"><i class="${x[2]||''}" aria-hidden="true">${x[1]}</i>${x[0]}</li>`).join('')}</ul>${ek}</div>`}
 const YP={
  plan:()=>['Haftalık plan nasıl kullanılır?','<ol><li><b>Görev ekle:</b> ödevini, sınavını ya da kendi işini adı, bitiş günü ve tahmini süresiyle yaz.</li><li><b>Bir güne koy:</b> görevin altındaki “Bir güne ekle”ye ya da günün altındaki “+ Ekle”ye dokun; saati ve süreyi seç. Bilgisayarda görevi bir güne sürükleyebilirsin.</li><li><b>Yaptıkça işaretle:</b> çalışmanın yuvarlağına dokunarak ✓ koy. Görev bitince görevin yuvarlağına dokun.</li></ol><p>Görevlerin bir güne yerleşmemişse üstte “Haftama dağıt” çıkar: rehber görevleri bitiş gününe kadar 30 dakikalık parçalara bölüp günlere yayar.</p><p class="note">Gri “Okul” satırı ders programından gelir. Plan yalnızca bu cihazda saklanır.</p>'],
