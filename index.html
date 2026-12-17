@@ -90,7 +90,18 @@ body:not(.t-bugun) .ustb{min-width:0;width:44px;height:44px;padding:0;justify-co
 body:not(.t-bugun) .ustb small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 body:not(.t-bugun) .page-h{padding-right:64px}
 body:not(.t-bugun):has(#ustik .ustb+.ustb) .page-h{padding-right:116px}
+@media (min-width:761px){body:not(.t-bugun) #ustik{position:fixed}}
 body.t-kilavuz #ustik{display:none}body.t-kilavuz .page-h{padding-right:0}
+
+/* Sürüm 2: Araçlarım girişi */
+.arana-l{margin:-4px 0 16px}
+.arana{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.arak{display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border:1.5px solid var(--line);border-radius:18px;background:var(--sf);font:inherit;color:var(--ink);cursor:pointer;min-height:96px}
+.arak:hover{border-color:var(--blue)}
+.araki{flex:none;width:52px;height:52px;border-radius:14px;background:#eef2ff;color:var(--blue);display:grid;place-items:center}.araki .ni{width:28px;height:28px}
+.arakm{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.arakm b{font-size:17.5px}.arakm span{color:var(--mute);font-size:14.5px;line-height:1.4}.arakm small{font-size:13.5px;font-weight:700;color:var(--ok)}
+.arakc{font-size:26px;color:var(--mute)}
+.arust{margin:0 0 2px}.arust .btn.link{padding:4px 0;font-weight:700}
 </style>
 <style>
 :root{color-scheme:light;
@@ -974,7 +985,7 @@ nav button[aria-current=page] .ni .f{fill:currentColor;fill-opacity:.22}
 .yukband{margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--blue);border-radius:16px;background:#eef2ff}.yukust{display:flex;gap:12px;align-items:flex-start}.yukic{font-size:28px;line-height:1}.yukust b{display:block;font-size:17px}.yukust span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .yukol{margin:12px 0 0;padding-left:22px}.yukol li{margin:6px 0;line-height:1.5}
 </style>
-<script>window.SURUM='v10';</script>
+<script>window.SURUM='v11';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1390,7 +1401,7 @@ const KRY=[['artar','Artar'],['azalir','Azalır'],['degismez','Değişmez']];
 const TABS=[['bugun','Bugün','Bugün'],['yeni','Bugün ne öğrendim?','Yaz',2],['gunluk','Öğrenme günlüğüm','Günlüğüm'],['strateji','Araçlarım','Araçlar',1],['turler','Türleri öğren','Türler',1],['rapor','Raporlarım','Rapor',1],['ayarlar','Ayarlar','Ayarlar',1]];
 const tabOn=id=>S.tab===id||(id==='strateji'&&S.tab==='araclar')||(id==='bugun'&&S.tab==='yeni');
 const due=()=>S.entries.flatMap(e=>e.bilgiler.filter(b=>cardDue(e,b)));
-const ICP={yukle:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/>',yardim:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/>',kilavuz:'<circle class="f" cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.4-3.4z"/>',bugun:'<path d="M3 10.5 12 3l9 7.5"/><path class="f" d="M5 9.5V21h5v-6h4v6h5V9.5"/>',yeni:'<path class="f" d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',tur:'<path class="f" d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',gunluk:'<path class="f" d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',strateji:'<rect class="f" x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5.5C9 4.7 9.7 4 10.5 4h3c.8 0 1.5.7 1.5 1.5V8M3 13h18"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',turler:'<circle class="f" cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>',rapor:'<path class="f" d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',ayarlar:'<circle class="f" cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'};
+const ICP={arplan:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/>',ararac:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 14v6M14 17h6"/>',arodak:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4M18.5 6l1.5-1.5"/>',ardeg:'<path d="M5 4.5h14v15H5z"/><path d="M8.5 9l1.5 1.5L13 7.5M8.5 15l1.5 1.5 3-3M15 9.5h1.5M15 15.5h1.5"/>',aristat:'<path d="M4 20h16M7 17v-5M12 17V7M17 17v-8"/>',yukle:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/>',yardim:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/>',kilavuz:'<circle class="f" cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.4-3.4z"/>',bugun:'<path d="M3 10.5 12 3l9 7.5"/><path class="f" d="M5 9.5V21h5v-6h4v6h5V9.5"/>',yeni:'<path class="f" d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',tur:'<path class="f" d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',gunluk:'<path class="f" d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',strateji:'<rect class="f" x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5.5C9 4.7 9.7 4 10.5 4h3c.8 0 1.5.7 1.5 1.5V8M3 13h18"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',turler:'<circle class="f" cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>',rapor:'<path class="f" d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',ayarlar:'<circle class="f" cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'};
 const ico=id=>ICP[id]?`<svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICP[id]}</svg>`:'';
 function renderTabs(){
  const n=due().length;
@@ -2258,9 +2269,16 @@ const KONUS=['Çalıştığım sürece öğrenebilirim.','Bu sınavda başaramas
 const YSOR=[['iyi','Bu hafta hangi yöntem bana en çok yardım etti? Neden?'],['zor','Nerede zorlandım? Bunun nedeni yöntem mi, zaman mı, dikkat mi?'],['zaman','Zamanımı verimli kullandım mı?'],['degis','Gelecek hafta neyi farklı yapacağım?']];
 const STAB=[['plan','Haftalık planım'],['arac','Öğrenme araçları'],['odak','Odak'],['deg','Öz değerlendirme'],['istat','İstatistiklerim']];
 const ADIMLAR2=['Masanı topla: yalnızca gereken kitap ve kalem kalsın','Telefonunu sessize al ve uzağa koy','Ne kadar çalışacağını belirle: ör. 20 dakika','Bir bardak su iç, kısa bir mola planla'];
-function aracHead(t){return `<h2 class="page-h">Araçlarım</h2><div class="stabs" role="tablist">${STAB.map(([id,l])=>`<button role="tab" aria-selected="${t===id}" class="${t===id?'on':''}" data-stab="${id}">${l}</button>`).join('')}</div>`}
+function aracHead(t){const x=STAB.find(z=>z[0]===t);return `<div class="arust"><button class="btn link" data-stab="ana">‹ Araçlarım</button></div><h2 class="page-h">${x?x[1]:'Araçlarım'}</h2>`}
+function aracAna(){
+ const yg=(S.gorev||[]).filter(g=>!g.ok&&!g.rutin).length,nw=(S.ar&&S.ar.works||[]).length,od=(S.pomo&&S.pomo.done&&S.pomo.done[TODAY])||0,nd=(S.degs||[]).length,nk=S.entries.reduce((a,e)=>a+e.bilgiler.length,0);
+ const D2={plan:yg?`${yg} yapılacak görev`:'Henüz görev yok',arac:nw?`${nw} kayıtlı çalışma`:'Henüz çalışma yok',odak:od?`Bugün ${od} odak turu`:'Bugün henüz başlamadın',deg:nd?`${nd} değerlendirme`:'Henüz değerlendirme yok',istat:`${nk} bilgi kartı`};
+ const ad={plan:'Haftalık planım',arac:'Öğrenme araçları',odak:'Odak',deg:'Öz değerlendirme',istat:'İstatistiklerim'};
+ const ac={plan:['Haftanı planla','Ödev, sınav ve çalışmalarını günlere yerleştir.'],arac:['Tekniklerle çalış','Kavram haritası, eşleştirme kartları gibi araçlar.'],odak:['Dikkatini topla','20 dakika çalış, 5 dakika dinlen.'],deg:['Kendini değerlendir','Bir haftayı, dersi ya da sınavı düşün.'],istat:['Neler yaptın?','Kart, ders ve pekiştirme sayıların.']};
+ return `<h2 class="page-h">Araçlarım</h2><p class="lead arana-l">Çalışmanı düzenlemek için isteğe bağlı araçlar. Birini seç.</p>
+ <div class="arana">${STAB.map(([id])=>`<button class="arak" data-stab="${id}"><span class="araki">${ico('ar'+id)}</span><span class="arakm"><b>${ad[id]}</b><span>${ac[id][1]}</span><small>${D2[id]}</small></span><span class="arakc" aria-hidden="true">›</span></button>`).join('')}</div>`}
 function strateji(){
- const t=S.stab&&S.stab!=='arac'?S.stab:'plan';
+ const t=S.stab&&S.stab!=='arac'?S.stab:'ana';if(t==='ana')return aracAna();
  return aracHead(t)+(['istat','deg'].includes(t)?perSec():'')+({plan:sPlan,istat:sIstat,odak:sOdak,deg:sDeg}[t]||sPlan)();
 }
 const HAZIR=[['yaz','Bugün öğrendiklerimi yaz','Okulda gördüklerini günlüğe yaz, bilgi kartlarına ayır ve türlerini bul.',15,'#3550c8'],['pek','Kartlarımı pekiştir','Pekiştirme zamanı gelen kartlarına kısa etkinliklerle çalış.',15,'#0d7a57'],['odev','Ödev','Öğretmeninin verdiği ödevi bitir. Ödevin ne olduğunu buraya yaz.',60,'#b4441c'],['sinav','Sınava çalış','Sınav konularının kartlarını pekiştir, eksik kaldığın konuları tekrar et.',120,'#a3236a'],['tekrar','Konu tekrarı','Bir konunun kartlarını ve çalışmalarını baştan gözden geçir.',30,'#8a4b0f'],['oku','Kitap okuma','Kendi seçtiğin kitaptan bir bölüm oku.',30,'#1f6f7a'],['proje','Proje','Bir proje ya da dönem ödevinin bir parçası üzerinde çalış.',60,'#6a4a12'],['hazirlik','Yeni döneme hazırlık','Gelecek dönemin konularına göz at; merak ettiğin soruları yaz.',30,'#5b3fb0']];
@@ -2379,7 +2397,7 @@ function pomoMini(){const p=S.pomo,full=(p.mode==='calis'?p.len:5)*60;if(!p.run&
 function odakLink(){return S.pomo.run?'':`<p class="note" style="margin-top:12px"><button class="btn link" data-tab="strateji" data-stab2="odak">⏱ Odak zamanlayıcısını başlat</button></p>`}
 function pomoCard(){const p=S.pomo;return `<div class="card" style="margin-top:16px"><h3>Odak zamanlayıcısı</h3>${p.run?`<p style="margin:4px 0"><b class="pomo-t" style="font-size:22px">${mmss(pomoLeft())}</b> <span class="note">${p.mode==='calis'?'odak':'mola'}</span></p><button class="btn ghost sm" data-pomo="pause">Duraklat</button>`:`<p class="note" style="margin:4px 0 8px">Yazarken dikkatini toplamak için kısa bir odak süresi başlat.</p><button class="btn ghost sm" data-pomo="start">${p.left<(p.mode==='calis'?p.len:5)*60?'Devam et':p.len+' dakikalık odak başlat'}</button>`}</div>`}
 function sOdak(){const p=S.pomo,l=pomoLeft(),tot=(p.mode==='calis'?p.len:5)*60,bug=p.done[TODAY]||0;
- return `<div class="two"><div class="card"><h2>Odak zamanlayıcısı</h2><p class="lead">Bir süre yalnızca tek bir işe odaklan, sonra kısa bir mola ver. Bu yönteme “Pomodoro” denir.</p>
+ return `<div class="two"><div class="card"><p class="lead" style="margin-top:0">Bir süre yalnızca tek bir işe odaklan, sonra kısa bir mola ver. Bu yönteme “Pomodoro” denir.</p>
   <div class="pomo-m ${p.mode}">${p.mode==='calis'?'Çalışma zamanı':'Mola zamanı'}</div>
   <div class="pomo-big pomo-t" role="timer">${mmss(l)}</div>
   <div class="row" style="justify-content:center">${p.run?'<button class="btn" data-pomo="pause">Duraklat</button>':`<button class="btn" data-pomo="start">${l<tot?'Devam et':'Başlat'}</button>`}<button class="btn ghost" data-pomo="reset">Sıfırla</button>${p.mode==='mola'?'<button class="btn ghost" data-pomo="skip">Molayı atla</button>':''}</div>
@@ -3149,7 +3167,7 @@ document.addEventListener('click',e=>{
  const x=e.target.closest('button');if(!x){if(S.more){S.more=0;renderTabs()}return}const ds=x.dataset,d=D();S.msg='';
  if('yp' in ds){S.yp=ds.yp;render();return}if('ypk' in ds){S.yp=null;render();x.blur();return}if(S.yp&&(ds.tab||'wiz' in ds))S.yp=null;
  if('more' in ds){S.more=!S.more;renderTabs();return}if(S.more){S.more=0;renderTabs()}
- if(ds.tab){if(ds.tab==='yeni'&&S.tab!=='yeni'&&S.part===2&&S.tfaz==='bitti'&&!S.dkdon&&!(S.draft&&S.draft.dersler.length)){S.part=0;S.tfaz='kart';S.tses=[];S.tgun=null}if(S.dkdon&&ds.tab!=='yeni'){S.dkdon=0;S.part=0;S.tfaz='kart';S.tgun=null;S.tses=[];S.dkc=null}if('ypart' in ds&&S.part===2)S.part=deste().length?1:0;if('basitgit' in ds)S.atab='uyg';S.ymsg='';if(ds.tab==='ayarlar')S.atab='ygit' in ds||'basitgit' in ds?'uyg':'bilgi';if('ygit' in ds)setTimeout(()=>$('#yedek')?.scrollIntoView({block:'start'}),0);if('rozet' in ds){S.rp.gor='ayrinti';S.rp.ara='hafta'}S.tab=ds.tab;if(ds.tab!=='gunluk'){S.edit=null;S.gok=''}S.pfok=0;S.rmsg='';if(ds.tab==='araclar')S.ar.cur=null;if(ds.stab2)S.stab=ds.stab2;S.kaydedildi=null;S.dok=null;top()}
+ if(ds.tab){if(ds.tab==='strateji')S.stab='ana';if(ds.tab==='yeni'&&S.tab!=='yeni'&&S.part===2&&S.tfaz==='bitti'&&!S.dkdon&&!(S.draft&&S.draft.dersler.length)){S.part=0;S.tfaz='kart';S.tses=[];S.tgun=null}if(S.dkdon&&ds.tab!=='yeni'){S.dkdon=0;S.part=0;S.tfaz='kart';S.tgun=null;S.tses=[];S.dkc=null}if('ypart' in ds&&S.part===2)S.part=deste().length?1:0;if('basitgit' in ds)S.atab='uyg';S.ymsg='';if(ds.tab==='ayarlar')S.atab='ygit' in ds||'basitgit' in ds?'uyg':'bilgi';if('ygit' in ds)setTimeout(()=>$('#yedek')?.scrollIntoView({block:'start'}),0);if('rozet' in ds){S.rp.gor='ayrinti';S.rp.ara='hafta'}S.tab=ds.tab;if(ds.tab!=='gunluk'){S.edit=null;S.gok=''}S.pfok=0;S.rmsg='';if(ds.tab==='araclar')S.ar.cur=null;if(ds.stab2)S.stab=ds.stab2;S.kaydedildi=null;S.dok=null;top()}
  else if(ds.kopya){kopyaAc(ds.kopya);return}
  else if('yhat' in ds){S.yhat=TODAY}
  else if('yedek' in ds){(async()=>{try{await DL.save({filename:`ogrenme-gunlugu-yedek-${TODAY}.json`,data:yedekJson()});S.sonYedek=TODAY;S.ymsg='✓ Yedek indirildi. Dosyayı güvenli bir yere kaydet.'}catch(e){S.ymsg=e?.code==='declined'?'İndirme iptal edildi.':'Yedek şu an indirilemedi.'}render()})();return}
@@ -3270,7 +3288,7 @@ document.addEventListener('click',e=>{
  else if(ds.yac){S.anl={...S.anl,[ds.yac]:0}}
  else if(ds.anl){S.anl={...S.anl,[ds.anl]:1}}
  else if('ctxac' in ds){S.ctxAc=!S.ctxAc}
- else if(ds.stab){if(ds.stab==='arac'){S.tab='araclar';S.ar.cur=null}else{S.tab='strateji';S.stab=ds.stab}}
+ else if(ds.stab){if(ds.stab==='arac'){S.tab='araclar';S.ar.cur=null}else{S.tab='strateji';S.stab=ds.stab}top()}
  else if('nefes' in ds){S.nefes=!S.nefes}
  else if(ds.ywk){S.ywk=addDays(S.ywk||haftaBasi(TODAY),+ds.ywk);S.ydr=null}
  else if(ds.ywkgo){S.ywk=ds.ywkgo;S.ydr=null;top()}
