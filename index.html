@@ -1226,8 +1226,13 @@ main{padding:18px max(16px,3vw) 60px}
 .hy2l.ok{background:#9aa3b5}
 .hy2t{margin-left:10px;font-size:14px;color:#454d5e}
 .hy2t b{color:var(--ink)}
+/* alt düğme çubuğu ekranın en altında sabit v32 */
+.gvf{position:sticky;bottom:0;z-index:20;background:var(--sf)}
+@media (max-width:640px){.gvf{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
+main:has(.gvf){padding-bottom:0!important}
+.gv:has(>.gvf){margin-bottom:0!important}
 </style>
-<script>window.SURUM='v31';</script>
+<script>window.SURUM='v32';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
