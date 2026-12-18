@@ -1306,7 +1306,7 @@ html,body{overflow-x:clip}
 
 .ytg{margin:-6px 0 10px}.ytg .btn.link{font-size:15px;text-decoration:none;min-height:36px}
 </style>
-<script>window.SURUM='v47';</script>
+<script>window.SURUM='v48';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -3871,7 +3871,7 @@ document.addEventListener('click',e=>{
   if(k.tek==='harita'&&!(u.bag||[]).some(b=>b.r.trim()&&b.c.trim()))eks=['ilişki sözcüğüyle en az bir bağlantı'];
   if(k.tek==='artieksi'&&(lines(u.kav).length<2||lines(u.oz).length<2))eks=['en az iki kavram ve iki özellik'];
   if(eks.length){S.msg='Kartı tamamlamak için eksik: '+eks.join(', ')+'.'+(k.tek==='ktablo'&&eks.includes('örnek olmayan bir şey')?' Örnek olmayan bir durum, kavramı öğrenmenin parçası.':'')+(k.tek==='skart'&&eks.includes('en az iki çözüm yolu')?' Birden fazla yol düşünmek, iyi sorun çözücülerin en belirgin özelliği.':'');render();return}
-  (S.sonTek=S.sonTek||{})[k.tur]={tek:k.tek,gorev:k.gorev};k.bitti=true;k.yrd='';if(dkCalis()){S.dkyap=T(k.tek)?.k||'';S.tfaz='bitti';S.tanim='in-r'}top()}
+  (S.sonTek=S.sonTek||{})[k.tur]={tek:k.tek,gorev:k.gorev};k.bitti=true;k.yrd='';if(dkCalis()){S.dkyap=T(k.tek)?.k||'';const A=S.edDon?[]:dkAday(dkList()),nx=A.findIndex(([,b2])=>!b2.tek&&!b2.bitti);if(nx>=0){S.tfaz='yontem';S.ykart=nx;S.ydk=-1;S.yzor=null;S.ymore=0;S.dkc=null;S.toast='✓ Kartın tamam. Sıradaki kartın için de nasıl çalışacağını seç.'}else S.tfaz='bitti';S.tanim='in-r'}top()}
  else if(ds.geri!=null&&dkCalis()){const k=K();if(k){k.tek='';k.urun={};k.bitti=false;k.yrd=''}S.tfaz='yontem';S.tanim='in-l'}
  else if(ds.geri!=null){const k=K(),g=+ds.geri;k.bitti=false;if(g<=1){k.tek='';k.urun={}}if(g===0){k.gorev='';k.tur='';k.yz=null}}
  else if('save' in ds){const L=deste(),nid='e'+Date.now();if(S.deneme&&!S.deneme.id)S.deneme.id=nid;S.entries.push({id:nid,tarih:d.tarih||TODAY,per:d.perEl&&d.per?d.per:((d.tarih||TODAY)===TODAY?aktif():perOf(d.tarih)),dersler:d.dersler.map(({ders,konu,kazanim,unite,hedef,akis})=>({ders,konu,kazanim,unite:unite||'',hedef:hedef&&['kosul','neyi','dav','olcut'].some(f=>(hedef[f]||'').trim())?{...hedef}:null,akis:(akis||[]).map(({tur,not,ogr,yok})=>({tur,not,ogr,yok}))})),bilgiler:L.map(({ders,ad,text,tur,emin,gorev,tek,urun})=>({ders,ad:ad||adOner(text),text,tur:tur||'',emin:emin?1:0,gorev,tek,urun,pk:{lvl:0,next:addDays(TODAY,1),log:[]}})),tekrar:[1,7,30].map(n=>({t:addDays(TODAY,n),d:0}))});
