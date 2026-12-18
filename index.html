@@ -1276,7 +1276,7 @@ html,body{overflow-x:clip}
 .ehed>summary{cursor:pointer;list-style:none}.ehed>summary::-webkit-details-marker{display:none}.ehed>summary::before{content:'▸ ';color:var(--muted)}.ehed[open]>summary::before{content:'▾ '}.ehed .hgrid{margin-top:10px}
 .eakl{list-style:none;padding:0;margin:10px 0 0}.eakl li{border-top:1px solid var(--line);padding:10px 0}.eakl li:first-child{border-top:0}.eakl b{display:block;margin-bottom:4px}.eakl input{margin-bottom:6px}
 </style>
-<script>window.SURUM='v44';</script>
+<script>window.SURUM='v45';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -2459,7 +2459,7 @@ function editView(){const e=editEntry(),k=editCard(),x=e.dersler.find(z=>z.ders=
    <label for="eb-ad">Kart adı</label><input type="text" id="eb-ad" data-eb="ad" value="${esc(k.ad||'')}" maxlength="60">
    <label for="eb-text">Öğrendiğim bilgi</label><textarea id="eb-text" data-eb="text" rows="3">${esc(k.text)}</textarea>
    <div class="two-col"><div><label for="ee-konu">Konu</label><input type="text" id="ee-konu" data-ee="konu" value="${esc(x.konu||'')}"></div><div><label for="ee-uni">Ünite no</label><input type="number" min="1" max="20" id="ee-uni" data-ee="unite" value="${esc(x.unite||'')}" style="max-width:140px"></div></div></div>
-  ${(()=>{const h=x.hedef||{},cm=hCumle(h),f=(id,k,lb,ph)=>`<div><label for="${id}">${lb}</label><input id="${id}" data-eh="${k}" value="${esc(h[k]||'')}" placeholder="${ph}"></div>`;return `<details class="card ehed" style="margin-top:16px" ${(h.kosul||h.dav||h.olcut||h.neyi||'').trim()?'open':''}><summary><h2 style="display:inline">${esc(k.ders)} dersindeki hedefim</h2> <span class="note">(isteğe bağlı)</span></summary>
+  ${(()=>{const h=x.hedef||{},cm=hCumle(h),f=(id,k,lb,ph)=>`<div><label for="${id}">${lb}</label><input type="text" id="${id}" data-eh="${k}" value="${esc(h[k]||'')}" placeholder="${ph}"></div>`;return `<details class="card ehed" style="margin-top:16px" ${(h.kosul||h.dav||h.olcut||h.neyi||'').trim()?'open':''}><summary><h2 style="display:inline">${esc(k.ders)} dersindeki hedefim</h2> <span class="note">(isteğe bağlı)</span></summary>
    <div class="hgrid">${f('eh-k','kosul','1. Hangi durumda?','ör. Kitaba bakmadan')}${f('eh-n','neyi','Neyi?','ör. iletken ve yalıtkan maddeleri')}${f('eh-d','dav','2. Ne yapacağım?','ör. ayırt ederim')}${f('eh-o','olcut','3. Ne kadar iyi?','ör. 5 örnekten en az 4’ünde doğru')}</div>
    <div class="hprev ehprev">${cm?`<span>Hedefim:</span> <b>${esc(cm)}</b>`:'<span>Üç kutuyu doldurunca hedef cümlen burada oluşur.</span>'}</div>
    <p class="note" style="margin:8px 0 0">Hedef, bu dersin bütün kartları için ortaktır.</p></details>`})()}
