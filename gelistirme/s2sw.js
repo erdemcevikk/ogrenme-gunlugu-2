@@ -1,0 +1,23 @@
+const {chromium,devices}=require('playwright');
+const F='file:///home/user/6-Surum-2/kaynak/index.html';
+(async()=>{const b=await chromium.launch();const errs=[];
+const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
+const w=t=>p.waitForTimeout(t||300);
+const sw=async(sel,dx)=>{const bx=await p.locator(sel).first().boundingBox();const x=bx.x+bx.width/2,y=bx.y+Math.min(60,bx.height/2);await p.dispatchEvent(sel,'pointerdown',{clientX:x,clientY:y,bubbles:true});await p.dispatchEvent(sel,'pointerup',{clientX:x+dx,clientY:y+3,bubbles:true});await w(500)};
+await p.goto(F);await w(400);await p.evaluate(()=>{const K='ogrenme-gunlugu-s2';const S=JSON.parse(localStorage[K]);S.program=[['Matematik','Matematik','Türkçe','Türkçe','Fen Bilimleri','Fen Bilimleri','Sosyal Bilgiler'],['Türkçe','Türkçe','İngilizce','İngilizce','Din Kültürü ve Ahlak Bilgisi','Beden Eğitimi ve Spor','Beden Eğitimi ve Spor'],['Matematik','Matematik','Sosyal Bilgiler','Fen Bilimleri','Teknoloji ve Tasarım','Teknoloji ve Tasarım','Müzik'],['Türkçe','Fen Bilimleri','Matematik','İngilizce','Sosyal Bilgiler','Görsel Sanatlar','Seçmeli ders'],['Matematik','Türkçe','İngilizce','Din Kültürü ve Ahlak Bilgisi','Rehberlik','Seçmeli ders','Seçmeli ders'],[],[]];localStorage[K]=JSON.stringify(S)});await p.reload();await w(400);if(await p.$('[data-kar]')){await p.click('[data-kar="1"]');await p.fill('[data-pf="ad"]','Elif');await p.click('[data-kar="2"]');await p.click('[data-karbit="0"]');await p.evaluate(()=>{const b=document.createElement('button');b.dataset.ornekle='';document.body.appendChild(b);b.click();b.remove()});await p.waitForTimeout(300);}if(0){await p.click('[data-pfsave]');await w()}
+await p.click('.his [data-tab="yeni"]');await w();if(await p.$('[data-reset]')){await p.click('[data-reset]');await w()}
+await p.click('.yles .les >> nth=1');await p.click('.gvf .btn:not(.ghost)');await w();await p.fill('.ytx','Bir.\nİki.\nÜç.');await p.click('.gvf [data-save]');await w(500);
+console.log('tur hint',await p.isVisible('.swh'),'nok',await p.locator('.dknok i').count(),'peek',await p.locator('.dkpw.peek').count());
+await p.screenshot({path:'s2sw-tur.png'});
+await sw('.dkswipe',-120);console.log('after swipe',await p.textContent('.dktx'));
+await sw('.dkswipe',120);console.log('back',await p.textContent('.dktx'));
+await p.evaluate(()=>localStorage.clear());await p.goto(F);await w(400);await p.evaluate(()=>{const K='ogrenme-gunlugu-s2';const S=JSON.parse(localStorage[K]);S.program=[['Matematik','Matematik','Türkçe','Türkçe','Fen Bilimleri','Fen Bilimleri','Sosyal Bilgiler'],['Türkçe','Türkçe','İngilizce','İngilizce','Din Kültürü ve Ahlak Bilgisi','Beden Eğitimi ve Spor','Beden Eğitimi ve Spor'],['Matematik','Matematik','Sosyal Bilgiler','Fen Bilimleri','Teknoloji ve Tasarım','Teknoloji ve Tasarım','Müzik'],['Türkçe','Fen Bilimleri','Matematik','İngilizce','Sosyal Bilgiler','Görsel Sanatlar','Seçmeli ders'],['Matematik','Türkçe','İngilizce','Din Kültürü ve Ahlak Bilgisi','Rehberlik','Seçmeli ders','Seçmeli ders'],[],[]];localStorage[K]=JSON.stringify(S)});await p.reload();await w(400);if(await p.$('[data-kar]')){await p.click('[data-kar="1"]');await p.fill('[data-pf="ad"]','Elif');await p.click('[data-kar="2"]');await p.click('[data-karbit="0"]');await p.evaluate(()=>{const b=document.createElement('button');b.dataset.ornekle='';document.body.appendChild(b);b.click();b.remove()});await p.waitForTimeout(300);}if(0){await p.click('[data-pfsave]');await w()}
+await p.click('#view [data-trdue] >> nth=0');await w(500);
+const q0=await p.textContent('.pkqt');await p.screenshot({path:'s2sw-pk.png'});
+await sw('.dkswipe',-120);const q1=await p.textContent('.pkqt');console.log('pk next',q0!==q1,await p.textContent('.pkust b'));
+await sw('.dkswipe',120);console.log('pk back',await p.textContent('.pkust b'));
+await p.click('[data-padim="1"]');await w();await p.click('[data-pk="iyi"]');await w(400);console.log('after rate',await p.textContent('.pkust b'),await p.evaluate(()=>[...document.querySelectorAll('.pknok i')].map(i=>i.className).join(',')));
+await sw('.dkswipe',120);console.log('back to rated',await p.locator('.okmsg').count(),(await p.textContent('.gvf .btn:not(.ghost)')).trim());
+for(let k=0;k<6;k++){const a=await p.$('[data-padim="1"]');if(!a){const g=await p.$('[data-pkgit="1"]');if(g){await g.click();await w(300);continue}break}await a.click();await w(200);await p.click('[data-pk="biraz"]');await w(300)}
+console.log('bitti',await p.locator('.pkwrap').textContent().then(t=>t.includes('Pekiştirme bitti')));
+console.log('errs',errs);await b.close()})();

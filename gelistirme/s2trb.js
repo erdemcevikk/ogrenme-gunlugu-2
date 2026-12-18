@@ -1,0 +1,15 @@
+const {chromium,devices}=require('playwright');
+const F='file:///home/user/6-Surum-2/kaynak/index.html';
+(async()=>{const b=await chromium.launch();
+for(const [tag,opt] of [['tel',{...devices['iPhone 13']}],['pc',{viewport:{width:1280,height:800}}]]){
+const c=await b.newContext(opt);const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));const w=t=>p.waitForTimeout(t||300);
+await p.goto(F);await w(400);await p.evaluate(()=>{const K='ogrenme-gunlugu-s2';const S=JSON.parse(localStorage[K]);S.program=[['Matematik','Matematik','Türkçe','Türkçe','Fen Bilimleri','Fen Bilimleri','Sosyal Bilgiler'],['Türkçe','Türkçe','İngilizce','İngilizce','Din Kültürü ve Ahlak Bilgisi','Beden Eğitimi ve Spor','Beden Eğitimi ve Spor'],['Matematik','Matematik','Sosyal Bilgiler','Fen Bilimleri','Teknoloji ve Tasarım','Teknoloji ve Tasarım','Müzik'],['Türkçe','Fen Bilimleri','Matematik','İngilizce','Sosyal Bilgiler','Görsel Sanatlar','Seçmeli ders'],['Matematik','Türkçe','İngilizce','Din Kültürü ve Ahlak Bilgisi','Rehberlik','Seçmeli ders','Seçmeli ders'],[],[]];localStorage[K]=JSON.stringify(S)});await p.reload();await w(400);
+if(await p.$('[data-kar]')){await p.click('[data-kar="1"]');await p.fill('[data-pf="ad"]','Elif');await p.click('[data-kar="2"]');await p.click('[data-karbit="0"]');await w(500)}
+await p.click('.his [data-tab="yeni"]');await w();if(await p.$('[data-reset]')){await p.click('[data-reset]');await w()}
+await p.click('.yles .les >> nth=1');await p.click('.gvf .btn:not(.ghost)');await w();await p.fill('.ytx','Elektrik akımı devreden geçen yüklerin akışıdır.\nİletken elektriği iyi ileten maddedir.\nSeri bağlı ampuller aynı kol üzerindedir.');await p.click('.gvf [data-save]');await w(600);
+const info=await p.evaluate(()=>{const g=document.querySelector('.gvf');const r=g&&g.getBoundingClientRect();return {gvf:g?g.innerText.replace(/\s+/g,' '):'',pos:g?getComputedStyle(g).position:'',top:r&&r.top,bot:r&&r.bottom,vh:innerHeight,doc:document.documentElement.scrollHeight,
+ btns:[...document.querySelectorAll('#view button')].filter(b=>b.offsetParent).map(b=>b.textContent.trim().replace(/\s+/g,' ').slice(0,28)+'|'+Object.keys(b.dataset).join(','))}});
+console.log(tag,JSON.stringify(info));
+await p.screenshot({path:'trb-'+tag+'-0.png'});await p.mouse.wheel(0,500);await w(300);await p.screenshot({path:'trb-'+tag+'-1.png'});const chk=async()=>p.evaluate(()=>{const g=document.querySelector('.gvf').getBoundingClientRect();const st=getComputedStyle(document.querySelector('.gvf')).backgroundColor;return {gap:innerHeight-g.bottom,bg:st}});console.log(tag,'after scroll',JSON.stringify(await chk()));await p.mouse.wheel(0,2000);await w(300);console.log(tag,'end',JSON.stringify(await chk()),'last visible',await p.evaluate(()=>{const l=document.querySelector('[data-tdiger]');const g=document.querySelector('.gvf').getBoundingClientRect();return l?l.getBoundingClientRect().bottom<=g.top:'-'}));await p.screenshot({path:'trb-'+tag+'-2.png'});console.log(errs);
+await c.close()}
+await b.close()})();

@@ -1,0 +1,10 @@
+const {chromium,devices}=require('playwright');
+const F='file:///home/user/6-Surum-2/kaynak/index.html';
+(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13']});const p=await c.newPage();const w=t=>p.waitForTimeout(t||300);
+await p.goto(F);await w(400);await p.click('[data-kar="1"]');await p.click('[data-kar="2"]');await p.click('[data-karbit="1"]');await w();
+await p.fill('.ytx','Elektrik akımı devreden geçen yüklerin akışıdır.\nTürkiye’nin başkenti Ankara’dır');await p.click('.gvf [data-save]');await w(500);
+await p.click('.dkop >> nth=0');await w(400);await p.click('.gvf [data-dk="1"]');await w(600);await p.click('.dkop >> nth=1');await w(400);await p.click('.gvf [data-dk="1"]');await w(900);
+console.log(await p.evaluate(()=>{const g=document.querySelector('.gvf').getBoundingClientRect();const o={scrollY,vh:innerHeight,doc:document.documentElement.scrollHeight,gtop:g.top,gbot:g.bottom};
+ const after=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.top>=g.bottom-1&&r.height>0&&e.offsetParent!==null}).slice(0,6).map(e=>e.tagName+'.'+e.className+' '+Math.round(e.getBoundingClientRect().top)+'-'+Math.round(e.getBoundingClientRect().bottom));o.after=after;
+ let e=document.querySelector('.gvf'),ch=[];while(e&&e!==document.body){const cs=getComputedStyle(e);ch.push(e.tagName+'.'+e.className+' pb='+cs.paddingBottom+' mb='+cs.marginBottom+' minh='+cs.minHeight+' b='+Math.round(e.getBoundingClientRect().bottom));e=e.parentElement}o.ch=ch;o.mainTop=document.querySelector('main').getBoundingClientRect().top;o.inTop=document.querySelector('main .in').getBoundingClientRect().top;o.gvTop=document.querySelector('.gv').getBoundingClientRect().top;o.appKids=[...document.querySelector('.app').children].map(e=>e.tagName+'.'+e.className+':'+Math.round(e.getBoundingClientRect().height));return o}));
+await b.close()})();

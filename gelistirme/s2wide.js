@@ -1,0 +1,11 @@
+const {chromium,devices}=require('playwright');
+const F='file:///home/user/6-Surum-2/kaynak/index.html';
+(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13']});const p=await c.newPage();const w=t=>p.waitForTimeout(t||300);
+await p.goto(F);await w(400);await p.click('[data-kar="1"]');await p.click('[data-kar="2"]');await p.click('[data-karbit="1"]');await w();
+await p.fill('.ytx','Elektrik akımı devreden geçen yüklerin akışıdır.\nTürkiye’nin başkenti Ankara’dır');await p.click('.gvf [data-save]');await w(500);
+await p.click('.dkop >> nth=0');await w(400);await p.click('.gvf [data-dk="1"]');await w(600);
+console.log('tur2',await p.evaluate(()=>[innerWidth,innerHeight,document.documentElement.scrollWidth]));
+await p.click('.dkop >> nth=1');await w(400);await p.click('.gvf [data-dk="1"]');await w(900);
+console.log('yon',await p.evaluate(()=>[innerWidth,innerHeight,document.documentElement.scrollWidth]));
+console.log(await p.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>392).slice(0,12).map(e=>e.tagName+'.'+e.className+' r='+Math.round(e.getBoundingClientRect().right)+' w='+Math.round(e.getBoundingClientRect().width))));
+await b.close()})();

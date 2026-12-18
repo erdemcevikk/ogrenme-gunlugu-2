@@ -1,0 +1,15 @@
+const {chromium}=require('playwright');
+const F='file:///home/user/6-Surum-2/kaynak/index.html';
+(async()=>{const b=await chromium.launch();const errs=[];const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>errs.push(e.message));
+const w=t=>p.waitForTimeout(t||300);
+await p.goto(F);await w(400);await p.click('[data-kar="1"]');await p.click('[data-kar="2"]');await p.click('[data-karbit="0"]');await w();
+await p.click('[data-gg=""]');await w();await p.click('[data-gday$="-16"]');await w();
+console.log('k2',await p.locator('.k2').count());
+await p.click('#view .k2b >> nth=0');await w();await p.click('[data-kturd]');await w();console.log('tur screen',await p.locator('.dkop').count(),'tab',await p.evaluate(()=>JSON.parse(localStorage.getItem('ogrenme-gunlugu-s2')).tab));
+await p.goto(F);await w(400);await p.evaluate(()=>{const b=document.createElement('button');b.dataset.tab='gunluk';document.body.appendChild(b);b.click()});await w();
+await p.click('[data-gg=""]');await w();await p.click('[data-gday$="-16"]');await w();
+await p.click('#view .k2b >> nth=0');await w();await p.click('.ksh [data-kyon]');await w();console.log('yontem screen',await p.locator('[data-yzor]').count());
+await p.goto(F);await w(400);await p.evaluate(()=>{const b=document.createElement('button');b.dataset.tab='gunluk';document.body.appendChild(b);b.click()});await w();
+await p.click('[data-gg=""]');await w();await p.click('[data-gday$="-16"]');await w();await p.click('#view .k2b >> nth=0');await w();await p.click('.ksh [data-edit]');await w();console.log('edit',await p.locator('[data-editend]').count());
+await p.click('[data-editend]');await w();console.log('after edit gecmis',await p.locator('.ggw').count());
+console.log('errs',errs);await b.close()})();
