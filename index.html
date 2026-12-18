@@ -1272,8 +1272,9 @@ main:has(.gvf)>.in>div:has(>.gv){flex:1;display:flex;flex-direction:column}
 .ykwrap{overflow-x:clip;padding:2px;margin:-2px}
 html,body{overflow-x:clip}
 .dnbaner{background:#eef6ff;border:1px solid #c9ddf5;border-radius:14px;padding:16px 18px;margin:0 0 14px}.dnbaner h2{margin:0 0 6px;font-size:1.15em}.dnbaner p{margin:0 0 8px}.dnbit{margin:16px 0 30px;text-align:center}.dnbit .btn{width:100%;max-width:420px}.dnbit .note{margin-top:8px}
+.densor{background:#fff4f2;border:1px solid #f1c9c2;border-radius:12px;padding:12px 14px;margin:12px 0 0;text-align:center}.densor p{margin:0 0 8px}.densilbtn{color:#b42318}
 </style>
-<script>window.SURUM='v38';</script>
+<script>window.SURUM='v39';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -1832,7 +1833,7 @@ function karsilama(){
  const gi=gunIdx(),prog=tatilMi(TODAY)?[]:[...new Set(S.program[gi]||[])],sec=prog.includes(S.karders)?S.karders:prog[0]||'';
  const ad=(P.ad||'').trim().split(/\s+/)[0];
  return `<div class="kar">${nok}<span class="kaibig">${PEN}</span><h1>Hazırsın${ad?', '+esc(ad):''}!</h1><p class="karl">İlk işin: bugün işlediğin bir dersi seç ve öğrendiğin bir şeyi yaz.</p>
- ${prog.length?`<div class="karsin karders">${prog.map(d=>`<button class="ksn${d===sec?' on':''}" data-karders="${esc(d)}" aria-pressed="${d===sec}">${esc(d)}</button>`).join('')}</div><p class="karnot">Bu dersler örnek bir programdan geliyor. Kendi programını sonra Ayarlar'da değiştirirsin.</p>`:'<p class="karnot">Bugün programında ders yok; yazarken dersi kendin seçersin.</p>'}
+ ${prog.length?`<div class="karsin karders">${prog.map(d=>`<button class="ksn${d===sec?' on':''}" data-karders="${esc(d)}" aria-pressed="${d===sec}">${esc(d)}</button>`).join('')}</div><p class="karnot">Bu ilk kayıt bir deneme: dersler örnek bir programdan geliyor. Sonunda kendi ders programını gireceksin.</p>`:'<p class="karnot">Bugün programında ders yok; yazarken dersi kendin seçersin.</p>'}
  <button class="btn karbtn" data-karbit="1">${sec?esc(sec)+' dersini yaz ›':'Yazmaya başla ›'}</button>
  <div class="karalt"><button class="btn link" data-kar="1">‹ Geri</button><button class="btn link" data-karbit="0">Önce uygulamayı gezeyim</button></div></div>`}
 function setupHtml(){const P=S.profil;return `<div class="setup"><h2>Önce kendini tanıt</h2><p class="lead">Kayıtların hangi sınıfa ve döneme ait olduğunu bilmek için. Bu bilgileri sonra <b>Ayarlar</b> bölümünden değiştirebilirsin. Adın ve okulun yalnızca bu cihazda kalır, raporlarının başında görünür.</p>${profilForm()}<div class="row"><button class="btn" data-pfsave>Kaydet ve devam et</button></div></div><p class="note">Bu bilgiler her kayda eklenir; böylece istatistiklerin, öz değerlendirmelerin ve raporların sınıf ve döneme göre ayrılır.</p>`}
@@ -1992,7 +1993,7 @@ function p2(){
  }
  const em=L.filter(([,b])=>b.emin&&!b.tur).length,kal=L.filter(([,b])=>bekler(b)).length;
  const it=[[`${n} bilgi kartı günlüğünde`,'✓',''],[kal?`${n-kal} kartın türü seçildi, ${kal} kart bekliyor`:`${n} kartın türü seçildi${em?` (${em} tanesi pekiştirmede yeniden sorulacak)`:''}`,kal?'…':'✓',kal?'wait':''],S.dkyap?[`“${esc(S.dkyap)}” ile çalıştın; kartın tamamlandı.`,'✓','']:S.dkyarim?[`“${esc(S.dkyarim)}” yarım kaldı. Günlükte kartın yanındaki “Aç”a dokunup devam edebilirsin.`,'…','wait']:['İstersen sonra bir kartla çalışabilirsin: günlükte kartın yanındaki “Aç”a dokun.','…','wait'],['Kartların zamanı gelince pekiştirmede karşına çıkacak.','✓','']].filter((x,j)=>!(S.basit&&j===2));
- if(S.deneme&&S.deneme.id&&!S.dkdon&&L.some(([e])=>e.id===S.deneme.id))return gorev({bar,govde:tamamHtml('Deneme çalışman bitti',[['Uygulamanın adımlarını denedin: yazdın'+(kal<L.length?', türünü seçtin':'')+(S.dkyap?', kartınla çalıştın':'')+'.','✓',''],['Bu ilk kayıt bir denemeydi. Dersler, uygulamadaki örnek bir ders programından geldi.','i',''],['Şimdi kendi haftalık ders programını gir. Deneme kaydın silinecek, günlüğün temiz başlayacak.','…','wait']]),ana:'<button class="btn" data-denprog>Ders programımı gir ›</button>'});
+ if(S.deneme&&S.deneme.id&&!S.dkdon&&L.some(([e])=>e.id===S.deneme.id))return gorev({bar,govde:tamamHtml('Deneme çalışman bitti',[['Uygulamanın adımlarını denedin: yazdın'+(kal<L.length?', türünü seçtin':'')+(S.dkyap?', kartınla çalıştın':'')+'.','✓',''],['Kartın günlüğünde kaldı. Dersler ise uygulamadaki örnek bir ders programından geldi.','i',''],['Şimdi kendi haftalık ders programını gir.','…','wait']],S.densil?'<div class="densor"><p>Kartın ve onunla yaptığın çalışma silinecek. Emin misin?</p><button class="btn ghost sm densilbtn" data-densil="2">Evet, sil ve programa geç</button> <button class="btn link" data-densil="0">Vazgeç</button></div>':'<p><button class="btn link densilbtn" data-densil="1">Bu deneme kartını sil</button></p>'),ana:'<button class="btn" data-denprog>Ders programımı gir ›</button>'});
  return gorev({bar,govde:tamamHtml(S.dkdon?'Kartın güncellendi':'Bugünkü kaydın tamam',S.dkdon?it.slice(1):it,(kal?'<p><button class="btn link" data-tfaz="kart">Kalan kartlara dön</button></p>':'')+(S.dkdon?'':kalanHtml('Başka bir ders de yazmak ister misin?'))),
   geri:S.dkdon?'<button class="btn ghost" data-tab="gunluk">Günlüğüm</button>':'<button class="btn ghost" data-yenders="">+ Başka bir ders yaz</button>',ana:`<button class="btn" data-tab="gunluk">${S.dkdon?'Günlüğüme dön':'Günlüğüme git'}</button>`});
 }
@@ -3136,7 +3137,7 @@ function ayarlar(){const P=S.profil,at=ATESKI[S.atab]||S.atab||'ana';
  if(at==='hakkinda')return ust+gizlilik();
  if(at==='gorunum')return ust+`<div class="aset">${basitHtml()}${gorHtml()}</div>`;
  if(at==='yedek')return ust+`<div class="aset">${yedekHtml()}</div>`;
- if(at==='program'){const dn=S.denprog,bos=!S.program.flat().length;return (dn?'':ust)+(dn?`<div class="dnbaner"><h2>Kendi ders programın</h2><p>Deneme kaydın silindi. Şimdi her günün derslerini sırasıyla gir.</p>${bos?'':'<button class="btn ghost sm" data-progbos>Örnek programı temizle</button>'}</div>`:'')+`<div class="card">${programBody()}</div>${dn?'':okulTatilKart()}`+(dn?`<div class="dnbit"><button class="btn" data-progtamam>${bos?'Şimdilik geç, günlüğüme git':'Programım hazır, günlüğüme git ›'}</button><p class="note">Programını sonra da Ayarlar › Bilgilerim › Haftalık ders programı bölümünden değiştirebilirsin.</p></div>`:'')}
+ if(at==='program'){const dn=S.denprog,bos=!S.program.flat().length;return (dn?'':ust)+(dn?`<div class="dnbaner"><h2>Kendi ders programın</h2><p>${dn===2?'Deneme kartın silindi. ':''}Şimdi her günün derslerini sırasıyla gir.</p>${bos?'':'<button class="btn ghost sm" data-progbos>Örnek programı temizle</button>'}</div>`:'')+`<div class="card">${programBody()}</div>${dn?'':okulTatilKart()}`+(dn?`<div class="dnbit"><button class="btn" data-progtamam>${bos?'Şimdilik geç, günlüğüme git':'Programım hazır, günlüğüme git ›'}</button><p class="note">Programını sonra da Ayarlar › Bilgilerim › Haftalık ders programı bölümünden değiştirebilirsin.</p></div>`:'')}
  return ust+` <div class="card">${profilForm()}
   <p class="pfkay">✓ Yazdıkların ve seçtiklerin kendiliğinden kaydedilir.</p>
   <div class="pfon"><span class="note">Raporlarında böyle görünür:</span> <b>${esc(P.ad||'Adın')}</b> · ${esc(P.okul||'Okulun')} · ${P.sinif}. sınıf${P.sube?' / '+esc(P.sube)+' şubesi':''} · ${P.donem}. dönem · ${P.yil}</div>
@@ -3624,7 +3625,8 @@ document.addEventListener('click',e=>{
  else if('ornekle' in ds){ornekleriEkle();S.ymsg='✓ Örnek kayıtlar eklendi. Öğrenme günlüğüm › Geçmiş günlerim sayfasında görebilirsin.'}
  else if('ornsil' in ds){if(!S.ornsil){S.ornsil=1}else{S.ornsil=0;S.entries=S.entries.filter(e=>!e.ornek);S.ar.works=S.ar.works.filter(w=>!w.ornek);if(ornekTaslak()){S.draft={gun:gunIdx(),dersler:[]};S.part=0;S.cur=null}S.ymsg='✓ Örnek kayıtlar silindi.'}}
  else if('ornvaz' in ds){S.ornsil=0}
- else if('denprog' in ds){const D0=S.deneme||{e:[],w:[]},E=new Set(D0.e),W=new Set(D0.w);S.entries=S.entries.filter(x=>x.id!==D0.id);S.ar.works=S.ar.works.filter(x=>W.has(x.id));S.deneme=null;S.draft={gun:gunIdx(),dersler:[]};S.part=0;S.tfaz='kart';S.cur=null;S.dkc=null;S.tses=[];S.tgun=null;S.denprog=1;S.tab='ayarlar';S.atab='program';top()}
+ else if(ds.densil==='1'||ds.densil==='0'){S.densil=ds.densil==='1'?1:0}
+ else if('denprog' in ds||ds.densil==='2'){const sil=ds.densil==='2',D0=S.deneme||{e:[],w:[]},W=new Set(D0.w);if(sil){S.entries=S.entries.filter(x=>x.id!==D0.id);S.ar.works=S.ar.works.filter(x=>W.has(x.id))}S.deneme=null;S.densil=0;S.draft={gun:gunIdx(),dersler:[]};S.part=0;S.tfaz='kart';S.cur=null;S.dkc=null;S.tses=[];S.tgun=null;S.denprog=sil?2:1;S.tab='ayarlar';S.atab='program';top()}
  else if('progbos' in ds){S.program=[[],[],[],[],[],[],[]];S.pgac=null}
  else if('progtamam' in ds){S.denprog=0;S.tab='gunluk';S.gg=0;top()}
  else if(ds.pgac!=null){const i=+ds.pgac;S.pgac=pgAc()===i?-1:i}
