@@ -26,7 +26,13 @@ for k in YUKLE['kare']:k.update({'x':None,'y2':None})
 out.insert(0,YUKLE)
 _s=open('/home/user/6-Surum-2/kaynak/index.html').read();_a=_s.index('/*KLV-BASLA*/const KLV=')+len('/*KLV-BASLA*/const KLV=');_b=_s.index('/*KLV-BITIS*/')
 _O={m['id']:m for m in json.loads(_s[_a:_b].rstrip(';'))}
-out=[_O['hikaye'],out[0],_O['guncelle'],_O['uyari']]+out[1:]
+SESLI={'id':'sesli','grup':'bas','ad':'Sesle yazmak','alt':'Yazmak yerine konuşarak yaz','basit':1,'kare':[
+ {'b':'Telefon, tablet','g':'🎤','y':'Klavyedeki mikrofona dokun','c':'Yazma alanına dokun, açılan klavyedeki mikrofon simgesine dokun ve konuş.'},
+ {'b':'Windows bilgisayar','g':'⊞','y':'Win + H tuşlarına birlikte bas','c':'Önce yazma alanına tıkla, sonra klavyede Windows tuşu ile H tuşuna birlikte bas ve konuş.'},
+ {'b':'Mac bilgisayar','g':'⌨','y':'fn tuşuna iki kez bas','c':'Önce yazma alanına tıkla, sonra fn tuşuna iki kez bas ve konuş. İlk seferde Mac izin isteyebilir.'},
+ {'b':'İpucu','g':'↵','y':'Her bilgiden sonra Enter','c':'Bir bilgiyi söyleyip bitirince Enter’a bas; yeni madde açılır. Uzun bir maddeyi sonradan da bölebilirsin.'}]}
+for k in SESLI['kare']:k.update({'x':None,'y2':None})
+out=[_O['hikaye'],out[0],SESLI,_O['guncelle'],_O['uyari']]+out[1:]
 print('frames',sum(len(m['kare']) for m in out),'bytes',tot)
 p='/home/user/6-Surum-2/kaynak/index.html';s=open(p).read()
 a=s.index('/*KLV-BASLA*/');b=s.index('/*KLV-BITIS*/')
