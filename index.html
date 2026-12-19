@@ -47,6 +47,22 @@
 .yek{margin-top:14px;display:flex;gap:8px}.yek input{flex:1}
 .ctxd{margin-top:16px}.ctxd summary{cursor:pointer;color:var(--blue);font-weight:600}.ctxd .ctxbar{margin-top:10px}
 .ychip{display:inline-block;margin:0 0 12px;padding:5px 14px;border-radius:999px;background:#e8eefc;color:var(--blue);font-weight:700;font-size:15px}
+.dkban{display:flex;width:max-content;align-items:center;gap:7px;background:#fff4e5;border:1.5px solid #f0b27a;color:#8f4700;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 0 10px}
+.dkban i{width:8px;height:8px;border-radius:50%;background:#d9480f;display:inline-block}
+.dkov{position:fixed;inset:0;z-index:2147483000;background:var(--bg,#f4f6fa);overflow:auto;padding:22px 16px 30px}.dkovi{max-width:560px;margin:0 auto}
+.dkov h2{margin:4px 0 6px}.dkbx{background:#fff;border:1.5px solid #e2e5ec;border-radius:14px;padding:10px 14px;margin:0 0 10px}
+.dkbx>b{display:block;font-size:12.5px;letter-spacing:.05em;margin-bottom:6px}.dkbx.y>b{color:#0d7a57}.dkbx.n>b{color:#b42318}.dkbx>b.o{color:#8f4700}.dkbx>b.m{color:#24369a}
+.dkbx ul{margin:0;padding:0;list-style:none}.dkbx li{display:flex;gap:8px;padding:3px 0;font-size:15px;line-height:1.4}
+.dkbx.y li:before{content:'✓';color:#0d7a57;font-weight:700}.dkbx.n li:before{content:'✗';color:#b42318;font-weight:700}
+.dknot{font-size:14px;color:#4d5566;background:#eef1f6;border-radius:12px;padding:10px 12px;line-height:1.45}
+.dkovb{display:flex;gap:10px;margin-top:14px}.dkovb .btn{flex:1}
+.dksoru{background:#fff;border:1.5px solid #f0b27a;border-radius:16px;padding:14px 16px;margin:0 0 16px}.dksoru h3{margin:0 0 4px}.dksoru p{margin:0 0 10px}
+.dkchs{display:flex;gap:8px;margin:0 0 12px}.dkchs button{flex:1;border:1.5px solid #c9d2ea;border-radius:12px;padding:10px 0;font-weight:700;font-size:15px;background:#fff;cursor:pointer;color:inherit}
+.dkchs button.on{border:2px solid var(--blue);background:#eef1fb;color:var(--blue)}.dksoru textarea{width:100%}
+.dkty{background:#f1faf6;border:1.5px solid #9fd6bf;border-radius:12px;padding:9px 12px;margin:0 0 14px}
+.dkst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}.dkst div{background:#fff;border:1.5px solid #e2e5ec;border-radius:12px;padding:8px;text-align:center}.dkst b{display:block;font-size:20px}.dkst span{font-size:12.5px;color:var(--mute)}
+.dkrw{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;padding:6px 0;border-top:1px solid #edf0f5}.dkrw em{font-style:normal;font-weight:700;white-space:nowrap}
+.dkal{width:100%;margin:6px 0}.dkalt{justify-content:center;align-items:center;gap:8px}.btn.link.dkr{color:#b42318}
 .ykonu{display:flex;align-items:center;gap:10px;border:1.5px dashed #cfd5e2;border-radius:12px;padding:4px 12px;margin:0 0 12px;background:#fff}
 .ykonu label{margin:0;font-size:12px;letter-spacing:.06em;color:var(--mute);font-weight:700;flex:none}
 .ykonu input[type=text],.ykonu input{border:0!important;box-shadow:none!important;margin:0;flex:1;min-width:0;font-size:16px;font-weight:600;padding:8px 0;background:transparent;outline:none}
@@ -1318,7 +1334,7 @@ html,body{overflow-x:clip}
 
 .ytg{margin:-6px 0 10px}.ytg .btn.link{font-size:15px;text-decoration:none;min-height:36px}
 </style>
-<script>window.SURUM='v54';</script>
+<script>window.SURUM='v55';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3552c9">
 <link rel="icon" type="image/png" href="simge/simge-192.png">
@@ -2063,8 +2079,8 @@ function p2(){
  }
  const em=L.filter(([,b])=>b.emin&&!b.tur).length,kal=L.filter(([,b])=>bekler(b)).length;
  const it=[[`${n} bilgi kartı günlüğünde`,'✓',''],[kal?`${n-kal} kartın türü seçildi, ${kal} kart bekliyor`:`${n} kartın türü seçildi${em?` (${em} tanesi pekiştirmede yeniden sorulacak)`:''}`,kal?'…':'✓',kal?'wait':''],S.dkyap?[`“${esc(S.dkyap)}” ile çalıştın; kartın tamamlandı.`,'✓','']:S.dkyarim?[`“${esc(S.dkyarim)}” yarım kaldı. Günlükte kartın yanındaki “Aç”a dokunup devam edebilirsin.`,'…','wait']:['İstersen sonra bir kartla çalışabilirsin: günlükte kartın yanındaki “Aç”a dokun.','…','wait'],['Kartların zamanı gelince pekiştirmede karşına çıkacak.','✓','']].filter((x,j)=>!(S.basit&&j===2));
- if(S.deneme&&S.deneme.id&&!S.dkdon&&L.some(([e])=>e.id===S.deneme.id)&&!S.program.flat().length)return gorev({bar,govde:tamamHtml('İlk kaydın tamam',[['Uygulamanın adımlarını denedin: yazdın'+(kal<L.length?', türünü seçtin':'')+(S.dkyap?', kartınla çalıştın':'')+'.','✓',''],['Kartın günlüğünde. Zamanı gelince pekiştirmede karşına çıkacak.','✓',''],['Kendi ders programını girersen her gün derslerin hazır gelir.','…','wait']]),geri:'<button class="btn ghost" data-ilkgec>Şimdilik geç</button>',ana:'<button class="btn" data-denprog>Ders programımı gir ›</button>'});
- return gorev({bar,govde:tamamHtml(S.dkdon?'Kartın güncellendi':'Bugünkü kaydın tamam',S.dkdon?it.slice(1):it,(kal?'<p><button class="btn link" data-tfaz="kart">Kalan kartlara dön</button></p>':'')+(S.dkdon?'':kalanHtml('Başka bir ders de yazmak ister misin?'))),
+ if(S.deneme&&S.deneme.id&&!S.dkdon&&L.some(([e])=>e.id===S.deneme.id)&&!S.program.flat().length)return gorev({bar,govde:dkSoruHtml()+tamamHtml('İlk kaydın tamam',[['Uygulamanın adımlarını denedin: yazdın'+(kal<L.length?', türünü seçtin':'')+(S.dkyap?', kartınla çalıştın':'')+'.','✓',''],['Kartın günlüğünde. Zamanı gelince pekiştirmede karşına çıkacak.','✓',''],['Kendi ders programını girersen her gün derslerin hazır gelir.','…','wait']]),geri:'<button class="btn ghost" data-ilkgec>Şimdilik geç</button>',ana:'<button class="btn" data-denprog>Ders programımı gir ›</button>'});
+ return gorev({bar,govde:dkSoruHtml()+tamamHtml(S.dkdon?'Kartın güncellendi':'Bugünkü kaydın tamam',S.dkdon?it.slice(1):it,(kal?'<p><button class="btn link" data-tfaz="kart">Kalan kartlara dön</button></p>':'')+(S.dkdon?'':kalanHtml('Başka bir ders de yazmak ister misin?'))),
   geri:S.edDon?'':S.dkdon?'<button class="btn ghost" data-tab="gunluk">Günlüğüm</button>':'<button class="btn ghost" data-yenders="">+ Başka bir ders yaz</button>',ana:S.edDon?'<button class="btn" data-edback>Kaydı düzenlemeye dön ›</button>':`<button class="btn" data-tab="gunluk">${S.dkdon?'Günlüğüme dön':'Günlüğüme git'}</button>`});
 }
 
@@ -3214,13 +3230,14 @@ function gizlilik(){const nK=S.entries.reduce((a,e)=>a+(e.bilgiler||[]).length,0
 function basitHtml(){return `<div class="card" id="basit"><h2>Basit mod</h2><p class="lead" style="font-size:15px">Uygulamanın yalnızca asıl işini gösterir: <b>yaz</b>, <b>türünü seç</b> ve <b>pekiştir</b>. Günlük iş 5–10 dakikaya iner.</p>
  <p class="note">Basit modda gizlenir: haftalık plan, odak zamanlayıcısı, öğrenme araçları, raporlar, öz değerlendirme, bugünkü hedefim, kartla yöntemli çalışma ve sık kullanılmayan beş tür. Kayıtların silinmez; basit modu kapatınca hepsi yerinde.</p>
  <div class="row"><button class="btn ${S.basit?'ghost':''}" data-basit aria-pressed="${!!S.basit}">${S.basit?'Basit modu kapat':'Basit modu aç'}</button>${S.bmsg==='on'?'<span class="okmsg">✓ Basit mod açık</span>':S.bmsg==='off'?'<span class="okmsg">✓ Bütün bölümler açık</span>':''}</div></div>`}
-const AYK=[['bilgi','Bilgilerim','Adın, sınıfın ve dönemin','aykisi'],['program','Ders programım','Haftalık dersler, okul saatleri, tatiller','arplan'],['gorunum','Görünüm','Yazı boyutu, renk, basit mod','aygor'],['yedek','Yedeğim','Yedek al, geri yükle, örnek kayıt ekle','ayyedek'],['hakkinda','Uygulama hakkında','Verilerin nerede durur, nasıl çalışır','yardim']];
+const AYK=[['bilgi','Bilgilerim','Adın, sınıfın ve dönemin','aykisi'],['program','Ders programım','Haftalık dersler, okul saatleri, tatiller','arplan'],['gorunum','Görünüm','Yazı boyutu, renk, basit mod','aygor'],['yedek','Yedeğim','Yedek al, geri yükle, örnek kayıt ekle','ayyedek'],['hakkinda','Uygulama hakkında','Verilerin nerede durur, nasıl çalışır','yardim'],['deneme','Deneme kaydım','Neler kaydedildi, dosyayı al','aristat']];
 function ayarlar(){const P=S.profil,at=ATESKI[S.atab]||S.atab||'ana';
- if(at==='ana'){const nd=new Set(S.program.flat()).size,dur={bilgi:`${P.ad?esc(P.ad)+' · ':''}${P.sinif}. sınıf · ${P.donem}. dönem`,program:nd?`${nd} ders`:'Henüz ders yok',gorunum:S.basit?'Basit mod açık':'Basit mod kapalı',yedek:S.sonYedek?`Son yedek: ${trDate(S.sonYedek,{day:'numeric',month:'long'})}`:'Henüz yedek almadın',hakkinda:'Veriler yalnızca bu cihazda'};
-  return `<h2 class="page-h">Ayarlar</h2><p class="lead arana-l">Bütün ayarlar yalnızca bu cihazda geçerlidir.</p><div class="arana">${AYK.map(([id,l,d,ic])=>`<button class="arak" data-atab="${id}"><span class="araki">${ico(ic)}</span><span class="arakm"><b>${l}</b><span>${d}</span><small class="${id==='yedek'&&!S.sonYedek?'uyar':''}">${dur[id]}</small></span><span class="arakc" aria-hidden="true">›</span></button>`).join('')}</div>`}
+ if(at==='ana'){const nd=new Set(S.program.flat()).size,dur={bilgi:`${P.ad?esc(P.ad)+' · ':''}${P.sinif}. sınıf · ${P.donem}. dönem`,program:nd?`${nd} ders`:'Henüz ders yok',gorunum:S.basit?'Basit mod açık':'Basit mod kapalı',yedek:S.sonYedek?`Son yedek: ${trDate(S.sonYedek,{day:'numeric',month:'long'})}`:'Henüz yedek almadın',hakkinda:'Veriler yalnızca bu cihazda',deneme:S.dkay?(dkAcik()?'Kayıt açık':'Kayıt kapalı'):''};
+  return `<h2 class="page-h">Ayarlar</h2><p class="lead arana-l">Bütün ayarlar yalnızca bu cihazda geçerlidir.</p><div class="arana">${AYK.filter(z=>z[0]!=='deneme'||S.dkay).map(([id,l,d,ic])=>`<button class="arak" data-atab="${id}"><span class="araki">${ico(ic)}</span><span class="arakm"><b>${l}</b><span>${d}</span><small class="${id==='yedek'&&!S.sonYedek?'uyar':''}">${dur[id]}</small></span><span class="arakc" aria-hidden="true">›</span></button>`).join('')}</div>`}
  const x=AYK.find(z=>z[0]===at)||AYK[0];
  const ust=`<div class="arust"><button class="btn link" data-atab="ana">‹ Ayarlar</button></div><h2 class="page-h">${x[1]}</h2>`;
  if(at==='hakkinda')return ust+gizlilik();
+ if(at==='deneme')return ust+dkAyar();
  if(at==='gorunum')return ust+`<div class="aset">${basitHtml()}${gorHtml()}</div>`;
  if(at==='yedek')return ust+`<div class="aset">${yedekHtml()}</div>`;
  if(at==='program'){const dn=S.denprog,bos=!S.program.flat().length;return (dn?'':ust)+(dn?`<div class="dnbaner"><h2>Kendi ders programın</h2><p>Her günün derslerini sırasıyla gir; uygulama her gün o günün derslerini sana hazır getirir.</p></div>`:'')+`<div class="card">${programBody()}</div>${dn?'':okulTatilKart()}`+(dn?`<div class="dnbit"><button class="btn" data-progtamam>${bos?'Şimdilik geç, günlüğüme git':'Programım hazır, günlüğüme git ›'}</button><p class="note">Programını sonra da Ayarlar › Bilgilerim › Haftalık ders programı bölümünden değiştirebilirsin.</p></div>`:'')}
@@ -3627,6 +3644,89 @@ async function indir(id,w){
  catch(e){S.ar.msg=e?.code==='declined'?'İndirme iptal edildi.':'Dosya şu an indirilemedi.'}
  render();
 }
+/* ================= DENEME KAYDI ================= */
+const DKK=KEY+'-deneme';let DKL=[];try{DKL=JSON.parse(localStorage.getItem(DKK))||[]}catch(e){}
+const dkAcik=()=>!!(S.dkay&&S.dkay.acik);
+function dkSave(){try{if(DKL.length>30000)DKL=DKL.slice(-30000);localStorage.setItem(DKK,JSON.stringify(DKL))}catch(e){}}
+function dkAdsiz(t){t=String(t==null?'':t);const a=(S.profil&&S.profil.ad||'').trim();if(a){for(const p of [a,...a.split(/\s+/)].filter(p=>p.length>1))t=t.split(p).join('[ad]')}return t}
+function dkLog(e,o){if(!dkAcik())return;DKL.push(Object.assign({t:Date.now(),e},o||{}));clearTimeout(dkLog.z);dkLog.z=setTimeout(dkSave,300)}
+(()=>{const m=location.search.match(/[?&]deneme=([^&]*)/);if(!m)return;const kod=decodeURIComponent(m[1]).replace(/[^\wÇĞİÖŞÜçğıöşü-]/g,'').slice(0,16)||'DENEME';if(!S.dkay||S.dkay.kod!==kod)S.dkay={kod,bekle:1,acik:0,cevap:{}};try{history.replaceState(null,'',location.pathname)}catch(e){}})();
+const DKEK={'yeni:dersler':'Dersleri seç','yeni:yaz':'Yaz','yeni:kart':'Türünü seç','yeni:yontem':'Nasıl çalışacaksın','yeni:calis':'Kartla çalış','yeni:bitti':'Bitti ekranı','gunluk':'Öğrenme günlüğüm','bugun':'Öğrenme günlüğüm','gunluk:pek':'Pekiştir','strateji:ana':'Araçlarım','strateji:plan':'Haftalık plan','strateji:arac':'Öğrenme araçları','strateji:odak':'Odak','strateji:deg':'Öz değerlendirme','strateji:istat':'İstatistiklerim','turler':'Türleri öğren','rapor':'Raporlarım','kilavuz':'Kullanım kılavuzu'};
+function dkSig(){const t=S.tab||'bugun';if(t==='yeni')return 'yeni:'+(S.part===2?(S.tfaz||'kart'):S.part===1?'yaz':'dersler');if(t==='strateji')return 'strateji:'+(S.stab||'ana');if(t==='ayarlar')return 'ayarlar:'+(S.atab||'ana');if((t==='gunluk'||t==='bugun')&&S.rev&&S.rev.list)return 'gunluk:pek';if(t==='kilavuz'||S.wiz!=null)return 'kilavuz';return t}
+const dkEkAd=g=>{g=g||'';if(DKEK[g])return DKEK[g];if(g.startsWith('ayarlar')){const a=g.split(':')[1],k=(typeof AYK!=='undefined'?AYK:[]).find(z=>z[0]===a);return 'Ayarlar'+(a&&a!=='ana'?' › '+(k?k[1]:a):'')}return g};
+function dkEkran(){if(!dkAcik())return;const g=dkSig();if(g!==dkEkran.son){dkEkran.son=g;dkLog('ekran',{a:g})}}
+const dkBan=()=>dkAcik()?'<div class="dkban"><i></i> Deneme kaydı</div>':'';
+function dkOvHtml(){if(!(S.dkay&&S.dkay.bekle))return '';return `<div class="dkov" role="dialog" aria-modal="true" aria-labelledby="dkovh"><div class="dkovi"><div class="dkban"><i></i> Deneme kaydı</div><h2 id="dkovh">Bu bir deneme sürümü</h2>
+<p class="lead">Uygulamayı geliştiren kişi, kullanırken nerede zorlandığını görmek istiyor. Bunun için uygulama yaptıklarını kaydeder.</p>
+<div class="dkbx y"><b>KAYDEDİLENLER</b><ul><li>Hangi ekranı açtığın, hangi düğmeye dokunduğun</li><li>Her adımda ne kadar kaldığın, nerede geri döndüğün</li><li><span><b>Yazdıkların</b> ve nasıl yazdığın (yeni madde açma, silme)</span></li><li>Seçtiğin türler ve teknikler, değiştirdiklerin</li><li>Araçları ve öz değerlendirmeyi ne kadar kullandığın</li></ul></div>
+<div class="dkbx n"><b>KAYDEDİLMEYENLER</b><ul><li>Adın, okulun, sınıfın, şuben</li><li>Sesin ve ekran görüntün</li></ul></div>
+<p class="dknot">Kayıt yalnızca bu cihazda durur, hiçbir yere gönderilmez. Deneme bitince dosyayı sen alıp uygulamayı geliştiren kişiye verirsin; dosyayı yalnızca o okur. Kaydı istediğin zaman Ayarlar › Deneme kaydım bölümünden kapatabilir ya da silebilirsin.</p>
+<div class="dkovb"><button class="btn ghost" data-dkbas="0">Kayıtsız kullan</button><button class="btn" data-dkbas="1">Anladım, başla ›</button></div></div></div>`}
+function dkSoruHtml(){if(!dkAcik()||S.dkdon)return '';const c=(S.dkay.cevap||{})[TODAY];if(c)return c.gec?'':'<p class="dkty">✓ Cevabın deneme kaydına eklendi. Teşekkürler!</p>';const s=S.dkay.sec||'';
+ return `<div class="dksoru">${dkBan()}<h3>Bir soru daha</h3><p>Bugün uygulamayı kullanırken zorlandığın bir yer oldu mu?</p><div class="dkchs" role="radiogroup" aria-label="Zorlandın mı?">${['Hayır','Biraz','Evet'].map(x=>`<button class="${s===x?'on':''}" data-dksec="${x}" role="radio" aria-checked="${s===x}">${x}</button>`).join('')}</div>
+ <label for="dksnot">Nerede zorlandın? <span class="note">(isteğe bağlı)</span></label><textarea id="dksnot" data-dksnot rows="2" placeholder="Örn. Türünü seçerken hangisi olduğunu bilemedim.">${esc(S.dkay.not||'')}</textarea>
+ <p class="note">Bu soruya verdiğin cevap ve yazdığın not deneme kaydına girer.</p><div class="row"><button class="btn" data-dkskay ${s?'':'disabled'}>Kaydet</button><button class="btn link" data-dksgec>Geç</button></div></div>`}
+function dkOturum(){const T=DKL.filter(x=>x.e==='acildi'||x.e==='ekran'||x.e==='dok'||x.e==='yazi').map(x=>x.t);const O=[];let a=null,b=null;for(const t of T){if(a===null||t-b>30*60e3){if(a!==null)O.push([a,b]);a=t}b=t}if(a!==null)O.push([a,b]);return O}
+function dkOzet(){const gun=new Set(DKL.map(x=>ymd(new Date(x.t)))).size,O=dkOturum(),ort=O.length?Math.round(O.reduce((s,[a,b])=>s+(b-a),0)/O.length/60e3):0;
+ const geri={},bek={};let son=null;for(const x of DKL){if(x.e==='ekran')son=x.a;if(x.e==='dok'&&/^‹|^Geri\b|Önceki/.test(x.a||''))geri[son]=(geri[son]||0)+1}
+ const zor=Object.values(S.dkay.cevap||{}).filter(c=>c.c==='Evet'||c.c==='Biraz').length;
+ const ts={};DKL.filter(x=>x.e==='dok'&&/^tsec=/.test(x.d||'')).forEach(x=>{const k=x.d.slice(5).split('|').slice(0,2).join('|');ts[k]=(ts[k]||0)+1});const tdeg=Object.values(ts).filter(n=>n>1).reduce((s,n)=>s+n-1,0);
+ const bas=S.dkay.bas||0,madde=S.entries.filter(e=>(e.ts||Date.parse(e.tarih)||0)>=bas-864e5).reduce((s,e)=>s+(e.bilgiler||[]).length,0);
+ const say=g=>{let n=0,p=null;for(const x of DKL)if(x.e==='ekran'){if(x.a===g&&p!==g)n++;p=x.a}return n};
+ return {gun,kul:O.length,ort,geri,zor,tdeg,madde,arac:say('strateji:arac'),deg:say('strateji:deg')}}
+function dkAyar(){if(!S.dkay)return '<p class="note">Deneme kaydı yok.</p>';const z=dkOzet(),ac=dkAcik();
+ const tak=Object.entries(z.geri).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([g,n])=>[`${dkEkAd(g||'')}: geri döndün`,n+' kez']);if(z.tdeg)tak.push(['Türünü değiştirdin',z.tdeg+' kez']);if(z.zor)tak.push(['“Zorlandım” dediğin gün',z.zor+' gün']);
+ const rw=(a,b)=>`<div class="dkrw"><span>${a}</span><em>${b}</em></div>`;
+ return `<div class="aset dkay">${ac?dkBan():'<p class="note"><b>Kayıt kapalı.</b> Açarsan uygulama yaptıklarını yeniden kaydetmeye başlar.</p>'}<p class="note">Öğrenci kodu: <b>${esc(S.dkay.kod)}</b>${S.dkay.bas?` · başlangıç: ${trDate(ymd(new Date(S.dkay.bas)),{day:'numeric',month:'long'})}`:''}</p>
+ <div class="dkst"><div><b>${z.gun}</b><span>gün</span></div><div><b>${z.kul}</b><span>kullanım</span></div><div><b>${z.ort} dk</b><span>ortalama</span></div></div>
+ <div class="dkbx"><b class="o">EN ÇOK TAKILDIĞIN YERLER</b>${tak.length?tak.map(([a,b])=>rw(a,b)).join(''):'<p class="note">Henüz bir şey yok.</p>'}</div>
+ <div class="dkbx"><b class="m">NE KADAR KULLANDIN?</b>${rw('Yazdığın madde',z.madde)}${rw('Öğrenme araçları',z.arac+' kez')}${rw('Öz değerlendirme',z.deg+' kez')}</div>
+ <button class="btn dkal" data-dkal ${DKL.length?'':'disabled'}>Kaydımı dosya olarak al</button>${S.dkmsg?`<p class="note" role="status">${esc(S.dkmsg)}</p>`:''}
+ <div class="row dkalt"><button class="btn link" data-dkac>${ac?'Kaydı kapat':'Kaydı aç'}</button>${S.dksilq?'<span class="note">Kayıt silinsin mi?</span><button class="btn link dkr" data-dksil="2">Evet, sil</button><button class="btn link" data-dksil="0">Vazgeç</button>':'<button class="btn link dkr" data-dksil="1">Kaydı sil</button>'}</div>
+ <p class="note">Dosyada yazdıkların da yer alır; adın yer almaz. Dosyayı yalnızca uygulamayı geliştiren kişiye ver.</p></div>`}
+function dkMetin(x){const q=v=>'“'+esc(dkAdsiz(v))+'”';switch(x.e){case 'acildi':return '<i>Uygulama açıldı</i>';case 'basla':return '<i>Deneme kaydı başladı</i>';case 'kapat':return '<i>Kayıt kapatıldı</i>';case 'ekran':return '› <b>'+esc(dkEkAd(x.a))+'</b>';
+ case 'dok':return 'Dokundu: '+q(x.a);case 'yazi':return `Yazdı (${esc(dkAdsiz(x.a))}): ${q(x.v)}${x.o?` <span class="dz">önceki: ${q(x.o)}</span>`:''}${x.en||x.bs?` <span class="dz">· ${x.en||0} kez Enter, ${x.bs||0} kez silme</span>`:''}`;
+ case 'kaydet':return `<b>Kaydetti:</b> ${(x.v||[]).map(d=>`<div class="yz">${esc(dkAdsiz(d))}</div>`).join('')}`;case 'soru':return `<b>Günün sorusu:</b> ${esc(x.a)}${x.v?' · '+q(x.v):''}`;default:return esc(x.e)}}
+function dkCsv(){const c=v=>'"'+String(v==null?'':dkAdsiz(v)).replace(/"/g,'""')+'"';return '\ufeff'+['zaman;olay;ekran;ne;yazilan;onceki;enter;silme'].concat((()=>{let g='';return DKL.map(x=>{if(x.e==='ekran')g=x.a;const d=new Date(x.t);return [ymd(d)+' '+d.toTimeString().slice(0,8),x.e,dkEkAd(g),x.e==='kaydet'?'':x.a,x.e==='kaydet'?(x.v||[]).join(' | '):x.v,x.o,x.en,x.bs].map(c).join(';')})})()).join('\n')}
+function dkRapor(){const z=dkOzet(),O=dkOturum(),G={};let son='';DKL.forEach(x=>{const d=ymd(new Date(x.t));(G[d]=G[d]||[]).push(x)});
+ const sure={};let pg=null,pt=0;for(const x of DKL){if(pg&&x.t-pt<10*60e3)sure[pg]=(sure[pg]||0)+(x.t-pt);if(x.e==='ekran')pg=x.a;pt=x.t}
+ const sor=Object.entries(S.dkay.cevap||{}).sort();const h=(t,b)=>`<section id="${t[0]}"><h2>${t[1]}</h2>${b}</section>`;
+ const gunler=Object.keys(G).sort().map(d=>{const L=G[d];const ders=[...new Set(L.filter(x=>x.e==='kaydet').flatMap(x=>(x.v||[]).map(v=>v.split(':')[0])))].join(', ');
+  return `<h3>${trDate(d,{day:'numeric',month:'long',weekday:'long'})}${ders?' · '+esc(ders):''} <small>${L.length} olay</small></h3><table>${L.map(x=>`<tr><td class="t">${new Date(x.t).toTimeString().slice(0,5)}</td><td>${dkMetin(x)}</td></tr>`).join('')}</table>`}).join('');
+ const rw=(a,b)=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`;
+ const csv='data:text/csv;charset=utf-8,'+encodeURIComponent(dkCsv());
+ const body=`<header><h1>Deneme kaydı raporu</h1><p>Öğrenci kodu: <b>${esc(S.dkay.kod)}</b> · ${z.gun} gün · ${z.kul} kullanım · ortalama ${z.ort} dk · ad yok · oluşturulma: ${new Date().toLocaleString('tr-TR')}</p>
+ <nav><a href="#o">Özet</a><a href="#g">Günler</a><a href="${csv}" download="deneme-kaydi-${esc(S.dkay.kod)}.csv">Tüm olaylar (CSV)</a></nav></header>
+ ${h(['o','Özet'],`<div class="grid"><div><h3>Kullanım</h3><table>${rw('Gün',z.gun)}${rw('Kullanım',z.kul)}${rw('Ortalama süre',z.ort+' dk')}${rw('Yazılan madde',z.madde)}${rw('Tür değiştirme',z.tdeg)}${rw('Öğrenme araçları',z.arac+' kez')}${rw('Öz değerlendirme',z.deg+' kez')}</table></div>
+ <div><h3>Ekranlarda geçen süre</h3><table>${Object.entries(sure).sort((a,b)=>b[1]-a[1]).map(([g,t])=>rw(esc(dkEkAd(g)),Math.round(t/60e3*10)/10+' dk')).join('')}</table></div>
+ <div><h3>Geri dönüşler</h3><table>${Object.entries(z.geri).sort((a,b)=>b[1]-a[1]).map(([g,n])=>rw(esc(dkEkAd(g||'')),n)).join('')||rw('Yok','')}</table></div>
+ <div><h3>Günün sorusu</h3><table>${sor.map(([d,c])=>rw(trDate(d,{day:'numeric',month:'short'})+': '+(c.gec?'geçti':esc(c.c)),c.n?'“'+esc(dkAdsiz(c.n))+'”':'')).join('')||rw('Cevap yok','')}</table></div></div>`)}
+ ${h(['g','Günler'],gunler||'<p>Kayıt yok.</p>')}`;
+ const css='body{font-family:system-ui,sans-serif;margin:0;background:#f4f6fa;color:#1d2433;font-size:14px;line-height:1.45}header{background:#fff;padding:18px 26px;border-bottom:1px solid #dde1ea;position:sticky;top:0}h1{margin:0 0 4px;font-size:22px}nav{display:flex;gap:8px;margin-top:10px}nav a{border:1.5px solid #c9d2ea;border-radius:999px;padding:4px 12px;color:#24369a;text-decoration:none;font-weight:600}section{max-width:1000px;margin:18px auto;background:#fff;border:1px solid #dde1ea;border-radius:14px;padding:16px 22px}h2{margin:0 0 10px;font-size:18px}h3{font-size:14px;color:#24369a;margin:16px 0 6px;letter-spacing:.02em}h3 small{color:#7a8191;font-weight:400}table{border-collapse:collapse;width:100%}td{padding:4px 8px 4px 0;vertical-align:top;border-top:1px solid #f0f2f6}td.t{color:#5b6272;width:48px;white-space:nowrap}td.n{text-align:right;font-weight:700;white-space:nowrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}.yz{background:#f4f6fa;border-radius:8px;padding:5px 9px;margin:3px 0}.dz{color:#7a8191}@media print{header{position:static}}';
+ return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deneme kaydı · ${esc(S.dkay.kod)}</title><style>${css}</style></head><body>${body}</body></html>`}
+async function dkDosya(){if(!DL){S.dkmsg='Dosya indirme bu görünümde kullanılamıyor.';render();return}try{await DL.save({filename:`deneme-kaydi-${S.dkay.kod}-${TODAY}.html`,data:dkRapor()});S.dkmsg='Dosya indirildi. Bu dosyayı uygulamayı geliştiren kişiye ver.';dkLog('dosya')}catch(e){S.dkmsg=e?.code==='declined'?'İndirme iptal edildi.':'Dosya şu an indirilemedi.'}render()}
+function dkTik(e){const x=e.target.closest&&e.target.closest('button,a,summary,[role="radio"]');if(!x)return;const ds=x.dataset||{};
+ if(ds.dkbas!=null){const b=ds.dkbas==='1';S.dkay.bekle=0;S.dkay.acik=b;if(b){S.dkay.bas=S.dkay.bas||Date.now();dkLog('basla');dkLog('acildi')}render();e.stopPropagation();return}
+ if(ds.dksec!=null){S.dkay.sec=ds.dksec;render();e.stopPropagation();return}
+ if('dkskay' in ds){const n=(document.getElementById('dksnot')||{}).value||S.dkay.not||'';(S.dkay.cevap=S.dkay.cevap||{})[TODAY]={c:S.dkay.sec,n};dkLog('soru',{a:S.dkay.sec,v:n});S.dkay.sec='';S.dkay.not='';render();e.stopPropagation();return}
+ if('dksgec' in ds){(S.dkay.cevap=S.dkay.cevap||{})[TODAY]={gec:1};dkLog('soru',{a:'Geçti'});render();e.stopPropagation();return}
+ if('dkal' in ds){dkDosya();e.stopPropagation();return}
+ if('dkac' in ds){if(dkAcik()){dkLog('kapat');dkSave();S.dkay.acik=0}else{S.dkay.acik=1;S.dkay.bas=S.dkay.bas||Date.now();dkLog('basla')}render();e.stopPropagation();return}
+ if(ds.dksil!=null){if(ds.dksil==='1')S.dksilq=1;else if(ds.dksil==='2'){DKL=[];dkSave();S.dkay=null;S.dksilq=0;S.atab='ana';S.toast='Deneme kaydı silindi.'}else S.dksilq=0;render();e.stopPropagation();return}
+ if(!dkAcik()||x.closest('.dkov'))return;
+ const a=ds.tsec?'Tür: '+(TURAD[ds.tsec.split('|').pop()]||'Emin değilim'):dkAdsiz((x.getAttribute('aria-label')||x.innerText||x.textContent||'').replace(/\s+/g,' ').trim()).slice(0,70),d=Object.entries(ds).map(([k,v])=>k+(v?'='+v:'')).join(' ').slice(0,80);dkLog('dok',{a,d});
+ if('save' in ds){try{dkLog('kaydet',{v:D().dersler.map(z=>z.ders+(z.konu?' ('+z.konu+')':'')+': '+z.kartlar.filter(k=>(k.text||'').trim()).map((k,i)=>(i+1)+'. '+k.text).join(' / '))})}catch(er){}}}
+const DKF=new WeakMap();
+function dkAlan(el){const l=el.getAttribute('aria-label')||(el.id&&document.querySelector(`label[for="${el.id}"]`)?.textContent)||el.placeholder||Object.keys(el.dataset||{}).join(',');return dkAdsiz(String(l).replace(/\s+/g,' ').trim()).slice(0,60)}
+const dkYazAlan=el=>el&&/^(INPUT|TEXTAREA)$/.test(el.tagName)&&!/^(checkbox|radio|range|file|color|button|submit)$/.test(el.type||'')&&!el.closest('[data-pf],.dkov')&&!(el.dataset&&el.dataset.pf!=null);
+document.addEventListener('click',dkTik,true);
+document.addEventListener('focusin',e=>{const el=e.target;if(dkAcik()&&dkYazAlan(el)&&!DKF.has(el))DKF.set(el,{v:el.value,en:0,bs:0})});
+document.addEventListener('keydown',e=>{const f=DKF.get(e.target);if(!f)return;if(e.key==='Enter')f.en++;else if(e.key==='Backspace'||e.key==='Delete')f.bs++},true);
+document.addEventListener('focusout',e=>{const el=e.target,f=DKF.get(el);if(!f)return;DKF.delete(el);if(el.value!==f.v||f.en||f.bs)dkLog('yazi',{a:dkAlan(el),v:dkAdsiz(el.value).slice(0,2000),o:f.v?dkAdsiz(f.v).slice(0,600):'',en:f.en||undefined,bs:f.bs||undefined})});
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.dksnot!=null&&S.dkay)S.dkay.not=e.target.value});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')dkLog('acildi');else dkSave()});
+if(dkAcik())dkLog('acildi');
+{const v=document.getElementById('view');if(v)new MutationObserver(()=>{if(dkAcik()&&!v.querySelector('.dkban'))v.insertAdjacentHTML('afterbegin',dkBan())}).observe(v,{childList:true})}
 // Claude içinde Claude'un indirme özelliği; dışarıda tarayıcının kendi indirmesi
 const tarayiciDL={save:async({filename,data})=>{const tip=/\.xlsx$/i.test(filename)?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':/\.json$/i.test(filename)?'application/json':'text/html;charset=utf-8';
  const u=URL.createObjectURL(new Blob([data],{type:tip}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
@@ -3675,12 +3775,12 @@ function render(){
  if(S.edDon&&S.tab==='yeni'&&S.part===2&&S.tfaz==='bitti'){edBackS();S.toast='✓ Kartın güncellendi.';window.scrollTo(0,0)}
  gorUygula();document.body.className=document.body.className.replace(/\bt-\S+/g,'').trim()+' t-'+S.tab;renderTabs();
  if(S.basit&&['strateji','araclar','rapor'].includes(S.tab))S.tab='gunluk';if(S.tab==='bugun')S.tab='gunluk';
- $('#view').innerHTML=(S.tab==='yeni'&&S.edDon&&S.tfaz==='calis'?'<div class="ebkw"><button class="btn link ebk" data-edback>‹ Kaydı düzenle</button></div>':'')+({yeni,gunluk:ana,strateji,araclar,turler,rapor,ayarlar,kilavuz}[S.tab]||ana)();$('#ustbar').innerHTML=ustBar();
+ $('#view').innerHTML=(S.tab==='yeni'&&S.edDon&&S.tfaz==='calis'?'<div class="ebkw"><button class="btn link ebk" data-edback>‹ Kaydı düzenle</button></div>':'')+({yeni,gunluk:ana,strateji,araclar,turler,rapor,ayarlar,kilavuz}[S.tab]||ana)();{let o=document.getElementById('dkovw');if(!o){o=document.createElement('div');o.id='dkovw';document.body.appendChild(o)}o.innerHTML=dkOvHtml();const v=document.getElementById('view');if(dkAcik()&&!v.querySelector('.dkban'))v.insertAdjacentHTML('afterbegin',dkBan())}$('#ustbar').innerHTML=ustBar();
  $('#kim').innerHTML=kimHtml();{const u=$('#ustik');if(u&&0)u.innerHTML=`${yukVar()?`<button class="ustb" ${YUKP&&yukOrtam()!=='uygulamaici'?'data-yukle':'data-yukac'} aria-label="Uygulamayı yükle"><span aria-hidden="true">${ico('yukle')}</span><small>Yükle</small></button>`:''}<button class="ustb" data-wiz aria-label="Kullanım kılavuzu" ${S.tab==='kilavuz'?'aria-current="page"':''}><span aria-hidden="true">${ico('yardim')}</span><small>Kılavuz</small></button>`}{const y=$('#yukside');if(y)y.innerHTML=yukVar()?'<button class="btn link help" data-yukac>📲 Uygulamayı yükle</button>':''}
  $('#pomoMini').innerHTML=pomoMini();
  wzEl.innerHTML=S.wiz!=null?wizard():'';
  ypEl.innerHTML=ypHtml();toastEl.innerHTML=S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:'';if(S.toast){S.toast='';clearTimeout(toastEl.t);toastEl.t=setTimeout(()=>{toastEl.innerHTML=''},4000)}if(S.yp)setTimeout(()=>ypEl.querySelector('[data-ypk]')?.focus(),0);
- liveTool();calSus();haritaCiz();klvBasla();document.querySelectorAll('.ymt').forEach(ygrow);save();
+ liveTool();calSus();haritaCiz();klvBasla();document.querySelectorAll('.ymt').forEach(ygrow);dkEkran();save();
 }
 if(/[?&]yukle\b/.test(location.search)){S.yukac=1;S.yukgiz=0;S.tab='bugun';render()}setTimeout(kopyaAl,800);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}

@@ -1,0 +1,22 @@
+const {chromium,devices}=require('playwright');
+const F='file:///home/user/6-Surum-2/kaynak/index.html';
+(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13'],acceptDownloads:true}),p=await c.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));const w=t=>p.waitForTimeout(t||350);
+await p.goto(F);await w(300);console.log('normal: overlay',await p.locator('.dkov').count());
+await p.goto(F+'?deneme=O7K2');await w(400);console.log('deneme: overlay',await p.locator('.dkov').count(),'url',p.url().slice(-20));
+await p.screenshot({path:'dk1.png',fullPage:true});
+await p.click('[data-dkbas="1"]');await w();console.log('overlay sonra',await p.locator('.dkov').count(),'rozet',await p.locator('.dkban').count());
+await p.click('[data-kar="1"]');await p.fill('[data-pf="ad"]','Elif Yılmaz');await p.click('[data-kar="2"]');await w();
+await p.click('[data-karders="Fen Bilimleri"]').catch(()=>{});await p.click('[data-karbit="1"]');await w(500);
+await p.click('.ymt');await p.keyboard.type('DOLAŞIM SİSTEMİ:');await p.keyboard.press('Enter');await p.keyboard.press('Backspace');await p.keyboard.press('Backspace');
+await p.keyboard.type('Küçük kan dolaşımı kalp ile akciğer arasındadır.');await p.keyboard.press('Enter');await p.keyboard.type('Elif büyük kan dolaşımını sevdi.');
+await p.click('.gvf [data-save]');await w(500);
+await p.click('.dkop2 >> nth=0');await w();await p.click('.dkop2 >> nth=1');await w();await p.click('.gvf [data-dk="1"]');await w();
+for(let i=0;i<4&&!(await p.locator('.dksoru').count());i++){if(await p.locator('.dkop2').count())await p.click('.dkop2 >> nth=0');const n=p.locator('.gvf [data-dk="1"], .gvf [data-tfaz="bitti"]').first();if(await n.count())await n.click();await w()}
+console.log('soru',await p.locator('.dksoru').count());await p.screenshot({path:'dk2.png',fullPage:true});
+await p.click('[data-dksec="Evet"]');await w();await p.fill('#dksnot','Maddeleri ayırmayı bilemedim.');await p.click('[data-dkskay]');await w();console.log('teşekkür',await p.locator('.dkty').count());
+if(await p.locator('[data-ilkgec]').count()){await p.click('[data-ilkgec]');await w()}await p.click('.canta');await w();await p.click('.csheet [data-tab="ayarlar"]');await w();
+console.log('ayar kartı',await p.locator('.arak[data-atab="deneme"]').count());await p.click('.arak[data-atab="deneme"]');await w();await p.screenshot({path:'dk3.png',fullPage:true});
+const [d]=await Promise.all([p.waitForEvent('download'),p.click('[data-dkal]')]);const path='dk-rapor.html';await d.saveAs(path);console.log('dosya',d.suggestedFilename());
+const r=require('fs').readFileSync(path,'utf8');console.log('ad içeriyor mu:',/Elif|Yılmaz/.test(r),'olay satırı',(r.match(/<tr>/g)||[]).length);
+const q=await b.newPage({viewport:{width:1100,height:900}});await q.goto('file://'+process.cwd()+'/'+path);await q.screenshot({path:'dk4.png',fullPage:true});
+console.log('errs',errs);await b.close()})();
